@@ -1,5 +1,23 @@
 import { CardRoleProfile, addRole } from "../profile";
 
+// Shared with bracket analysis. A single symmetrical sacrifice is only a soft role tag.
+export function hasMassLandDenial(text: string) {
+  return (
+    /\bnonbasic lands are (?:mountains|islands|swamps|forests|plains)\b(?! in addition)/.test(text) ||
+    /\bplayers can't untap more than (?:one|a single) land\b/.test(text) ||
+    /\b(?:destroy|exile) all (?:artifacts?,? |creatures?,? |and )+lands\b/.test(text) ||
+    /\b(?:destroy|exile) all permanents(?:\.|$)/.test(text) ||
+    /\bdestroy all (?:nonbasic )?(?:lands|plains|islands|swamps|mountains|forests)\b/.test(text) ||
+    /\bfor each land\b[^.]{0,80}\bdestroy that land unless any player pays\b/.test(text) ||
+    /\bexile all lands\b/.test(text) ||
+    /\breturn all lands to (?:their owners'|owners'|their owner's) hands\b/.test(text) ||
+    /\beach player sacrifices all lands\b/.test(text) ||
+    /\bplayers can't play lands\b/.test(text) ||
+    /\blands don't untap during their controllers' untap steps\b/.test(text) ||
+    /\b(?:plains|islands|swamps|mountains|forests)\b[^.]{0,120}\bdon't untap during their controllers'? untap steps\b/.test(text)
+  );
+}
+
 export function detectAdvancedRemovalRoles(profile: CardRoleProfile, text: string) {
   const exchangeControl =
     /\bexchange control of\b[^.]{0,220}\b(?:target|two|all|creature|artifact|enchantment|permanent|permanents|spell)\b/.test(text);
@@ -32,15 +50,7 @@ export function detectAdvancedRemovalRoles(profile: CardRoleProfile, text: strin
     /\bwhen this aura enters\b[^.]{0,120}\btap enchanted (?:artifact|creature|permanent)\b/.test(text) ||
     /\bat the beginning of each upkeep\b[^.]{0,120}\bif enchanted creature is untapped\b[^.]{0,80}\btap it\b/.test(text) ||
     /\bas long as enchanted permanent is a creature\b[^.]{0,120}\b(?:gets? -\d+\/-\d+|can'?t block|loses flying)\b/.test(text);
-  const massLandDenial =
-    /\bdestroy all (?:nonbasic )?(?:lands|plains|islands|swamps|mountains|forests)\b/.test(text) ||
-    /\bfor each land\b[^.]{0,80}\bdestroy that land unless any player pays\b/.test(text) ||
-    /\bexile all lands\b/.test(text) ||
-    /\breturn all lands to (?:their owners'|owners'|their owner's) hands\b/.test(text) ||
-    /\beach player sacrifices all lands\b/.test(text) ||
-    /\bplayers can't play lands\b/.test(text) ||
-    /\blands don't untap during their controllers' untap steps\b/.test(text) ||
-    /\b(?:plains|islands|swamps|mountains|forests)\b[^.]{0,120}\bdon't untap during their controllers'? untap steps\b/.test(text);
+  const massLandDenial = hasMassLandDenial(text);
   const chosenRemoval =
     /\b(?:choose|chooses)\b[^.]{0,160}\b(?:creature|artifact|enchantment|planeswalker|battle|permanent)\b/.test(text) &&
     /\b(?:destroy|exile)\b[^.]{0,80}\b(?:the chosen|that creature|those|them|it)\b/.test(text);

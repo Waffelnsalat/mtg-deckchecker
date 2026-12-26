@@ -110,10 +110,10 @@ window.MtgDeckcheckerDeckIdentity = {
         },
         {
           label: "Bracket",
-          value: analysis.bracket.recommendedLabel,
+          value: `${analysis.bracket.recommendedLabel} | ${analysis.bracket.recommendedName}`,
           note: analysis.bracket.targetLabel
-            ? `Target: ${analysis.bracket.targetLabel}`
-            : analysis.bracket.recommendedName,
+            ? `Target: ${analysis.bracket.targetLabel} | ${analysis.bracket.targetName}`
+            : "Estimated fit",
         },
         {
           label: "Power",

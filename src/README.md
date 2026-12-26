@@ -58,7 +58,7 @@ Each `*Analysis.ts` file is responsible for one slice of the deck read. The matc
 - Extra low-curve, tutor-heavy, combo-focused decks can receive a small mulligan / hand-selection boost because higher-power pilots are expected to ship weak openers more often.
 - Category overflow is dampened. Running more draw, ramp, recursion, protection, interaction, or closing pieces than the baseline asks for should not automatically tank the score.
 - `bracketAnalysis.ts` combines the visible power read with hard Commander bracket barometers. It also has soft target-aware boundaries, so close misses can read as `2+`, `3+`, `3-`, or `4-` instead of jumping abruptly.
-- Hard bracket pressure still overrides softness: Game Changers, compact two-card infinite combos, repeated extra turns, mass land denial, and overwhelming cEDH profiles can force the higher bracket.
+- The [December 2026 bracket guidelines](../docs/analysis-flow.md) take precedence over target tolerance. Count Permanent Fast Mana as a subset of Game Changers. Intended two-card combos and multiple extra turns point to 4+, mass land denial to 5.
 
 ## Where To Add New Logic
 

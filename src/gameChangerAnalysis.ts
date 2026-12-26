@@ -1,75 +1,50 @@
 import { normalizeLookupKey } from "./decklist";
 import {
   DeckGameChangerAnalysis,
+  GameChangerCategory,
   DeckResolutionDocument,
   DeckSection,
   DeckStructureFinding,
   ResolvedDeckCard,
 } from "./types";
 
-// Official Commander Game Changers list:
-// - Commander Brackets Beta Update, October 21, 2025
-// - Commander Brackets Beta Update, February 9, 2026 (adds Farewell and Biorhythm)
-const OFFICIAL_GAME_CHANGER_NAMES = [
-  "Ad Nauseam",
-  "Ancient Tomb",
-  "Aura Shards",
-  "Biorhythm",
-  "Bolas's Citadel",
-  "Braids, Cabal Minion",
-  "Chrome Mox",
-  "Coalition Victory",
-  "Consecrated Sphinx",
-  "Crop Rotation",
-  "Cyclonic Rift",
-  "Demonic Tutor",
-  "Drannith Magistrate",
-  "Enlightened Tutor",
-  "Farewell",
-  "Fierce Guardianship",
-  "Field of the Dead",
-  "Force of Will",
-  "Gaea's Cradle",
-  "Gamble",
-  "Gifts Ungiven",
-  "Glacial Chasm",
-  "Grand Arbiter Augustin IV",
-  "Grim Monolith",
-  "Humility",
-  "Imperial Seal",
-  "Intuition",
-  "Jeska's Will",
-  "Lion's Eye Diamond",
-  "Mana Vault",
-  "Mishra's Workshop",
-  "Mox Diamond",
-  "Mystical Tutor",
-  "Narset, Parter of Veils",
-  "Natural Order",
-  "Necropotence",
-  "Notion Thief",
-  "Opposition Agent",
-  "Orcish Bowmasters",
-  "Panoptic Mirror",
-  "Rhystic Study",
-  "Seedborn Muse",
-  "Serra's Sanctum",
-  "Smothering Tithe",
-  "Survival of the Fittest",
-  "Teferi's Protection",
-  "Tergrid, God of Fright",
-  "Thassa's Oracle",
-  "The One Ring",
-  "The Tabernacle at Pendrell Vale",
-  "Underworld Breach",
-  "Vampiric Tutor",
-  "Worldly Tutor",
-] as const;
+// https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026
+const GAME_CHANGERS: Record<GameChangerCategory, string[]> = {
+  Disruption: [
+    "Aura Shards", "Braids, Cabal Minion", "Cyclonic Rift", "Drannith Magistrate",
+    "Farewell", "Fierce Guardianship", "Force of Will", "Glacial Chasm",
+    "Grand Arbiter Augustin IV", "Humility", "Narset, Parter of Veils", "Notion Thief",
+    "Opposition Agent", "Orcish Bowmasters", "Teferi's Protection", "Tergrid, God of Fright",
+    "The Tabernacle at Pendrell Vale",
+  ],
+  Tutors: [
+    "Crop Rotation", "Demonic Consultation", "Demonic Tutor", "Enlightened Tutor",
+    "Entomb", "Gamble", "Gifts Ungiven", "Imperial Seal", "Intuition", "Mystical Tutor",
+    "Natural Order", "Survival of the Fittest", "Tainted Pact", "Vampiric Tutor", "Worldly Tutor",
+  ],
+  "Resource Advantage": [
+    "Bolas's Citadel", "Field of the Dead", "Griselbrand", "Jeska's Will", "Mana Drain",
+    "Necropotence", "Rhystic Study", "Seedborn Muse", "Smothering Tithe", "Sylvan Primordial",
+    "The One Ring",
+  ],
+  "Permanent Fast Mana": [
+    "Ancient Tomb", "Chrome Mox", "Gaea's Cradle", "Gemstone Caverns", "Grim Monolith",
+    "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond",
+    "Mox Opal", "Serra's Sanctum",
+  ],
+  "Combo Pieces": ["Ad Nauseam", "Displacer Kitten", "Thassa's Oracle", "Underworld Breach"],
+};
 
-const GAME_CHANGER_MAP = new Map(
-  OFFICIAL_GAME_CHANGER_NAMES.map((name) => [normalizeLookupKey(name), name]),
-);
+const GAME_CHANGER_MAP = new Map<string, { matchedName: string; category: GameChangerCategory }>();
+for (const category of Object.keys(GAME_CHANGERS) as GameChangerCategory[]) {
+  for (const matchedName of GAME_CHANGERS[category]) {
+    GAME_CHANGER_MAP.set(normalizeLookupKey(matchedName), { matchedName, category });
+  }
+}
+
 const BRACKET_THREE_GAME_CHANGER_CAP = 3;
+const BRACKET_FOUR_GAME_CHANGER_CAP = 6;
+const BRACKET_FOUR_FAST_MANA_CAP = 3;
 
 export function analyzeDeckGameChangers(
   document: DeckResolutionDocument,
@@ -82,8 +57,8 @@ export function analyzeDeckGameChangers(
   );
   const taggedCards = deckCards
     .map((card) => {
-      const matchedName = findMatchedGameChanger(card);
-      if (!matchedName) {
+      const matched = findMatchedGameChanger(card);
+      if (!matched) {
         return null;
       }
 
@@ -91,7 +66,7 @@ export function analyzeDeckGameChangers(
         name: card.card.name,
         quantity: card.quantity,
         section: card.section,
-        matchedName,
+        ...matched,
       };
     })
     .filter((card): card is NonNullable<typeof card> => card !== null)
@@ -99,6 +74,9 @@ export function analyzeDeckGameChangers(
 
   const uniqueMatched = new Set(taggedCards.map((card) => normalizeLookupKey(card.matchedName)));
   const counts = {
+    permanentFastMana: taggedCards.reduce(
+      (sum, card) => sum + (card.category === "Permanent Fast Mana" ? card.quantity : 0), 0,
+    ),
     total: taggedCards.reduce((sum, card) => sum + card.quantity, 0),
     unique: uniqueMatched.size,
     commander: sumSection(taggedCards, "commander"),
@@ -107,13 +85,17 @@ export function analyzeDeckGameChangers(
   };
   const bracket = {
     bracketOneTwoLegal: counts.total === 0,
-    bracketThreeLegal: counts.total <= BRACKET_THREE_GAME_CHANGER_CAP,
+    bracketThreeLegal: counts.total <= BRACKET_THREE_GAME_CHANGER_CAP && counts.permanentFastMana === 0,
     bracketThreeCap: BRACKET_THREE_GAME_CHANGER_CAP,
+    bracketFourLegal: counts.total <= BRACKET_FOUR_GAME_CHANGER_CAP &&
+      counts.permanentFastMana <= BRACKET_FOUR_FAST_MANA_CAP,
+    bracketFourCap: BRACKET_FOUR_GAME_CHANGER_CAP,
+    bracketFourFastManaCap: BRACKET_FOUR_FAST_MANA_CAP,
   };
   const findings = buildFindings(counts, bracket);
 
   return {
-    summary: summarizeGameChangers(counts.total, bracket),
+    summary: findings[0].message,
     counts,
     bracket,
     findings,
@@ -152,28 +134,13 @@ function buildFindings(
 ): DeckStructureFinding[] {
   const findings: DeckStructureFinding[] = [];
 
-  if (counts.total === 0) {
-    findings.push({
-      code: "game_changers_clear",
-      title: "No Game Changers detected",
-      status: "good",
-      message: "This deck clears the current Game Changer gate for Bracket 1-2 and stays within the Bracket 3 cap.",
-    });
-  } else if (bracket.bracketThreeLegal) {
-    findings.push({
-      code: "game_changers_present",
-      title: "Game Changers are present",
-      status: "warning",
-      message: `This deck contains ${counts.total} Game Changer${counts.total === 1 ? "" : "s"}. That rules it out of Bracket 1-2, but it still stays within the current Bracket 3 cap of ${bracket.bracketThreeCap}.`,
-    });
-  } else {
-    findings.push({
-      code: "game_changers_over_cap",
-      title: "Game Changer cap is exceeded",
-      status: "risk",
-      message: `This deck contains ${counts.total} Game Changers, which is above the current Bracket 3 cap of ${bracket.bracketThreeCap}.`,
-    });
-  }
+  const clear = counts.total === 0;
+  findings.push({
+    code: clear ? "game_changers_clear" : bracket.bracketThreeLegal ? "game_changers_present" : "game_changers_over_cap",
+    title: clear ? "No Game Changers detected" : "Game Changers and bracket limits",
+    status: clear ? "good" : bracket.bracketThreeLegal ? "warning" : "risk",
+    message: summarizeGameChangers(counts, bracket),
+  });
 
   if (counts.commander > 0) {
     findings.push({
@@ -197,18 +164,19 @@ function buildFindings(
 }
 
 function summarizeGameChangers(
-  total: number,
+  { total, permanentFastMana }: DeckGameChangerAnalysis["counts"],
   bracket: DeckGameChangerAnalysis["bracket"],
 ) {
-  if (total === 0) {
-    return "No official Game Changers were detected.";
-  }
+  if (!total) return "No official Game Changers were detected.";
 
-  if (bracket.bracketThreeLegal) {
-    return `${total} Game Changer${total === 1 ? "" : "s"} detected. The deck no longer fits Bracket 1-2, but it stays within the current Bracket 3 cap.`;
+  const count = `${total} Game Changer${total === 1 ? "" : "s"} (${permanentFastMana} Permanent Fast Mana)`;
+  if (!bracket.bracketFourLegal) {
+    return `${count}: above the Bracket 4 limits of ${bracket.bracketFourCap} total and ${bracket.bracketFourFastManaCap} Permanent Fast Mana. Bracket 5 only.`;
   }
-
-  return `${total} Game Changers detected. The deck exceeds the current Bracket 3 cap.`;
+  if (!bracket.bracketThreeLegal) {
+    return `${count}: Bracket 3 allows up to ${bracket.bracketThreeCap} and no Permanent Fast Mana. Bracket 4 or higher.`;
+  }
+  return `${count}: within the Bracket 3 limit of ${bracket.bracketThreeCap}. Brackets 1 and 2 allow none.`;
 }
 
 function sumSection(

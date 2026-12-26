@@ -1604,7 +1604,7 @@ function createBracket(targetBracket: number, targetAlignment: "below" | "aligne
   return {
     targetBracket,
     targetLabel: `Bracket ${targetBracket}`,
-    targetName: "Upgraded",
+    targetName: ["Exhibition", "Battlecruiser", "Clash", "High-Power", "Unlimited"][targetBracket - 1],
     targetAlignment,
     recommendedBracket: targetBracket,
     recommendedLabel: `Bracket ${targetBracket}`,

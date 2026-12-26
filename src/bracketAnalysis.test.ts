@@ -1,6 +1,87 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { analyzeDeckBracket } from "./bracketAnalysis";
+import { analyzeDeckGameChangers } from "./gameChangerAnalysis";
+import { readFileSync } from "node:fs";
+
+test("December 2026 recommendations, target names and the website choices agree", () => {
+  const html = readFileSync("public/index.html", "utf8");
+  const choices = [...html.matchAll(/data-target-bracket-choice="(\d)">\s*<span>Bracket (\d)<\/span>\s*<strong>([^<]+)<\/strong>/g)];
+  assert.equal(choices.length, 5);
+  const regular = ["Entomb", "Griselbrand", "Mana Drain", "Displacer Kitten", "Demonic Tutor", "Tainted Pact", "Sylvan Primordial"];
+  const fast = ["Mox Amber", "Mox Opal", "Chrome Mox", "Gemstone Caverns"];
+  const names = ["Exhibition", "Battlecruiser", "Clash", "High-Power", "Unlimited"];
+  const pace = ["nine", "eight", "seven", "five", "no"];
+  for (const [cards, expected, fastCount] of [
+    [[], 1, 0], [["Sol Ring"], 2, 0], [regular.slice(0, 3), 3, 0],
+    [regular.slice(0, 4), 4, 0], [fast.slice(0, 1), 4, 1],
+    [[...regular.slice(0, 3), ...fast.slice(0, 3)], 4, 3],
+    [regular, 5, 0], [fast, 5, 4],
+  ] as const) {
+    const document = createDocument(cards.map(name => createResolvedCard("mainboard", name, "Artifact", "")));
+    const result = analyzeDeckBracket({
+      document,
+      power: createPowerAnalysis(expected === 1 ? 2 : 5, {
+        speed: 50, consistency: 50, interaction: 50, resilience: 50, closing: 50, mana: 50,
+      }),
+      gameChangers: analyzeDeckGameChangers(document),
+      winConditions: createWinConditions(),
+      targetBracket: expected,
+    });
+    const name = names[expected - 1];
+    assert.deepEqual(choices[expected - 1].slice(1), [String(expected), String(expected), name]);
+    assert.equal(result.signals.permanentFastMana, fastCount);
+    assert.equal(result.recommendedBracket, expected);
+    assert.equal(result.rulesFloor, expected === 2 ? 1 : expected);
+    assert.equal(result.recommendedName, name);
+    assert.equal(result.targetName, name);
+    assert.equal(result.targetAlignment, "aligned");
+    assert.ok(result.summary.includes(`${result.recommendedLabel} (${name})`));
+    assert.ok(result.summary.includes(`${pace[expected - 1]} setup`));
+    assert.doesNotMatch(result.summary, /cEDH gate|before turn six|Upgraded|Optimized/);
+  }
+});
+
+test("one extra turn is fine, multiple planned turns override target 3", () => {
+  for (const quantity of [1, 2]) {
+    const document = createDocument([
+      { ...createResolvedCard("mainboard", "Time Warp", "Sorcery", "Target player takes an extra turn after this one."), quantity },
+      createResolvedCard("sideboard", "Time Walk", "Sorcery", "Take an extra turn after this one."),
+    ]);
+    const result = analyzeDeckBracket({
+      document,
+      power: createPowerAnalysis(5, { speed: 50, consistency: 50, interaction: 50, resilience: 50, closing: 50, mana: 50 }),
+      gameChangers: analyzeDeckGameChangers(document),
+      winConditions: createWinConditions(),
+      targetBracket: 3,
+    });
+    assert.equal(result.signals.extraTurns, quantity);
+    assert.equal(result.rulesFloor, quantity === 1 ? 1 : 4);
+    assert.equal(result.recommendedBracket, quantity === 1 ? 2 : 4);
+  }
+});
+
+test("distinguishes mass denial, targeted removal, and guaranteed versus variable extra turns", () => {
+  for (const [text, floor] of [
+    ["Nonbasic lands are Mountains.", 5],
+    ["As long as this artifact is untapped, players can't untap more than one land during their untap steps.", 5],
+    ["Destroy all artifacts, creatures, and lands.", 5],
+    ["Destroy target land.", 1],
+    ["Take two extra turns after this one.", 4],
+    ["Flip five coins. Take an extra turn after this one for each coin that comes up heads.", 1],
+  ] as const) {
+    const document = createDocument([createResolvedCard("mainboard", "Example", "Artifact", text)]);
+    const result = analyzeDeckBracket({
+      document,
+      power: createPowerAnalysis(5, { speed: 50, consistency: 50, interaction: 50, resilience: 50, closing: 50, mana: 50 }),
+      gameChangers: analyzeDeckGameChangers(document),
+      winConditions: createWinConditions(),
+      targetBracket: 4,
+    });
+    assert.equal(result.rulesFloor, floor, text);
+    if (floor === 5) assert.equal(result.targetAlignment, "above");
+  }
+});
 
 test("analyzeDeckBracket keeps fair low-power decks in the lower brackets", () => {
   const analysis = analyzeDeckBracket({
@@ -145,7 +226,7 @@ test("analyzeDeckBracket raises the floor to bracket 3 when game changers are pr
   assert.equal(analysis.adjustedByRules, true);
 });
 
-test("analyzeDeckBracket does not automatically promote a slower two-card combo to bracket 4", () => {
+test("analyzeDeckBracket promotes a slower two-card combo to bracket 4", () => {
   const analysis = analyzeDeckBracket({
     document: createDocument([]),
     power: createPowerAnalysis(5.8, {
@@ -167,15 +248,15 @@ test("analyzeDeckBracket does not automatically promote a slower two-card combo 
   });
 
   assert.equal(analysis.signals.twoCardCombos, 1);
-  assert.equal(analysis.recommendedBracket, 3);
-  assert.equal(analysis.rulesFloor, 3);
+  assert.equal(analysis.recommendedBracket, 4);
+  assert.equal(analysis.rulesFloor, 4);
   assert.match(analysis.summary, /\n- Power read: Bracket 2/);
   assert.match(analysis.summary, /exact two-card combo/);
-  assert.match(analysis.summary, /Not Bracket 4/);
+  assert.match(analysis.summary, /Not Bracket 5/);
   assert.ok(analysis.findings.some((finding: any) => finding.code === "bracket_two_card_combo"));
 });
 
-test("analyzeDeckBracket flags two-card lockouts without automatically promoting them to bracket 4", () => {
+test("analyzeDeckBracket places two-card lockouts in bracket 4", () => {
   const analysis = analyzeDeckBracket({
     document: createDocument([]),
     power: createPowerAnalysis(5.8, {
@@ -200,10 +281,10 @@ test("analyzeDeckBracket flags two-card lockouts without automatically promoting
   });
 
   assert.equal(analysis.signals.twoCardCombos, 1);
-  assert.equal(analysis.rulesFloor, 3);
+  assert.equal(analysis.rulesFloor, 4);
 });
 
-test("analyzeDeckBracket flags compact infinite-mana engines for an upgraded win-turn check", () => {
+test("analyzeDeckBracket flags compact infinite-mana engines as bracket 4", () => {
   const analysis = analyzeDeckBracket({
     document: createDocument([]),
     power: createPowerAnalysis(5.8, {
@@ -227,10 +308,10 @@ test("analyzeDeckBracket flags compact infinite-mana engines for an upgraded win
   });
 
   assert.equal(analysis.signals.twoCardCombos, 1);
-  assert.equal(analysis.rulesFloor, 3);
+  assert.equal(analysis.rulesFloor, 4);
 });
 
-test("analyzeDeckBracket keeps bracket 5 reserved for very high-end cEDH signals", () => {
+test("analyzeDeckBracket can still reach Unlimited on power alone", () => {
   const analysis = analyzeDeckBracket({
     document: createDocument([]),
     power: createPowerAnalysis(9.4, {
@@ -343,7 +424,7 @@ test("analyzeDeckBracket treats optimized barometers as context when bracket 4 i
   assert.match(gameChangerFinding?.title ?? "", /support/);
 });
 
-test("analyzeDeckBracket treats extra-turn and mass-land-denial context as notes when bracket 4 is the target", () => {
+test("analyzeDeckBracket treats extra-turn and mass-land-denial context as notes when bracket 5 is the target", () => {
   const analysis = analyzeDeckBracket({
     document: createDocument([
       createResolvedCard(
@@ -375,7 +456,7 @@ test("analyzeDeckBracket treats extra-turn and mass-land-denial context as notes
     }),
     gameChangers: createGameChangerAnalysis(0),
     winConditions: createWinConditions(),
-    targetBracket: 4,
+    targetBracket: 5,
   });
 
   const extraTurnFinding = analysis.findings.find(
@@ -385,7 +466,7 @@ test("analyzeDeckBracket treats extra-turn and mass-land-denial context as notes
     (finding: any) => finding.code === "bracket_mass_land_denial",
   );
 
-  assert.equal(analysis.recommendedBracket, 4);
+  assert.equal(analysis.recommendedBracket, 5);
   assert.equal(extraTurnFinding?.status, "note");
   assert.equal(massLandDenialFinding?.status, "note");
   assert.match(extraTurnFinding?.title ?? "", /support/);
@@ -517,7 +598,10 @@ test("analyzeDeckBracket detects extra turns and mass land denial as higher-brac
 
   assert.equal(analysis.signals.extraTurns, 1);
   assert.equal(analysis.signals.massLandDenial, 1);
-  assert.equal(analysis.recommendedBracket, 4);
+  assert.equal(analysis.recommendedBracket, 5);
+  assert.equal(analysis.rulesFloor, 5);
+  assert.match(analysis.summary, /Mass land denial: Bracket 5/);
+  assert.doesNotMatch(analysis.summary, /cEDH gate/);
 });
 
 test("analyzeDeckBracket keeps high-scoring but fair shells in bracket 3 when optimized signals are missing", () => {
@@ -563,7 +647,7 @@ test("analyzeDeckBracket explains above-target reads without awkward trimming la
   );
 
   assert.equal(analysis.targetAlignment, "above");
-  assert.match(analysis.summary, /Target fit: Not Bracket 2 \(Core\) because to fit Bracket 2/);
+  assert.match(analysis.summary, /Target fit: Not Bracket 2 \(Battlecruiser\) because to fit Bracket 2/);
   assert.match(analysis.summary, /power score would need to stay below 6\.8/);
   assert.match(analysis.summary, /consistency or closing power would need to fall below 60 \/ 64; currently 75 \/ 74/);
   assert.match(analysis.summary, /interaction or consistency would need to fall below 54 \/ 56; currently 76 \/ 75/);
@@ -593,8 +677,8 @@ test("analyzeDeckBracket explains why below-target decks are not at the selected
   );
 
   assert.equal(analysis.targetAlignment, "below");
-  assert.match(analysis.summary, /Target fit: Not Bracket 3 \(Upgraded\) yet because/);
-  assert.match(analysis.summary, /speed 49 and consistency 51 are below upgraded pacing/);
+  assert.match(analysis.summary, /Target fit: Not Bracket 3 \(Clash\) yet because/);
+  assert.match(analysis.summary, /speed 49 and consistency 51 are below Clash pacing/);
   assert.ok(targetFinding);
   assert.match(targetFinding.message, /Recommendations can focus on those gaps/);
 });
@@ -810,23 +894,8 @@ function createDimension(key: string, label: string, score: number) {
 }
 
 function createGameChangerAnalysis(total: number) {
-  return {
-    summary: "",
-    counts: {
-      total,
-      unique: total,
-      commander: 0,
-      mainboard: total,
-      companion: 0,
-    },
-    bracket: {
-      bracketOneTwoLegal: total === 0,
-      bracketThreeLegal: total <= 3,
-      bracketThreeCap: 3,
-    },
-    findings: [],
-    taggedCards: [],
-  } as any;
+  const cards = total ? [{ ...createResolvedCard("mainboard", "Farewell", "Sorcery", ""), quantity: total }] : [];
+  return analyzeDeckGameChangers(createDocument(cards));
 }
 
 function createWinConditions(

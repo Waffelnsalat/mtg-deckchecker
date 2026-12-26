@@ -1,3 +1,4 @@
+import { hasMassLandDenial } from "./advancedRoles/detectors/interaction";
 import {
   DeckBracketAnalysis,
   DeckBracketModifier,
@@ -20,29 +21,28 @@ interface DeckBracketInput {
   targetBracket?: DeckBracketNumber;
 }
 
+// https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026
 const BRACKET_NAMES: Record<DeckBracketNumber, DeckBracketName> = {
   1: "Exhibition",
-  2: "Core",
-  3: "Upgraded",
-  4: "Optimized",
-  5: "cEDH",
+  2: "Battlecruiser",
+  3: "Clash",
+  4: "High-Power",
+  5: "Unlimited",
 };
 
-// Wizards' bracket descriptions refer to turns a player should generally
-// expect to play before winning or losing, not a guaranteed win turn.
 const BRACKET_PACE: Record<DeckBracketNumber, string> = {
-  1: "at least nine turns to show off a theme",
-  2: "at least eight turns with incremental, disruptable wins",
-  3: "at least six turns before a player wins or loses",
-  4: "at least four turns despite fast, efficient win conditions",
-  5: "games can end on any turn in a cEDH metagame",
+  1: "around nine setup turns, with theme first",
+  2: "around eight setup turns, with gradual wins",
+  3: "around seven setup turns, with more interaction",
+  4: "around five setup turns, with explosive plays",
+  5: "no setup-turn expectation",
 };
 const BRACKET_DISTINCTION: Record<DeckBracketNumber, string> = {
-  1: "theme and intent matter more than raw power",
-  2: "mechanical focus and card choices distinguish Core from Exhibition and Upgraded",
-  3: "speed and reliable early wins distinguish Upgraded from Optimized",
-  4: "competitive metagame fit distinguishes Optimized from cEDH",
-  5: "cEDH metagame fit and playing to win define this bracket",
+  1: "theme and table agreement come first; normally no Game Changers",
+  2: "focused plans with low early pressure and no Game Changers",
+  3: "up to three Game Changers, none from Permanent Fast Mana",
+  4: "up to six Game Changers, including up to three Permanent Fast Mana; no mass land denial",
+  5: "no bracket restrictions; this includes cEDH but does not imply competitive strength",
 };
 
 const BRACKET_BANDS: Record<
@@ -73,16 +73,21 @@ const BRACKET_GATE_GAP_BUDGETS: Partial<Record<DeckBracketNumber, number>> = {
 };
 
 export function analyzeDeckBracket(input: DeckBracketInput): DeckBracketAnalysis {
+  const extraTurns = countMatchingCards(input.document, isExtraTurnCard);
   const signals = {
     gameChangers: input.gameChangers.counts.total,
+    permanentFastMana: input.gameChangers.counts.permanentFastMana,
     exactCombos: input.winConditions.combos.exactCount,
     twoCardCombos: getTwoCardComboCount(input.winConditions),
-    extraTurns: countMatchingCards(input.document, isExtraTurnCard),
+    extraTurns,
+    multipleExtraTurns: extraTurns >= 2 || (extraTurns === 1 && countMatchingCards(input.document, grantsMultipleTurns) > 0),
     massLandDenial: countMatchingCards(input.document, isMassLandDenialCard),
   };
 
-  const powerBracketInfo = getPowerBracketRead(input.power, signals, input.targetBracket);
   const rulesFloor = getRulesFloor(input.gameChangers, signals);
+  // Target tolerance must not hide a conflict with the bracket guidelines.
+  const powerTarget = input.targetBracket && input.targetBracket >= rulesFloor ? input.targetBracket : undefined;
+  const powerBracketInfo = getPowerBracketRead(input.power, signals, powerTarget);
   const adjustedByRules = rulesFloor > powerBracketInfo.bracket;
   const recommendedBracket = Math.max(powerBracketInfo.bracket, rulesFloor) as DeckBracketNumber;
   const recommendedModifier = adjustedByRules ? "-" : powerBracketInfo.modifier;
@@ -218,8 +223,7 @@ function getPowerBracketRead(
   if (
     targetBracket === 2 &&
     score < BRACKET_BANDS[2].max + (BRACKET_OVER_SCORE_MARGIN[2] ?? 0) &&
-    (upgradedSignals || nearUpgradedSignals) &&
-    !hasHardUpgradePressure(signals, speed, consistency, closing)
+    (upgradedSignals || nearUpgradedSignals)
   ) {
     return {
       bracket: 2,
@@ -255,8 +259,7 @@ function getPowerBracketRead(
   if (
     targetBracket === 3 &&
     score < BRACKET_BANDS[3].max + (BRACKET_OVER_SCORE_MARGIN[3] ?? 0) &&
-    (optimizedSignals || nearOptimizedSignals) &&
-    !hasHardOptimizedPressure(signals, speed, consistency, closing)
+    (optimizedSignals || nearOptimizedSignals)
   ) {
     return {
       bracket: 3,
@@ -277,19 +280,6 @@ function getPowerBracketRead(
       ? "-"
       : getBandModifier(score, BRACKET_BANDS[4].min, BRACKET_BANDS[4].max),
   };
-}
-
-function hasHardUpgradePressure(
-  signals: DeckBracketAnalysis["signals"], speed: number, consistency: number, closing: number,
-) {
-  return signals.gameChangers > 0 || hasHardOptimizedPressure(signals, speed, consistency, closing);
-}
-
-function hasHardOptimizedPressure(
-  signals: DeckBracketAnalysis["signals"], speed: number, consistency: number, closing: number,
-) {
-  return signals.extraTurns > 0 || signals.massLandDenial > 0 ||
-    (signals.twoCardCombos > 0 && speed >= 74 && consistency >= 66 && closing >= 78);
 }
 
 function getBestUpgradedGateGap(input: {
@@ -381,32 +371,11 @@ function getRulesFloor(
   gameChangers: DeckGameChangerAnalysis,
   signals: DeckBracketAnalysis["signals"],
 ): DeckBracketNumber {
-  let floor: DeckBracketNumber = 1;
-
-  if (gameChangers.counts.total > 0) {
-    floor = 3;
+  if (signals.massLandDenial > 0 || !gameChangers.bracket.bracketFourLegal) return 5;
+  if (!gameChangers.bracket.bracketThreeLegal || signals.twoCardCombos > 0 || signals.multipleExtraTurns) {
+    return 4;
   }
-
-  if (!gameChangers.bracket.bracketThreeLegal) {
-    floor = 4;
-  }
-
-  if (signals.twoCardCombos > 0) {
-    // An exact two-card combo is a reason to discuss expected win turns.
-    // The official Bracket 3 guidance allows later, infrequent combos;
-    // card count alone does not establish an Optimized (Bracket 4) deck.
-    floor = Math.max(floor, 3) as DeckBracketNumber;
-  }
-
-  if (signals.massLandDenial > 0) {
-    floor = 4;
-  }
-
-  if (signals.extraTurns >= 2) {
-    floor = 4;
-  }
-
-  return floor;
+  return signals.gameChangers > 0 ? 3 : 1;
 }
 
 function buildBracketSummary(input: {
@@ -443,7 +412,7 @@ function buildBracketSummary(input: {
     `Final read: ${recommendedLabel} (${recommendedName})`,
     `- Expected experience: ${BRACKET_PACE[input.recommendedBracket]}; confirm deck intent and typical win turns with the table`,
     `- Key distinction: ${BRACKET_DISTINCTION[input.recommendedBracket]}`,
-    `- Power read: ${powerLabel}`,
+    `- Power read: ${powerLabel} (${BRACKET_NAMES[input.powerBracketInfo.bracket]})`,
     `- Rules floor: ${rulesFloorText}`,
     `- Main drivers: ${driversText}`,
   ];
@@ -472,7 +441,7 @@ function buildBracketFindings(input: {
 
   findings.push({
     code: "bracket_read",
-    title: `Recommended bracket: ${formatBracketLabel(input.recommendedBracket, input.recommendedModifier)}`,
+    title: `Recommended: ${formatBracketLabel(input.recommendedBracket, input.recommendedModifier)} (${BRACKET_NAMES[input.recommendedBracket]})`,
     status: getBracketReadFindingStatus(input),
     message: `Power profile reads as ${formatBracketLabel(input.powerBracketInfo.bracket, input.powerBracketInfo.modifier)}. Rules floor is Bracket ${input.rulesFloor}. Final recommendation is ${formatBracketLabel(input.recommendedBracket, input.recommendedModifier)} (${BRACKET_NAMES[input.recommendedBracket]}).`,
   });
@@ -481,7 +450,7 @@ function buildBracketFindings(input: {
     code: "bracket_expected_pace",
     title: "Check the expected game length and deck intent",
     status: "note",
-    message: `Wizards describes Bracket ${input.recommendedBracket} as ${BRACKET_PACE[input.recommendedBracket]}. ${BRACKET_DISTINCTION[input.recommendedBracket]}. This analyzer estimates power from the decklist; it cannot measure actual win turns, identify a thematic exception, or verify cEDH metagame intent. Confirm those expectations before playing.`,
+    message: `Bracket ${input.recommendedBracket} (${BRACKET_NAMES[input.recommendedBracket]}): ${BRACKET_PACE[input.recommendedBracket]}. This is guidance, not a minimum turn count. Confirm the plan and typical win turns with the table.`,
   });
 
   if (input.targetComparison) {
@@ -500,7 +469,7 @@ function buildBracketFindings(input: {
         ? "Bracket barometers support the target bracket"
         : "Bracket floor was raised by barometers",
       status: getTargetAwareFindingStatus(input, "warning"),
-      message: `The raw power read looked closer to ${formatBracketLabel(input.powerBracketInfo.bracket, input.powerBracketInfo.modifier)}, but the rules floor is ${describeRulesFloor(input.rulesFloor, input.signals, input.gameChangers)}.`,
+      message: `The raw power read looked closer to ${formatBracketLabel(input.powerBracketInfo.bracket, input.powerBracketInfo.modifier)}, but the rules floor is ${describeRulesFloor(input.rulesFloor, input.signals, input.gameChangers)}`,
     });
   }
 
@@ -528,9 +497,7 @@ function buildBracketFindings(input: {
         input,
         input.gameChangers.bracket.bracketThreeLegal ? "note" : "risk",
       ),
-      message: input.gameChangers.bracket.bracketThreeLegal
-        ? `${input.signals.gameChangers} Game Changer${input.signals.gameChangers === 1 ? "" : "s"} rule the deck out of Bracket 1-2 under the current Commander rules.`
-        : `${input.signals.gameChangers} Game Changers exceed the current Bracket 3 cap of ${input.gameChangers.bracket.bracketThreeCap}, so the deck cannot sit below Bracket 4.`,
+      message: input.gameChangers.summary,
     });
   }
 
@@ -538,10 +505,10 @@ function buildBracketFindings(input: {
     findings.push({
       code: "bracket_two_card_combo",
       title: isTargetAligned(input)
-        ? "Exact two-card infinite combos support the bracket read"
-        : "Exact two-card infinite combos are present",
+        ? "Two-card combos fit the selected bracket"
+        : "Check the intent of two-card combos",
       status: getTargetAwareFindingStatus(input, "warning"),
-      message: `${input.signals.twoCardCombos} exact two-card game-ending, lockout, or infinite combo line${input.signals.twoCardCombos === 1 ? "" : "s"} were found. Core excludes these lines; for Upgraded, check whether they can frequently decide a game before turn six. A fast, reliable line points toward Optimized or higher.`,
+      message: "Planned two-card combos point to Bracket 4 or higher, even late in the game. Exact matches are treated as planned; confirm incidental lines with your table.",
     });
   }
 
@@ -553,12 +520,12 @@ function buildBracketFindings(input: {
         : "Extra turn cards are present",
       status: getTargetAwareFindingStatus(
         input,
-        input.signals.extraTurns >= 2 ? "warning" : "note",
+        input.signals.multipleExtraTurns ? "warning" : "note",
       ),
       message:
-        input.signals.extraTurns >= 2
-          ? `${input.signals.extraTurns} extra-turn cards were found, which pushes the deck toward higher-bracket expectations.`
-          : "At least one extra-turn card was found. It does not hard-lock the bracket by itself, but it does push the read upward.",
+        input.signals.multipleExtraTurns
+          ? "The list suggests a plan to take multiple extra turns (Bracket 4 or higher). Confirm intent with your table."
+          : "A single extra turn fits Brackets 1-3. If you plan to repeat it or take several turns with one card, aim for Bracket 4 or higher.",
     });
   }
 
@@ -569,7 +536,7 @@ function buildBracketFindings(input: {
         ? "Mass land denial supports the bracket read"
         : "Mass land denial is present",
       status: getTargetAwareFindingStatus(input, "warning"),
-      message: `${input.signals.massLandDenial} mass land denial card${input.signals.massLandDenial === 1 ? "" : "s"} were found, which pushes the deck into higher-bracket expectations.`,
+      message: "Mass land denial points to Bracket 5 (Unlimited), even with a lower power score.",
     });
   }
 
@@ -614,32 +581,17 @@ function describeRulesFloor(
   gameChangers: DeckGameChangerAnalysis,
 ) {
   if (rulesFloor <= 1) {
-    return "Bracket 1 because no hard bracket barometer is present";
+    return "Bracket 1 (Exhibition): no higher floor detected";
   }
 
   const reasons: string[] = [];
-
-  if (gameChangers.counts.total > 0) {
-    reasons.push(
-      gameChangers.bracket.bracketThreeLegal
-        ? `${formatCount(gameChangers.counts.total, "Game Changer")} remove Brackets 1-2`
-        : `${formatCount(gameChangers.counts.total, "Game Changer")} exceed the Bracket 3 cap`,
-    );
-  }
-
+  if (signals.gameChangers > 0) reasons.push(gameChangers.summary);
   if (signals.twoCardCombos > 0) {
-    reasons.push(`the presence of ${formatCount(signals.twoCardCombos, "exact two-card combo")} warrants an Upgraded-or-higher win-turn check`);
+    reasons.push(`${formatCount(signals.twoCardCombos, "exact two-card combo")} (assumed intentional): Bracket 4 or higher.`);
   }
-
-  if (signals.massLandDenial > 0) {
-    reasons.push(`${formatCount(signals.massLandDenial, "mass land denial card")} set an Optimized floor`);
-  }
-
-  if (signals.extraTurns >= 2) {
-    reasons.push(`${formatCount(signals.extraTurns, "extra-turn card")} set an Optimized floor`);
-  }
-
-  return `Bracket ${rulesFloor} because ${formatList(reasons)}`;
+  if (signals.massLandDenial > 0) reasons.push("Mass land denial: Bracket 5.");
+  if (signals.multipleExtraTurns) reasons.push("Multiple planned extra turns suggest Bracket 4 or higher.");
+  return `Bracket ${rulesFloor} (${BRACKET_NAMES[rulesFloor]}): ${reasons.join(" ")}`;
 }
 
 function describeMainBracketDrivers(
@@ -660,7 +612,7 @@ function describeMainBracketDrivers(
     drivers.push(formatCount(signals.massLandDenial, "mass land denial card"));
   }
 
-  if (signals.extraTurns > 0) {
+  if (signals.multipleExtraTurns) {
     drivers.push(formatCount(signals.extraTurns, "extra-turn card"));
   }
 
@@ -680,7 +632,7 @@ function describeWhyNotHigher(input: {
   signals: DeckBracketAnalysis["signals"];
 }) {
   if (input.recommendedBracket >= 5) {
-    return "It is already Bracket 5 because the cEDH gate is met by power score, speed, consistency, closing power, interaction, and fast win pressure or an overwhelming power profile.";
+    return "Unlimited is the highest bracket. A Bracket 5 recommendation does not by itself indicate a cEDH deck.";
   }
 
   const nextBracket = (input.recommendedBracket + 1) as DeckBracketNumber;
@@ -701,7 +653,7 @@ function getMissingCoreGateReasons(power: DeckPowerAnalysis) {
     return [`power score ${formatScore(power.powerScore)} is below ${BRACKET_BANDS[1].max}`];
   }
 
-  return ["the deck already clears the Core power band"];
+  return ["the deck already clears the Battlecruiser power band"];
 }
 
 function getMissingUpgradedGateReasons(
@@ -716,22 +668,22 @@ function getMissingUpgradedGateReasons(
   const reasons: string[] = [];
 
   if (speed < 60 && consistency < 60) {
-    reasons.push(`speed ${Math.round(speed)} and consistency ${Math.round(consistency)} are below upgraded pacing`);
+    reasons.push(`speed ${Math.round(speed)} and consistency ${Math.round(consistency)} are below Clash pacing`);
   }
 
   if (closing < 64) {
-    reasons.push(`closing power ${Math.round(closing)} is below upgraded pressure`);
+    reasons.push(`closing power ${Math.round(closing)} is below Clash pressure`);
   }
 
   if (mana < 54) {
-    reasons.push(`mana quality ${Math.round(mana)} is below the upgraded gate`);
+    reasons.push(`mana quality ${Math.round(mana)} is below the Clash gate`);
   }
 
   if (interaction < 54 && signals.exactCombos === 0) {
     reasons.push("it lacks either strong interaction or fast combo pressure");
   }
 
-  return reasons.length > 0 ? reasons : ["the upgraded gate is barely missed by the combined profile"];
+  return reasons.length > 0 ? reasons : ["the Clash gate is barely missed by the combined profile"];
 }
 
 function getMissingOptimizedGateReasons(
@@ -761,10 +713,10 @@ function getMissingOptimizedGateReasons(
   }
 
   if (interaction < 46 && signals.exactCombos === 0 && signals.gameChangers === 0) {
-    reasons.push("interaction/combo pressure is below the optimized gate");
+    reasons.push("interaction/combo pressure is below the High-Power gate");
   }
 
-  return reasons.length > 0 ? reasons : ["the optimized gate is met only by rules floor, not by the full power profile"];
+  return reasons.length > 0 ? reasons : ["the High-Power gate is met only by rules floor, not by the full power profile"];
 }
 
 function getMissingCedhGateReasons(
@@ -798,10 +750,10 @@ function getMissingCedhGateReasons(
   }
 
   if (signals.exactCombos === 0 && signals.gameChangers < 2) {
-    reasons.push("it lacks the fast combo or Game Changer pressure expected at cEDH");
+    reasons.push("it lacks the fast combo or Game Changer pressure expected at Unlimited");
   }
 
-  return reasons.length > 0 ? reasons : ["the cEDH gate is missed by the combined profile"];
+  return reasons.length > 0 ? reasons : ["the Unlimited gate is missed by the combined profile"];
 }
 
 function formatCount(count: number, singular: string) {
@@ -1007,10 +959,10 @@ function getBracketTwoFitBlockers(
   }
 
   if (signals.exactCombos > 0 && (speed >= 54 || consistency >= 56 || closing >= 70)) {
-    blockers.push("exact combo pressure would need to be removed or slowed below the upgraded gate");
+    blockers.push("exact combo pressure would need to be removed or slowed below the Clash gate");
   }
 
-  return blockers.length > 0 ? blockers.slice(0, 3) : ["the deck would need to stop clearing the upgraded bracket gates"];
+  return blockers.length > 0 ? blockers.slice(0, 3) : ["the deck would need to stop clearing the Clash bracket gates"];
 }
 
 function getBracketThreeFitBlockers(
@@ -1040,10 +992,10 @@ function getBracketThreeFitBlockers(
   }
 
   if (interaction >= 46 || signals.exactCombos > 0 || signals.gameChangers > 0) {
-    blockers.push("interaction, combo, or Game Changer pressure would need to stop clearing the optimized gate");
+    blockers.push("interaction, combo, or Game Changer pressure would need to stop clearing the High-Power gate");
   }
 
-  return blockers.length > 0 ? blockers.slice(0, 4) : ["the deck would need to stop clearing the optimized bracket gate"];
+  return blockers.length > 0 ? blockers.slice(0, 4) : ["the deck would need to stop clearing the High-Power bracket gate"];
 }
 
 function getBracketFourFitBlockers(
@@ -1080,7 +1032,7 @@ function getBracketFourFitBlockers(
     blockers.push("fast combo or multiple Game Changer pressure would need to be reduced");
   }
 
-  return blockers.length > 0 ? blockers.slice(0, 4) : ["the deck would need to stop clearing the cEDH bracket gate"];
+  return blockers.length > 0 ? blockers.slice(0, 4) : ["the deck would need to stop clearing the Unlimited bracket gate"];
 }
 
 function getMissingTargetBracketReasons(
@@ -1114,54 +1066,37 @@ function getTwoCardComboCount(winConditions: DeckWinConditionAnalysis) {
 
   return winConditions.combos.exact.filter((combo) => {
     const uniqueCards = new Set(combo.cardNames.map((name) => normalizeText(name)));
-    return uniqueCards.size <= 2 && isBracketFloorCombo(combo);
+    return uniqueCards.size === 2;
   }).length;
-}
-
-function isBracketFloorCombo(combo: DeckWinConditionAnalysis["combos"]["exact"][number]) {
-  if (combo.lineType === "finisher") {
-    return true;
-  }
-
-  const lockout = [...combo.outcomeNames, combo.description].some((text) =>
-    /\block(?:out)?\b|\bskip(?:s)? (?:their|your) untap steps?\b/i.test(text),
-  );
-  return lockout || combo.outcomeNames.some((name) =>
-    /\binfinite\b[\s\S]{0,80}\b(?:mana|tokens?|draw|cards?|damage|life|mill|turns?|combat|storm)\b|\btreasure tokens?\b|\bstorm count\b/i.test(
-      name,
-    ),
-  );
 }
 
 function countMatchingCards(
   document: DeckResolutionDocument,
   matcher: (card: ScryfallCard) => boolean,
 ) {
-  return document.result.resolvedCards.filter(
-    (card) =>
-      (card.section === "commander" ||
-        card.section === "mainboard" ||
-        card.section === "companion") &&
+  return document.result.resolvedCards
+    .filter((card) =>
+      (card.section === "commander" || card.section === "mainboard" || card.section === "companion") &&
       matcher(card.card),
-  ).length;
+    )
+    .reduce((sum, card) => sum + card.quantity, 0);
+}
+
+// Count explicit multiple turns, but not variable outcomes like a coin-flip ultimate.
+function grantsMultipleTurns(card: ScryfallCard) {
+  return getCardSegments(card).some((segment) =>
+    /\btakes? (?:two|three|four|five) extra turns\b/.test(segment),
+  );
 }
 
 function isExtraTurnCard(card: ScryfallCard) {
   return getCardSegments(card).some((segment) =>
-    /\b(?:take|takes) (?:an|one|two|three|x|that many) extra turns?\b/.test(segment),
+    /\b(?:take|takes) (?:an|one|two|three|four|five|x|that many) extra turns?\b/.test(segment),
   );
 }
 
 function isMassLandDenialCard(card: ScryfallCard) {
-  return getCardSegments(card).some(
-    (segment) =>
-      /\bdestroy all (?:nonbasic )?lands\b/.test(segment) ||
-      /\bexile all lands\b/.test(segment) ||
-      /\breturn all lands to (?:their owners'|owners'|their owner's) hands\b/.test(segment) ||
-      /\beach player sacrifices all lands\b/.test(segment) ||
-      /\bplayers can't play lands\b/.test(segment) ||
-      /\blands don't untap during their controllers' untap steps\b/.test(segment),
-  );
+  return getCardSegments(card).some(hasMassLandDenial);
 }
 
 function getCardSegments(card: ScryfallCard) {

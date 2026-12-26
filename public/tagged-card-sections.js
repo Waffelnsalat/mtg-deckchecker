@@ -316,7 +316,7 @@ window.MtgDeckcheckerTaggedCardSections = {
           const displayName =
             card.name === card.matchedName ? card.name : `${card.matchedName} (${card.name})`;
           return createListItem(
-            `${card.quantity}x ${displayName} [${formatTag("deckSection", card.section)}]`,
+            `${card.quantity}x ${displayName} [${formatTag("deckSection", card.section)}] | ${card.category}`,
           );
         },
       });

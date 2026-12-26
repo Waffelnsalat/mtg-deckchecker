@@ -718,6 +718,7 @@ const summaryPanelsController = window.MtgDeckcheckerSummaryPanels.create({
       powerRead: bracketPowerRead,
       rulesFloor: bracketRulesFloor,
       gameChangers: bracketGameChangers,
+      permanentFastMana: document.querySelector("#bracket-fast-mana"),
       twoCardCombos: bracketTwoCardCombos,
       extraTurns: bracketExtraTurns,
       landDenial: bracketLandDenial,

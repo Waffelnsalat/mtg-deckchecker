@@ -26,7 +26,9 @@ test("analyzeDeckGameChangers counts commander, mainboard, and companion game ch
   assert.equal(analysis.counts.mainboard, 2);
   assert.equal(analysis.counts.companion, 0);
   assert.equal(analysis.bracket.bracketOneTwoLegal, false);
-  assert.equal(analysis.bracket.bracketThreeLegal, true);
+  assert.equal(analysis.bracket.bracketThreeLegal, false);
+  assert.equal(analysis.counts.permanentFastMana, 1);
+  assert.equal(analysis.bracket.bracketFourLegal, true);
 });
 
 test("analyzeDeckGameChangers tracks bracket thresholds", () => {
@@ -40,7 +42,7 @@ test("analyzeDeckGameChangers tracks bracket thresholds", () => {
   const capped = analyzeDeckGameChangers(
     createDocument([
       createResolvedCard("commander", 1, "Grand Arbiter Augustin IV", "Legendary Creature - Human Advisor", 4),
-      createResolvedCard("mainboard", 1, "Mana Vault", "Artifact", 1),
+      createResolvedCard("mainboard", 1, "Entomb", "Instant", 1),
       createResolvedCard("mainboard", 1, "The One Ring", "Legendary Artifact", 4),
       createResolvedCard("mainboard", 97, "Island", "Basic Land - Island", 0),
     ]),
@@ -97,6 +99,24 @@ test("analyzeDeckGameChangers matches front-face names on modal cards", () => {
 
   assert.equal(analysis.counts.total, 1);
   assert.equal(analysis.taggedCards[0]?.matchedName, "Tergrid, God of Fright");
+});
+
+test("December updates add ten categorized cards and remove four", () => {
+  const added = [
+    "Demonic Consultation", "Entomb", "Tainted Pact", "Displacer Kitten",
+    "Griselbrand", "Mana Drain", "Sylvan Primordial", "Gemstone Caverns", "Mox Amber", "Mox Opal",
+  ];
+  const removed = ["Biorhythm", "Coalition Victory", "Consecrated Sphinx", "Panoptic Mirror"];
+  const result = analyzeDeckGameChangers(createDocument([
+    ...[...added, ...removed, "Sol Ring"].map(name => createResolvedCard("mainboard", 1, name, "Artifact", 1)),
+    createResolvedCard("sideboard", 1, "Chrome Mox", "Artifact", 0),
+  ]));
+  assert.deepEqual(result.taggedCards.map(c => c.matchedName), added.sort());
+  assert.equal(result.counts.permanentFastMana, 3);
+  assert.equal(result.bracket.bracketFourLegal, false);
+  assert.equal(result.taggedCards.find(c => c.name === "Tainted Pact")?.category, "Tutors");
+  assert.equal(result.taggedCards.find(c => c.name === "Displacer Kitten")?.category, "Combo Pieces");
+  assert.equal(result.taggedCards.find(c => c.name === "Mana Drain")?.category, "Resource Advantage");
 });
 
 function createDocument(resolvedCards: ResolvedDeckCard[]): DeckResolutionDocument {

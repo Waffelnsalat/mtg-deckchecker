@@ -1776,6 +1776,8 @@ html[data-theme="dark"] .loading-dialog {
 
 .bracket-prompt-dialog {
   width: min(720px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
 }
 
 .bracket-prompt-dialog::before,

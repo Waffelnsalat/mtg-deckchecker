@@ -50,13 +50,14 @@ window.MtgDeckcheckerSummaryPanels = {
 
     function renderBracket(bracket) {
       elements.bracket.summary.textContent = bracket.summary;
-      elements.bracket.recommended.textContent = bracket.recommendedLabel;
+      elements.bracket.recommended.textContent = `${bracket.recommendedLabel} | ${bracket.recommendedName}`;
       elements.bracket.target.textContent = bracket.targetLabel
         ? `${bracket.targetLabel} | ${bracket.targetName}`
         : "Not set";
       elements.bracket.powerRead.textContent = `${bracket.powerLabel} | ${bracket.powerName}`;
       elements.bracket.rulesFloor.textContent = bracket.rulesFloorLabel;
       elements.bracket.gameChangers.textContent = String(bracket.signals.gameChangers);
+      elements.bracket.permanentFastMana.textContent = String(bracket.signals.permanentFastMana);
       elements.bracket.twoCardCombos.textContent = String(bracket.signals.twoCardCombos);
       elements.bracket.extraTurns.textContent = String(bracket.signals.extraTurns);
       elements.bracket.landDenial.textContent = String(bracket.signals.massLandDenial);

@@ -335,7 +335,15 @@ export interface DeckConsistencyAnalysis {
   taggedCards: TutorTaggedCard[];
 }
 
+export type GameChangerCategory =
+  | "Disruption"
+  | "Tutors"
+  | "Resource Advantage"
+  | "Permanent Fast Mana"
+  | "Combo Pieces";
+
 export interface GameChangerTaggedCard {
+  category: GameChangerCategory;
   name: string;
   quantity: number;
   section: DeckSection;
@@ -345,6 +353,7 @@ export interface GameChangerTaggedCard {
 export interface DeckGameChangerAnalysis {
   summary: string;
   counts: {
+    permanentFastMana: number;
     total: number;
     unique: number;
     commander: number;
@@ -355,6 +364,9 @@ export interface DeckGameChangerAnalysis {
     bracketOneTwoLegal: boolean;
     bracketThreeLegal: boolean;
     bracketThreeCap: number;
+    bracketFourLegal: boolean;
+    bracketFourCap: number;
+    bracketFourFastManaCap: number;
   };
   findings: DeckStructureFinding[];
   taggedCards: GameChangerTaggedCard[];
@@ -833,10 +845,10 @@ export type DeckBracketModifier = "-" | "" | "+";
 
 export type DeckBracketName =
   | "Exhibition"
-  | "Core"
-  | "Upgraded"
-  | "Optimized"
-  | "cEDH";
+  | "Battlecruiser"
+  | "Clash"
+  | "High-Power"
+  | "Unlimited";
 
 export interface DeckBracketAnalysis {
   summary: string;
@@ -859,9 +871,11 @@ export interface DeckBracketAnalysis {
   adjustedByRules: boolean;
   signals: {
     gameChangers: number;
+    permanentFastMana: number;
     exactCombos: number;
     twoCardCombos: number;
     extraTurns: number;
+    multipleExtraTurns: boolean;
     massLandDenial: number;
   };
   findings: DeckStructureFinding[];

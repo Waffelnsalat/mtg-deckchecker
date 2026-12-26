@@ -1,9 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.5.0 - 2026-12-26
 
-- Bracket-Einstufung behandelt Zweikarten-Combos anhand des erwarteten Spieltempos statt automatisch als Bracket 4; Game-Changer-Liste mit Wizards-Stand Februar 2026 abgeglichen.
-- Die vom Nutzer bereitgestellte Bracket-Uebersicht ist in Tempo-, Intent- und Nachbar-Bracket-Erklaerungen eingearbeitet; Zweikarten-Lockouts werden als Combo-Signal gezaehlt.
+### Commander-Brackets
+
+- Commander-Brackets vom 14.12.2026: Exhibition, Battlecruiser, Clash, High-Power und Unlimited in Auswahl, Ergebnissen und Erklaerungen.
+- 59 Game Changers mit fuenf Kategorien und separater Permanent-Fast-Mana-Grenze. Geplante Zweikarten-Kombos und mehrere Extrazuege ab Bracket 4, Mass Land Denial ab Bracket 5.
+- Die Anzeige nennt Nummer und Namen von Empfehlung und Ziel, erklaert das erwartete Spieltempo und zeigt Permanent Fast Mana separat. Unlimited bedeutet nicht automatisch cEDH.
+- [Wizards-Update vom 14.12.2026](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) und [Commander-Entbannungen](https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026).
+
+### Weitere Aenderungen seit 1.4.0
+
 - Standalone Combo Finder samt separatem API-Endpunkt entfernt. Die Combo-Bewertung im Analyzer bleibt bestehen.
 - Unabhaengige externe Analyseabfragen laufen parallel; identische Commander-Spellbook-Abfragen werden kurzzeitig geteilt und gecacht.
 - Der Analyse-Endpunkt liefert `Server-Timing` fuer Kartenaufloesung, externe Abfragen und restliche Analyse.

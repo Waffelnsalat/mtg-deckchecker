@@ -240,8 +240,11 @@ function createInput(overrides: Record<string, any> = {}) {
     },
     gameChangers: {
       summary: "",
-      counts: { total: 0, unique: 0, commander: 0, mainboard: 0, companion: 0 },
-      bracket: { bracketOneTwoLegal: true, bracketThreeLegal: true, bracketThreeCap: 3 },
+      counts: { total: 0, unique: 0, commander: 0, mainboard: 0, companion: 0, permanentFastMana: 0 },
+      bracket: {
+        bracketOneTwoLegal: true, bracketThreeLegal: true, bracketThreeCap: 3,
+        bracketFourLegal: true, bracketFourCap: 6, bracketFourFastManaCap: 3,
+      },
       findings: [],
       taggedCards: [],
     },

@@ -114,6 +114,25 @@ test("buildAnalysisSources reports ready optional sources when data is present",
   assert.equal(sources.recommander.status, "ok");
 });
 
+test("the visible release badge, config, package and changelog refer to the same release", () => {
+  const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+  const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
+  const html = readFileSync("public/index.html", "utf8");
+  const badge = html.match(/<a\s+id="version-badge"[^>]*>\s*(.*?)\s*<\/a>/);
+  const sandbox = { window: {} as { MtgDeckcheckerFrontendConfig?: { appVersion: string; releaseNotesUrl: string } } };
+  runInNewContext(readFileSync("public/frontend-config.js", "utf8"), sandbox);
+  const config = sandbox.window.MtgDeckcheckerFrontendConfig;
+  const release = readFileSync("CHANGELOG.md", "utf8").match(/^## (\d+\.\d+\.\d+) - (\d{4}-\d{2}-\d{2})/m);
+  assert.equal(release?.[1], version);
+  assert.equal(lock.version, version);
+  assert.equal(lock.packages[""].version, version);
+  assert.equal(badge?.[1], `v${version}`);
+  assert.ok(config);
+  assert.equal(config.appVersion, version);
+  assert.ok(config?.releaseNotesUrl.endsWith(`CHANGELOG.md#${version.replaceAll(".", "")}---${release?.[2]}`));
+  assert.ok(badge?.[0].includes(`href="${config.releaseNotesUrl}"`));
+});
+
 test("advanced UI smoke anchors and card breakdown data stay wired", () => {
   const html = readFileSync("public/index.html", "utf8");
   const frontendConfig = readFileSync("public/frontend-config.js", "utf8");

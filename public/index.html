@@ -21,12 +21,12 @@
           <a
             id="version-badge"
             class="version-badge"
-            href="https://github.com/Waffelnsalat/mtg-deckchecker/blob/main/CHANGELOG.md#140---2026-08-05"
+            href="https://github.com/Waffelnsalat/mtg-deckchecker/blob/main/CHANGELOG.md#150---2026-12-26"
             target="_blank"
             rel="noreferrer noopener"
             aria-label="Open release notes"
           >
-            v1.4.0
+            v1.5.0
           </a>
           <button
             id="theme-toggle"
@@ -395,13 +395,13 @@
                   <section class="note-box bracket-box">
                     <h3>Bracket Read</h3>
                     <p id="bracket-summary" class="strategy-summary">
-                      The bracket read combines the power profile with current Commander bracket rules and higher-bracket barometers.
+                      The December 2026 Commander brackets combine deck intent and table expectations.
                     </p>
 
                     <div class="future-grid ramp-grid">
                       <article class="future-stat">
                         <span>Recommended</span>
-                        <strong id="bracket-recommended">Bracket 1</strong>
+                        <strong id="bracket-recommended">Not set</strong>
                       </article>
                       <article class="future-stat">
                         <span>User Target</span>
@@ -409,22 +409,26 @@
                       </article>
                       <article class="future-stat">
                         <span>Power Read</span>
-                        <strong id="bracket-power-read">Bracket 1</strong>
+                        <strong id="bracket-power-read">Not set</strong>
                       </article>
                       <article class="future-stat">
                         <span>Rules Floor</span>
-                        <strong id="bracket-rules-floor">Bracket 1</strong>
+                        <strong id="bracket-rules-floor">Not set</strong>
                       </article>
                       <article class="future-stat">
                         <span>Game Changers</span>
                         <strong id="bracket-game-changers">0</strong>
                       </article>
                       <article class="future-stat">
+                        <span>Permanent Fast Mana</span>
+                        <strong id="bracket-fast-mana">0</strong>
+                      </article>
+                      <article class="future-stat">
                         <span>2-Card Combos</span>
                         <strong id="bracket-two-card-combos">0</strong>
                       </article>
                       <article class="future-stat">
-                        <span>Extra Turns</span>
+                        <span>Extra-Turn Cards</span>
                         <strong id="bracket-extra-turns">0</strong>
                       </article>
                       <article class="future-stat">
@@ -1763,33 +1767,33 @@
           <h2 id="target-bracket-title" class="loading-title">Choose the target bracket</h2>
         </div>
         <p class="loading-copy bracket-prompt-copy">
-          Pick the bracket the deck is aiming for. The scan compares the actual read against this target before suggestions.
+          Planned two-card combos or multiple extra turns point to Bracket 4 or higher. Mass land denial points to Bracket 5.
         </p>
         <div class="bracket-choice-grid">
           <button type="button" class="bracket-choice-button" data-target-bracket-choice="1">
             <span>Bracket 1</span>
             <strong>Exhibition</strong>
-            <small>Very casual, low-pressure tables.</small>
+            <small>Theme first. About 9 setup turns, no Game Changers.</small>
           </button>
           <button type="button" class="bracket-choice-button" data-target-bracket-choice="2">
             <span>Bracket 2</span>
-            <strong>Core</strong>
-            <small>Precon-ish and lightly tuned decks.</small>
+            <strong>Battlecruiser</strong>
+            <small>Gradual wins. About 8 setup turns, no Game Changers.</small>
           </button>
           <button type="button" class="bracket-choice-button" data-target-bracket-choice="3">
             <span>Bracket 3</span>
-            <strong>Upgraded</strong>
-            <small>Cleaner shells with stronger support.</small>
+            <strong>Clash</strong>
+            <small>About 7 setup turns. Up to 3 Game Changers, none from Permanent Fast Mana.</small>
           </button>
           <button type="button" class="bracket-choice-button" data-target-bracket-choice="4">
             <span>Bracket 4</span>
-            <strong>Optimized</strong>
-            <small>Fast, tuned, and high-pressure play.</small>
+            <strong>High-Power</strong>
+            <small>About 5 setup turns. Up to 6 Game Changers, including up to 3 Permanent Fast Mana.</small>
           </button>
           <button type="button" class="bracket-choice-button" data-target-bracket-choice="5">
             <span>Bracket 5</span>
-            <strong>cEDH</strong>
-            <small>Top-end competitive intent.</small>
+            <strong>Unlimited</strong>
+            <small>No bracket limits. Includes cEDH and other high-powered decks.</small>
           </button>
         </div>
         <div class="bracket-prompt-actions">

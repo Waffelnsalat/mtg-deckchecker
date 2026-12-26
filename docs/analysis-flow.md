@@ -204,8 +204,8 @@ Category targets are not hard caps. If a deck plays more draw, ramp, protection,
 ```mermaid
 flowchart TD
   PowerScore[Power score + dimensions] --> PowerBracket[Power bracket read]
-  GameChangers[Game Changer count] --> RulesFloor[Rules floor]
-  TwoCardCombos[Exact two-card infinite combos] --> RulesFloor
+  GameChangers[Total Game Changers and Permanent Fast Mana subset] --> RulesFloor[Rules floor]
+  TwoCardCombos[Exact two-card combos] --> RulesFloor
   ExtraTurns[Extra turn count] --> RulesFloor
   LandDenial[Mass land denial count] --> RulesFloor
   PowerBracket --> FinalBracket[Recommended bracket]
@@ -214,9 +214,17 @@ flowchart TD
   FinalBracket --> TargetComparison
 ```
 
-The recommended bracket starts from the higher value between the power read and the rules floor. Game Changers, compact two-card combos, repeated extra turns, and mass land denial can lift a lower-power deck. An exact two-card combo alone calls for at least an Upgraded win-turn check; it does not automatically make the deck Optimized.
+The recommendation is the higher of the estimated power bracket and the detected floor. See the [Wizards update of December 14, 2026](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) and the [two Commander unbans](https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026). Commander legality comes from Scryfall, not the Game Changer list.
 
-Rules reference (checked 2026-09-25): the user-provided October 2025 Commander Brackets overview, [Wizards' October 2025 bracket expectations](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-october-21-2025), and [February 2026 Game Changer update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-february-9-2026). The distinction between adjacent brackets is theme (1/2), card choices and mechanical focus (2/3), speed (3/4), and cEDH metagame intent (4/5). A two-card game-ending, lockout, or infinite combo does not fit Core, while Upgraded expects no such win before turn six. Brackets 1 through 4 generally expect players to see at least 9, 8, 6, and 4 turns, respectively; cEDH can end on any turn. The numeric power and speed thresholds in this project are local estimates, not official Wizards cutoffs; actual win turns, thematic exceptions, and deck intent still need a pregame conversation.
+| Bracket | Approximate setup turns | Game Changers | Of which Permanent Fast Mana |
+| --- | --- | --- | --- |
+| 1 Exhibition | 9 | 0 | 0 |
+| 2 Battlecruiser | 8 | 0 | 0 |
+| 3 Clash | 7 | 3 | 0 |
+| 4 High-Power | 5 | 6 | 3 |
+| 5 Unlimited | No target | Unlimited | Unlimited |
+
+Only the official Permanent Fast Mana category counts for the subset (not Sol Ring or general ramp tags). Planned two-card combos and multiple extra turns point to at least 4. Mass land denial points to 5. Unlimited includes cEDH but does not certify competitive strength. The numeric score thresholds and +/- modifiers are local estimates, not Wizards rules.
 
 After that, `src/bracketAnalysis.ts` applies target-aware soft boundaries:
 
@@ -226,7 +234,7 @@ After that, `src/bracketAnalysis.ts` applies target-aware soft boundaries:
 - The current combined gate-gap budgets are 14 for Bracket 3, 16 for Bracket 4, and 12 for Bracket 5.
 - The current over-target tolerance is 0.36 for Bracket 2 and Bracket 3.
 
-Hard pressure still wins over soft tolerance. Game Changers, repeated extra turns, mass land denial, or an overwhelming cEDH profile can still force the higher bracket. Compact two-card combos are assessed alongside the deck's speed and consistency.
+Target tolerance never lowers the floor. The tool uses exact Commander Spellbook matches as evidence of intended two-card combos and checks for multiple extra-turn cards or an explicit grant of several turns. Missing data, accidental combos and repeated use of a single spell need manual review. Setup turns are expectations, not predicted wins.
 
 ## Key Weak Spots
 
