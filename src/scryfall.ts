@@ -1,4 +1,5 @@
 import { normalizeLookupKey } from "./decklist";
+import type { PriceQuote } from "./budgetAnalysis";
 import { mapWithConcurrency } from "./asyncUtils";
 import { ParsedDeckEntry, ResolvedDeckCard, ScryfallCard, UnresolvedDeckCard } from "./types";
 
@@ -230,6 +231,64 @@ async function fetchFuzzyCard(name: string): Promise<ScryfallCard> {
   return toPublicCardShape((await response.json()) as ScryfallCard);
 }
 
+const priceCache = new Map<string, { quote: PriceQuote | null; expires: number }>();
+const priceBatchSize = 18;
+
+// A successful empty search differs from an interrupted comparison.
+export async function lookupPaperPrices(cards: Pick<ScryfallCard, "oracle_id">[]) {
+  const ids = [...new Set(cards.map(card => card.oracle_id)
+    .filter((id): id is string => !!id && /^[a-f0-9-]{36}$/i.test(id)))];
+  const prices = new Map<string, PriceQuote>();
+  const pending: string[] = [];
+  for (const id of ids) {
+    const hit = priceCache.get(id);
+    if (!hit || hit.expires <= Date.now()) pending.push(id);
+    else if (hit.quote) prices.set(id, hit.quote);
+  }
+  let checked = 0;
+  const deadline = Date.now() + 10000;
+  for (let i = 0; i < pending.length && Date.now() < deadline; i += priceBatchSize) {
+    const batch = pending.slice(i, i + priceBatchSize);
+    const query = new URLSearchParams({
+      q: "game:paper is:nonfoil -is:promo -is:oversized eur>0 prefer:eur-low (" +
+        batch.map(id => "oracleid:" + id).join(" or ") + ")",
+      unique: "cards",
+    });
+    try {
+      await waitForScryfallTurn();
+      if (Date.now() >= deadline) break;
+      const response = await fetch(SCRYFALL_API_BASE + "/cards/search?" + query, {
+        headers: { Accept: "application/json", "User-Agent": "mtg-deckchecker/1.6.0" },
+        signal: AbortSignal.timeout(Math.max(1, deadline - Date.now())),
+      });
+      if (response.status === 429) registerScryfallBackoff(getRetryDelayMs(response, 1));
+      if (!response.ok && response.status !== 404) break;
+      if (response.ok) {
+        const result = await response.json() as {
+          data: Array<ScryfallCard & { set: string }>; warnings?: string[]; has_more?: boolean;
+        };
+        if (result.warnings?.length || result.has_more) continue;
+        for (const card of result.data) {
+          const eur = card.prices?.eur;
+          if (!card.oracle_id || !batch.includes(card.oracle_id) || !eur || !/^\d+(\.\d{1,2})?$/.test(eur)) continue;
+          const cents = Math.round(Number(eur) * 100);
+          if (cents > 0 && Number.isSafeInteger(cents)) {
+            prices.set(card.oracle_id, { cents, set: card.set, checkedAt: new Date().toISOString() });
+          }
+        }
+      }
+      checked += batch.length;
+      for (const id of batch) {
+        priceCache.set(id, { quote: prices.get(id) ?? null, expires: Date.now() + 6 * 3600_000 });
+      }
+    } catch {
+      // Preserve other batches; the analysis lists unavailable prices by name.
+      break;
+    }
+  }
+  return { prices, lookupIncomplete: checked < pending.length };
+}
+
 async function fetchScryfallWithRetry(url: string, init: RequestInit): Promise<Response> {
   let lastError: unknown = null;
 
@@ -358,6 +417,12 @@ function toPublicCardShape(card: ScryfallCard): ScryfallCard {
     })),
     legalities: card.legalities,
     prices: card.prices,
+    rarity: card.rarity,
+    set: card.set,
+    games: card.games,
+    nonfoil: card.nonfoil,
+    promo: card.promo,
+    oversized: card.oversized,
     scryfall_uri: card.scryfall_uri,
   };
 }

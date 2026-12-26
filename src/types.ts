@@ -78,6 +78,12 @@ export interface ScryfallCard {
   }>;
   legalities?: Record<string, string>;
   prices?: Record<string, string | null>;
+  rarity?: string;
+  set?: string;
+  games?: string[];
+  nonfoil?: boolean;
+  promo?: boolean;
+  oversized?: boolean;
   scryfall_uri: string;
 }
 
@@ -852,6 +858,12 @@ export type DeckBracketName =
 
 export interface DeckBracketAnalysis {
   summary: string;
+  budget?: ReturnType<typeof import("./budgetAnalysis").analyzeBudget> & {
+    baseBracket: DeckBracketNumber;
+    baseLabel: string;
+    baseName: DeckBracketName;
+    raised: boolean;
+  };
   recommendedBracket: DeckBracketNumber;
   recommendedModifier: DeckBracketModifier;
   recommendedLabel: string;

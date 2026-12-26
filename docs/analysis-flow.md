@@ -208,8 +208,12 @@ flowchart TD
   TwoCardCombos[Exact two-card combos] --> RulesFloor
   ExtraTurns[Extra turn count] --> RulesFloor
   LandDenial[Mass land denial count] --> RulesFloor
-  PowerBracket --> FinalBracket[Recommended bracket]
-  RulesFloor --> FinalBracket
+  PowerBracket --> Base[Bracket without budget]
+  RulesFloor --> Base
+  Base --> FinalBracket[Recommended bracket]
+  Base --> Budget[Optional house budget for brackets 2-4]
+  Prices[Scryfall EUR estimates] --> Budget
+  Budget --> FinalBracket
   TargetBracket[Optional user target bracket] --> TargetComparison[Target fit explanation]
   FinalBracket --> TargetComparison
 ```
@@ -226,7 +230,13 @@ The recommendation is the higher of the estimated power bracket and the detected
 
 Only the official Permanent Fast Mana category counts for the subset (not Sol Ring or general ramp tags). Planned two-card combos and multiple extra turns point to at least 4. Mass land denial points to 5. Unlimited includes cEDH but does not certify competitive strength. The numeric score thresholds and +/- modifiers are local estimates, not Wizards rules.
 
-After that, `src/bracketAnalysis.ts` applies target-aware soft boundaries:
+The optional house budget is applied **after** power and rules. Exhibition is exempt only when the baseline is 1. Otherwise, take the higher of the baseline and the first bracket satisfying both caps: 2 (EUR 150 / 12), 3 (350 / 30), 4 (1,000 / 100), then 5 (unlimited). The selected target controls the swap plan, not the minimum price bracket. For the analysis API, omit `budgetLimits` for defaults, use `null` to disable or send three nondecreasing `{deck, card}` pairs for 2-4 in integer euro cents.
+
+Scryfall searches group Oracle IDs with `game:paper is:nonfoil -is:promo -is:oversized eur>0 prefer:eur-low`. This compares [Cardmarket-based estimates](https://scryfall.com/docs/faqs/where-do-scryfall-prices-come-from-7), not seller listings. Quotes are cached for six hours. Count commander(s), mainboard and companion with quantities. If no comparison quote is available, use a verified regular paper printing's EUR price, then a labeled estimate per copy based on the resolved printing (common EUR 0.50, uncommon 1, rare 2.50, mythic 5). These provisional values participate in both caps and swaps. Other unpriced rarities and unresolved cards remain excluded. A failed lookup is flagged separately from a successful search without prices.
+
+Replace every over-limit copy first, then add the most expensive remaining copies until the savings cover the gap after reserving 40% for replacements (subject to both caps). At EUR 410 targeting 350, four EUR 25 cards free EUR 100, with EUR 40 for replacements. At EUR 360, one EUR 25 card is enough: EUR 15 maximum, EUR 10 planned.
+
+Before pricing, `src/bracketAnalysis.ts` applies target-aware soft boundaries:
 
 - Near misses can read as `3-`, `4-`, or the matching bracket when the score is close and the combined gate gap is still small.
 - If the user expected Bracket 2 or Bracket 3 and the deck is only slightly over, the read can stay at `2+` or `3+`.

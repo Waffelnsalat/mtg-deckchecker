@@ -714,6 +714,7 @@ const summaryPanelsController = window.MtgDeckcheckerSummaryPanels.create({
     bracket: {
       summary: bracketSummary,
       recommended: bracketRecommended,
+      budget: document.querySelector('#budget-result'),
       target: bracketTarget,
       powerRead: bracketPowerRead,
       rulesFloor: bracketRulesFloor,
@@ -916,8 +917,37 @@ initializeMetricHelp();
 initializeSimpleValueDrilldowns();
 initializeCardBreakdownControls();
 
+const budgetEnabled = document.querySelector("#budget-enabled");
+const budgetOptions = document.querySelector("#budget-options");
+const budgetError = document.querySelector("#budget-error");
+const budgetInputs = Array.from(budgetOptions.querySelectorAll("input"));
+budgetEnabled.addEventListener("change", () => {
+  budgetOptions.hidden = !budgetEnabled.checked;
+  budgetError.hidden = true;
+});
+document.querySelector("#budget-reset").addEventListener("click", () => {
+  for (const input of budgetInputs) input.value = input.defaultValue;
+  budgetError.hidden = true;
+});
+
+function readBudgetLimits() {
+  if (!budgetEnabled.checked) return null;
+  const cents = budgetInputs.map(input => Math.round(input.valueAsNumber * 100));
+  return [0, 2, 4].map(i => ({ deck: cents[i], card: cents[i + 1] }));
+}
+
 targetBracketChoiceButtons.forEach((button) => {
   button.addEventListener("click", () => {
+    const limits = readBudgetLimits();
+    if (limits && (budgetInputs.some(input => !input.checkValidity()) ||
+        limits.some((row, i) => i && (row.deck < limits[i - 1].deck || row.card < limits[i - 1].card)))) {
+      budgetOptions.open = true;
+      budgetError.textContent = "Use positive EUR amounts with up to two decimals. Limits cannot decrease in higher brackets.";
+      budgetError.hidden = false;
+      budgetError.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    budgetError.hidden = true;
     const chosenBracket = Number(button.dataset.targetBracketChoice);
     if (!Number.isInteger(chosenBracket) || chosenBracket < 1 || chosenBracket > 5) {
       return;
@@ -1571,6 +1601,7 @@ function buildAnalyzePayload(preferredStrategyKey = null, targetBracketOverride 
     payload: {
       decklist,
       targetBracket,
+      budgetLimits: readBudgetLimits(),
       commanderName: commanderNameField.value.trim() || guessedLeaders.commander || undefined,
       additionalCommanderName: additionalCommanderEnabledField.checked
         ? additionalCommanderNameField.value.trim() || guessedLeaders.secondary || undefined

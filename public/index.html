@@ -21,12 +21,12 @@
           <a
             id="version-badge"
             class="version-badge"
-            href="https://github.com/Waffelnsalat/mtg-deckchecker/blob/main/CHANGELOG.md#150---2026-12-26"
+            href="https://github.com/Waffelnsalat/mtg-deckchecker/blob/main/CHANGELOG.md#160---2026-12-26"
             target="_blank"
             rel="noreferrer noopener"
             aria-label="Open release notes"
           >
-            v1.5.0
+            v1.6.0
           </a>
           <button
             id="theme-toggle"
@@ -394,6 +394,18 @@
 
                   <section class="note-box bracket-box">
                     <h3>Bracket Read</h3>
+                    <section id="budget-result" hidden>
+                      <h4>House budget</h4>
+                      <p id="budget-baseline"></p>
+                      <p id="budget-totals"></p>
+                      <div id="budget-plan"></div>
+                      <details>
+                        <summary>Prices and coverage</summary>
+                        <p id="budget-coverage"></p>
+                        <ul id="budget-fallbacks"></ul>
+                        <a href="https://scryfall.com/docs/faqs/where-do-scryfall-prices-come-from-7" target="_blank" rel="noopener noreferrer">Scryfall price sources</a>
+                      </details>
+                    </section>
                     <p id="bracket-summary" class="strategy-summary">
                       The December 2026 Commander brackets combine deck intent and table expectations.
                     </p>
@@ -1769,6 +1781,28 @@
         <p class="loading-copy bracket-prompt-copy">
           Planned two-card combos or multiple extra turns point to Bracket 4 or higher. Mass land denial points to Bracket 5.
         </p>
+        <div class="budget-settings">
+          <label><input id="budget-enabled" type="checkbox" checked /> Apply house budget (EUR, brackets 2-4)</label>
+          <details id="budget-options">
+            <summary>Budget limits</summary>
+            <div class="budget-inputs">
+              <strong>Bracket</strong><strong>Deck</strong><strong>Per card</strong>
+              <span>1</span><span>Exempt</span><span>Exempt</span>
+              <span>2</span>
+              <input type="number" aria-label="Bracket 2 deck EUR" value="150" min="0.01" max="1000000" step="0.01" required />
+              <input type="number" aria-label="Bracket 2 card EUR" value="12" min="0.01" max="1000000" step="0.01" required />
+              <span>3</span>
+              <input type="number" aria-label="Bracket 3 deck EUR" value="350" min="0.01" max="1000000" step="0.01" required />
+              <input type="number" aria-label="Bracket 3 card EUR" value="30" min="0.01" max="1000000" step="0.01" required />
+              <span>4</span>
+              <input type="number" aria-label="Bracket 4 deck EUR" value="1000" min="0.01" max="1000000" step="0.01" required />
+              <input type="number" aria-label="Bracket 4 card EUR" value="100" min="0.01" max="1000000" step="0.01" required />
+              <span>5</span><span>Unlimited</span><span>Unlimited</span>
+            </div>
+            <button type="button" id="budget-reset" class="secondary-button">Reset limits</button>
+          </details>
+          <p id="budget-error" role="alert" hidden></p>
+        </div>
         <div class="bracket-choice-grid">
           <button type="button" class="bracket-choice-button" data-target-bracket-choice="1">
             <span>Bracket 1</span>

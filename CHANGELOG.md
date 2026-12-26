@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 - 2026-12-26
+
+### Budget als optionale Hausregel
+
+- Die Bracket-Anzeige zeigt die Empfehlung mit und ohne Budget. Preise koennen die Empfehlung nur anheben und aendern keine offiziellen Commander-Regeln.
+- Anpassbare Standardlimits pro Deck und Karte: Battlecruiser 150 / 12 EUR, Clash 350 / 30 EUR, High-Power 1.000 / 100 EUR. Exhibition ist ausgenommen, Unlimited hat keine Preisgrenze.
+- Der Preisvergleich verwendet den niedrigsten verfuegbaren Scryfall-EUR-Richtwert regulaerer Nonfoil-Papierdrucke. Commander, Hauptdeck und Companion zaehlen mit ihren Stueckzahlen.
+- Fehlen EUR-Preise, gelten markierte Schaetzwerte pro Exemplar: Common 0,50 EUR, Uncommon 1 EUR, Rare 2,50 EUR, Mythic 5 EUR. Offene Preise und unterbrochene Abfragen bleiben sichtbar.
+- Der Tauschplan nennt zuerst Karten ueber dem Einzellimit und danach weitere teure Karten. Er zeigt das maximale Ersatzbudget und plant mit 40 Prozent des entfernten Werts innerhalb beider Grenzen.
+
 ## 1.5.0 - 2026-12-26
 
 ### Commander-Brackets

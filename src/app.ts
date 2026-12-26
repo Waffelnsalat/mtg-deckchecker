@@ -4,6 +4,8 @@ import { randomUUID } from "node:crypto";
 import { access, mkdir, writeFile } from "node:fs/promises";
 import { z } from "zod";
 import { analyzeDeckBracket } from "./bracketAnalysis";
+import { budgetCards, budgetSchema, DEFAULT_LIMITS } from "./budgetAnalysis";
+import { lookupPaperPrices } from "./scryfall";
 import { analyzeDeckCommander } from "./commanderAnalysis";
 import { analyzeDeckStructure } from "./deckAnalysis";
 import { analyzeDeckConsistency } from "./consistencyAnalysis";
@@ -59,6 +61,7 @@ const resolveDeckSchema = z.object({
   secretCommanderName: z.string().trim().max(160).optional(),
   preferredStrategyKey: z.string().trim().max(80).optional(),
   targetBracket: z.coerce.number().int().min(1).max(5).optional(),
+  budgetLimits: budgetSchema.nullable().optional(),
   decklist: z.string().min(1, "decklist is required"),
 });
 
@@ -166,10 +169,12 @@ export function createApp() {
       const targetBracket = toDeckBracketNumber(parsedBody.data.targetBracket);
       // These lookups are independent; start them together to avoid adding their
       // network time (and timeout budgets) to every analysis.
-      const [winConditions, edhrec, recommander] = await Promise.all([
+      const { budgetLimits = DEFAULT_LIMITS } = parsedBody.data;
+      const [winConditions, edhrec, recommander, priceLookup] = await Promise.all([
         analyzeDeckWinConditions(document),
         lookupCommanderEdhrecInsights(document, targetBracket),
         lookupRecommanderRecommendations(document),
+        budgetLimits ? lookupPaperPrices(budgetCards(document).map(entry => entry.card)) : null,
       ]);
       const lookupsFinishedAt = performance.now();
       const draw = analyzeDeckDraw(document);
@@ -216,6 +221,7 @@ export function createApp() {
         gameChangers,
         winConditions,
         targetBracket,
+        budget: priceLookup && budgetLimits ? { ...priceLookup, limits: budgetLimits } : undefined,
       });
       const salt = analyzeDeckSalt(document);
       const weaknesses = analyzeDeckWeaknesses({
@@ -235,10 +241,13 @@ export function createApp() {
         spellInteraction,
         advancedRoles,
       });
+      // Card power suggestions should not recommend weakening a deck for a price-only mismatch.
       const recommendations = await analyzeDeckRecommendations({
         document,
         commander,
-        bracket,
+        bracket: bracket.budget?.raised
+          ? analyzeDeckBracket({ document, power, gameChangers, winConditions, targetBracket })
+          : bracket,
         power,
         strategy,
         winStrategy,

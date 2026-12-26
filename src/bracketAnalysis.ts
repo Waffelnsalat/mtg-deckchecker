@@ -1,3 +1,4 @@
+import { analyzeBudget, BudgetLimits, PriceQuote } from "./budgetAnalysis";
 import { hasMassLandDenial } from "./advancedRoles/detectors/interaction";
 import {
   DeckBracketAnalysis,
@@ -19,6 +20,7 @@ interface DeckBracketInput {
   gameChangers: DeckGameChangerAnalysis;
   winConditions: DeckWinConditionAnalysis;
   targetBracket?: DeckBracketNumber;
+  budget?: { prices: ReadonlyMap<string, PriceQuote>; limits: BudgetLimits; lookupIncomplete?: boolean };
 }
 
 // https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026
@@ -89,14 +91,31 @@ export function analyzeDeckBracket(input: DeckBracketInput): DeckBracketAnalysis
   const powerTarget = input.targetBracket && input.targetBracket >= rulesFloor ? input.targetBracket : undefined;
   const powerBracketInfo = getPowerBracketRead(input.power, signals, powerTarget);
   const adjustedByRules = rulesFloor > powerBracketInfo.bracket;
-  const recommendedBracket = Math.max(powerBracketInfo.bracket, rulesFloor) as DeckBracketNumber;
-  const recommendedModifier = adjustedByRules ? "-" : powerBracketInfo.modifier;
+  const baseBracket = Math.max(powerBracketInfo.bracket, rulesFloor) as DeckBracketNumber;
+  const baseModifier = adjustedByRules ? "-" : powerBracketInfo.modifier;
+  const priceCheck = input.budget
+    ? analyzeBudget(
+        input.document, input.budget.prices, input.targetBracket ?? baseBracket,
+        baseBracket, input.budget.limits, input.budget.lookupIncomplete,
+      )
+    : null;
+  const budget = priceCheck ? {
+    ...priceCheck,
+    baseBracket,
+    baseLabel: formatBracketLabel(baseBracket, baseModifier),
+    baseName: BRACKET_NAMES[baseBracket],
+    raised: priceCheck.floor > baseBracket,
+  } : undefined;
+  const recommendedBracket = budget?.raised ? budget.floor : baseBracket;
+  const recommendedModifier = budget?.raised ? "" : baseModifier;
   const recommendedLabel = formatBracketLabel(recommendedBracket, recommendedModifier);
   const recommendedName = BRACKET_NAMES[recommendedBracket];
   const targetComparison = input.targetBracket
     ? buildTargetBracketComparison({
         targetBracket: input.targetBracket,
         recommendedBracket,
+        recommendedLabel,
+        budget,
         power: input.power,
         powerBracketInfo,
         rulesFloor,
@@ -105,6 +124,7 @@ export function analyzeDeckBracket(input: DeckBracketInput): DeckBracketAnalysis
       })
     : null;
   const summary = buildBracketSummary({
+    budget,
     recommendedBracket,
     recommendedModifier,
     power: input.power,
@@ -115,6 +135,7 @@ export function analyzeDeckBracket(input: DeckBracketInput): DeckBracketAnalysis
     targetComparison,
   });
   const findings = buildBracketFindings({
+    budget,
     recommendedBracket,
     recommendedModifier,
     power: input.power,
@@ -128,6 +149,7 @@ export function analyzeDeckBracket(input: DeckBracketInput): DeckBracketAnalysis
 
   return {
     summary,
+    budget,
     recommendedBracket,
     recommendedModifier,
     recommendedLabel,
@@ -379,6 +401,7 @@ function getRulesFloor(
 }
 
 function buildBracketSummary(input: {
+  budget?: DeckBracketAnalysis["budget"];
   recommendedBracket: DeckBracketNumber;
   recommendedModifier: DeckBracketModifier;
   power: DeckPowerAnalysis;
@@ -408,10 +431,12 @@ function buildBracketSummary(input: {
     power: input.power,
     signals: input.signals,
   });
+  const playBracket = input.budget?.baseBracket ?? input.recommendedBracket;
   const lines = [
     `Final read: ${recommendedLabel} (${recommendedName})`,
-    `- Expected experience: ${BRACKET_PACE[input.recommendedBracket]}; confirm deck intent and typical win turns with the table`,
-    `- Key distinction: ${BRACKET_DISTINCTION[input.recommendedBracket]}`,
+    ...(input.budget ? [`- Without budget: ${input.budget.baseLabel} (${input.budget.baseName}). ${budgetNote(input.budget)}`] : []),
+    `- Expected experience in ${BRACKET_NAMES[playBracket]}: ${BRACKET_PACE[playBracket]}; confirm deck intent and typical win turns with the table`,
+    `- Key distinction: ${BRACKET_DISTINCTION[playBracket]}`,
     `- Power read: ${powerLabel} (${BRACKET_NAMES[input.powerBracketInfo.bracket]})`,
     `- Rules floor: ${rulesFloorText}`,
     `- Main drivers: ${driversText}`,
@@ -427,6 +452,7 @@ function buildBracketSummary(input: {
 }
 
 function buildBracketFindings(input: {
+  budget?: DeckBracketAnalysis["budget"];
   recommendedBracket: DeckBracketNumber;
   recommendedModifier: DeckBracketModifier;
   power: DeckPowerAnalysis;
@@ -438,6 +464,15 @@ function buildBracketFindings(input: {
   targetComparison: TargetBracketComparison | null;
 }) {
   const findings: DeckStructureFinding[] = [];
+  const playBracket = input.budget?.baseBracket ?? input.recommendedBracket;
+  if (input.budget && !input.budget.exempt && (input.budget.raised || input.budget.provisional)) {
+    findings.push({
+      code: "bracket_budget",
+      title: input.budget.raised ? "House budget raised the recommendation" : "Provisional budget estimate",
+      message: budgetNote(input.budget),
+      status: "note",
+    });
+  }
 
   findings.push({
     code: "bracket_read",
@@ -450,7 +485,7 @@ function buildBracketFindings(input: {
     code: "bracket_expected_pace",
     title: "Check the expected game length and deck intent",
     status: "note",
-    message: `Bracket ${input.recommendedBracket} (${BRACKET_NAMES[input.recommendedBracket]}): ${BRACKET_PACE[input.recommendedBracket]}. This is guidance, not a minimum turn count. Confirm the plan and typical win turns with the table.`,
+    message: `Bracket ${playBracket} (${BRACKET_NAMES[playBracket]}): ${BRACKET_PACE[playBracket]}. This is guidance, not a minimum turn count. Price does not predict speed or strength.`,
   });
 
   if (input.targetComparison) {
@@ -788,7 +823,22 @@ interface TargetBracketComparison {
   findingMessage: string;
 }
 
+function budgetNote(budget: NonNullable<DeckBracketAnalysis["budget"]>) {
+  if (budget.exempt) return "Exhibition is exempt from house budget limits.";
+  const status = budget.raised
+    ? `The house budget raises the estimate to Bracket ${budget.floor}. This is not a Commander rule violation.`
+    : "House budget does not raise the estimate.";
+  return [status,
+    budget.lookupIncomplete && "Scryfall price comparison interrupted.",
+    budget.estimatedCopies > 0 && `Rarity estimates used for ${budget.estimatedCopies} copies.`,
+    budget.fallbackCards.some(card => card.source === "single") && "Some print prices were not compared.",
+    !budget.complete && "Unpriced cards excluded.",
+  ].filter(Boolean).join(" ");
+}
+
 function buildTargetBracketComparison(input: {
+  budget?: DeckBracketAnalysis["budget"];
+  recommendedLabel: string;
   targetBracket: DeckBracketNumber;
   recommendedBracket: DeckBracketNumber;
   power: DeckPowerAnalysis;
@@ -798,12 +848,19 @@ function buildTargetBracketComparison(input: {
   gameChangers: DeckGameChangerAnalysis;
 }): TargetBracketComparison {
   const label = formatBracketLabel(input.targetBracket, "");
-  const currentLabel = formatBracketLabel(
-    input.recommendedBracket,
-    input.rulesFloor > input.powerBracketInfo.bracket ? "-" : input.powerBracketInfo.modifier,
-  );
+  const currentLabel = input.recommendedLabel;
   const name = BRACKET_NAMES[input.targetBracket];
   const delta = input.recommendedBracket - input.targetBracket;
+  const budgetConflict = input.budget?.targetLimit && input.budget.floor > input.targetBracket;
+  if (budgetConflict && input.budget) {
+    const other = input.budget.baseBracket > input.targetBracket
+      ? ` Even without the budget, the deck reads as ${input.budget.baseLabel} (${input.budget.baseName}).` : "";
+    const summary = `Above ${label} (${name}) on house budget. This is not an official restriction.${other}`;
+    return {
+      bracket: input.targetBracket, label, name, delta, alignment: "above", summary,
+      findingTitle: "Target budget exceeded", findingStatus: "warning", findingMessage: summary,
+    };
+  }
   const targetMismatchReason = describeTargetMismatch(input, label);
 
   if (delta === 0) {
@@ -813,10 +870,12 @@ function buildTargetBracketComparison(input: {
       name,
       delta,
       alignment: "aligned",
-      summary: `It lines up with ${label} (${name}).`,
+      summary: `It lines up with ${label} (${name}).${input.budget?.targetLimit && input.budget.provisional ? " Budget not fully verified." : ""}`,
       findingTitle: "Deck lines up with the target bracket",
-      findingStatus: "good",
-      findingMessage: `The selected target is ${label} (${name}), and the current bracket read lands there.`,
+      findingStatus: input.budget?.targetLimit && input.budget.provisional ? "note" : "good",
+      findingMessage: input.budget?.targetLimit && input.budget.provisional
+        ? "The estimate matches the target, but pricing is provisional."
+        : `The selected target is ${label} (${name}), and the current bracket read lands there.`,
     };
   }
 

@@ -11,6 +11,7 @@ window.MtgDeckcheckerSummaryPanels = {
       elements.power.strengthsList.replaceChildren();
       elements.power.weaknessesList.replaceChildren();
       elements.bracket.findingsList.replaceChildren();
+      elements.bracket.budget.hidden = true;
       elements.salt.summary.textContent =
         "Social pressure from commonly disliked cards appears here after analysis.";
       elements.salt.score.textContent = "0 / 100";
@@ -48,7 +49,84 @@ window.MtgDeckcheckerSummaryPanels = {
       );
     }
 
+    const currency = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+    const eur = cents => currency.format(cents / 100);
+
+    function renderBudget(budget) {
+      const section = elements.bracket.budget;
+      section.hidden = !budget;
+      if (!budget) return;
+
+      const planBox = section.querySelector("#budget-plan");
+      planBox.replaceChildren();
+      const { target, targetLimit, plan, complete } = budget;
+      const baseline = `Without budget: ${budget.baseLabel} | ${budget.baseName}`;
+      const effect = budget.exempt ? "Exhibition is exempt."
+        : budget.raised ? `House budget raises the recommendation to Bracket ${budget.floor}.`
+        : "No budget increase.";
+      section.querySelector("#budget-baseline").textContent = `${baseline}. ${effect}`;
+      const price = budget.priced || budget.estimatedCopies ? eur(budget.total) : "unavailable";
+      const sourceLabel = row => row.source === "rarity"
+        ? row.rarity + " estimate"
+        : row.set.toUpperCase() + (row.source === "single" ? ", single print" : "");
+      const fallbacks = section.querySelector("#budget-fallbacks");
+      fallbacks.replaceChildren();
+      for (const row of budget.fallbackCards) {
+        const item = document.createElement("li");
+        item.textContent = `${row.quantity}x ${row.name}: ${eur(row.cents)} each (${sourceLabel(row)})`;
+        fallbacks.append(item);
+      }
+      const limits = targetLimit
+        ? `Bracket ${target}: ${eur(targetLimit.deck)} total, ${eur(targetLimit.card)} per card.`
+        : budget.exempt ? "No price limits." : `Bracket ${target} has no price limits.`;
+      section.querySelector("#budget-totals").textContent =
+        `${complete ? "Estimated deck" : "Partial estimate"}: ${price}. ${limits} House rule only, not a Commander restriction.`;
+      function paragraph(text) {
+        const line = document.createElement("p");
+        line.textContent = text;
+        planBox.append(line);
+      }
+      if (budget.raised && budget.baseLimit && target !== budget.baseBracket) {
+        paragraph(`Bracket ${budget.baseBracket} allows ${eur(budget.baseLimit.deck)} total and ${eur(budget.baseLimit.card)} per card. Highest known card: ${eur(budget.highest)}.`);
+      }
+      if (budget.lookupIncomplete) {
+        paragraph("Scryfall price comparison was interrupted. Budget and swaps are provisional.");
+      }
+      if (budget.estimatedCopies) {
+        paragraph(`Includes ${eur(budget.estimatedTotal)} in rarity estimates for ${budget.estimatedCopies} copies without EUR prices. Budget and swaps are provisional.`);
+      }
+      if (budget.fallbackCards.some(row => row.source === "single")) {
+        paragraph("Some EUR prices refer to a single printing. A cheaper edition may exist.");
+      }
+      if (!complete) {
+        const names = budget.missing.map(card => `${card.quantity}x ${card.name}`).join(", ");
+        paragraph(`Incomplete pricing. ${names ? "Missing: " + names + ". " : ""}Unpriced cards are excluded. Budget fit and swaps are provisional.`);
+      }
+      if (plan) {
+        for (const above of [true, false]) {
+          const group = plan.swaps.filter(card => card.aboveLimit === above);
+          if (!group.length) continue;
+          paragraph(above ? `Over the ${eur(targetLimit.card)} single-card limit:` : "Additional swaps for the deck limit:");
+          const list = document.createElement("ul");
+          for (const row of group) {
+            const item = document.createElement("li");
+            item.textContent = `${row.quantity}x ${row.name} (${sourceLabel(row)}): ${eur(row.cents)} each` +
+              (above ? `, ${eur(row.cents - targetLimit.card)} over per copy` : "");
+            list.append(item);
+          }
+          planBox.append(list);
+        }
+        if (budget.over) paragraph(`Deck exceeds the target by ${eur(budget.over)}.`);
+        paragraph(`Replace ${plan.count} card(s) worth ${eur(plan.removed)}. Plan up to ${eur(plan.replacement)} total for replacements (${eur(plan.perCard)} per card on average). Estimated total after swaps: ${eur(budget.total - plan.removed + plan.replacement)}.`);
+        paragraph(`Maximum for all replacements: ${eur(plan.maximum)}. The plan reserves 40% of removed value, capped by the deck and individual limits. Price changes alone do not resolve power or rules issues.`);
+      }
+      const date = budget.checkedAt ? ` Oldest quote checked: ${budget.checkedAt.slice(0, 10)} UTC.` : "";
+      section.querySelector("#budget-coverage").textContent =
+        `${budget.priced} copies with EUR quotes, ${budget.estimatedCopies} estimated by rarity. Includes commanders, mainboard and companion. Lowest available Scryfall EUR estimate across regular nonfoil paper prints, excluding promos and oversized cards. Cardmarket trend, average or suggested prices, not the lowest seller offer. Shipping excluded.${date}`;
+    }
+
     function renderBracket(bracket) {
+      renderBudget(bracket.budget);
       elements.bracket.summary.textContent = bracket.summary;
       elements.bracket.recommended.textContent = `${bracket.recommendedLabel} | ${bracket.recommendedName}`;
       elements.bracket.target.textContent = bracket.targetLabel

@@ -111,9 +111,11 @@ window.MtgDeckcheckerDeckIdentity = {
         {
           label: "Bracket",
           value: `${analysis.bracket.recommendedLabel} | ${analysis.bracket.recommendedName}`,
-          note: analysis.bracket.targetLabel
-            ? `Target: ${analysis.bracket.targetLabel} | ${analysis.bracket.targetName}`
-            : "Estimated fit",
+          note: [
+            analysis.bracket.targetLabel && `Target: ${analysis.bracket.targetLabel} | ${analysis.bracket.targetName}`,
+            analysis.bracket.budget?.raised && `Without budget: ${analysis.bracket.budget.baseLabel} | ${analysis.bracket.budget.baseName}`,
+            analysis.bracket.budget?.provisional && !analysis.bracket.budget.exempt && "Provisional pricing",
+          ].filter(Boolean).join(" / ") || "Estimated fit",
         },
         {
           label: "Power",
