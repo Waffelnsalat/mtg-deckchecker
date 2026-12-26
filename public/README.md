@@ -16,7 +16,7 @@
 - `report-dialog.js`: feedback / report modal.
 - `result-state.js`: shared UI state helpers.
 - `frontend-config.js`: app version, release link, tag aliases, metric help text, and UI config values.
-- `theme-media.js`: theme and background media behavior.
+- `theme-media.js`: theme selection and card image lookup for suggestions.
 - `assets/`: local hero images used by the page.
 
 ## UI Flow

@@ -108,9 +108,6 @@ window.MtgDeckcheckerDeckInput = {
         actions.markDeckAsEdited();
       });
 
-      elements.decklistField?.addEventListener("scroll", () => {
-        actions.syncDeckHighlight();
-      });
     }
 
     async function importFromUrl() {

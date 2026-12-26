@@ -1,6 +1,6 @@
 window.MtgDeckcheckerFrontendConfig = {
-  appVersion: "1.6.2",
-  releaseNotesUrl: "https://github.com/Waffelnsalat/mtg-deckchecker/blob/main/CHANGELOG.md#162---2026-12-26",
+  appVersion: "1.6.3",
+  releaseNotesUrl: "https://github.com/Waffelnsalat/mtg-deckchecker/blob/main/CHANGELOG.md#163---2026-12-26",
   cardBreakdown: {
     maxRoles: 5,
     maxRoleDetails: 4,

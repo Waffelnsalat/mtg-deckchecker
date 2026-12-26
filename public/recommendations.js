@@ -18,7 +18,6 @@ window.MtgDeckcheckerRecommendations = {
         );
       });
 
-      renderInto(elements.summary, elements.list, resolvedTopics, recommendations, renderToken);
       renderInto(
         elements.summaryAdvanced,
         elements.listAdvanced,

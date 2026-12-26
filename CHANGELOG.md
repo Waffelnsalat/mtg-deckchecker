@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.3 - 2026-12-26
+
+### Fluessigeres Scrollen und weniger Arbeit beim Start
+
+- Die Startseite nutzt statische lokale Kartenbilder statt animierter Hintergrundkarten. Grossflaechige Weichzeichner entfallen auch in den Ergebnissen.
+- Kartenliste, Empfehlungen und Matchups werden erst beim ersten Oeffnen des jeweiligen Tabs aufgebaut und bei einer neuen Analyse zurueckgesetzt.
+- Der Tabwechsel scrollt nur einmal zum Ergebnis und unterstuetzt Pfeiltasten, Pos1 und Ende. Im Decklistenfeld wird die Markierung beim Scrollen nicht mehr neu berechnet.
+
 ## 1.6.2 - 2026-12-26
 
 ### Set-Audit und externe Datenquellen

@@ -65,6 +65,8 @@ window.MtgDeckcheckerResultState = {
     function prepareForNewScan(options = {}) {
       const { preserveSelectedStrategy = false, preserveResultsView = false } = options;
 
+      clearRecommendations();
+      clearCardBreakdown();
       elements.successContent.classList.add("hidden");
       elements.issuesBox.classList.add("hidden");
       elements.issuesList.replaceChildren();
@@ -108,9 +110,6 @@ window.MtgDeckcheckerResultState = {
     }
 
     function clearRecommendations() {
-      elements.recommendationsList.replaceChildren();
-      elements.recommendationsSummary.textContent =
-        "Bracket-directed card suggestions appear here after analysis.";
       elements.recommendationsListAdvanced?.replaceChildren();
       if (elements.recommendationsSummaryAdvanced) {
         elements.recommendationsSummaryAdvanced.textContent =

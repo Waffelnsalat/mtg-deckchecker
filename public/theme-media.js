@@ -81,208 +81,6 @@ const MTG_DECKCHECKER_AMBIENT_CARD_POOL = [
   },
 ];
 
-const MTG_DECKCHECKER_AMBIENT_CARD_LAYOUT_PRESETS = {
-  light: {
-    desktop: {
-      gapX: 270,
-      gapY: 350,
-      startX: -88,
-      startY: 106,
-      rowOffset: 135,
-      edgeX: 135,
-      edgeY: 175,
-      maxSlots: 34,
-      widths: [
-        "224px",
-        "162px",
-        "210px",
-        "154px",
-        "220px",
-        "170px",
-        "228px",
-        "160px",
-        "214px",
-        "152px",
-        "222px",
-        "168px",
-        "226px",
-        "158px",
-        "216px",
-        "164px",
-        "230px",
-        "166px",
-        "212px",
-        "156px",
-      ],
-      rotations: [
-        "-11deg",
-        "7deg",
-        "-8deg",
-        "10deg",
-        "-9deg",
-        "6deg",
-        "-12deg",
-        "8deg",
-        "-7deg",
-        "9deg",
-        "-10deg",
-        "7deg",
-        "-11deg",
-        "6deg",
-        "-8deg",
-        "9deg",
-        "-12deg",
-        "7deg",
-        "-9deg",
-        "8deg",
-      ],
-    },
-    tablet: {
-      gapX: 300,
-      gapY: 350,
-      startX: -78,
-      startY: 116,
-      rowOffset: 138,
-      edgeX: 120,
-      edgeY: 165,
-      maxSlots: 20,
-      widths: [
-        "214px",
-        "158px",
-        "202px",
-        "150px",
-        "208px",
-        "164px",
-        "218px",
-        "156px",
-        "206px",
-        "152px",
-        "212px",
-        "160px",
-      ],
-      rotations: [
-        "-10deg",
-        "7deg",
-        "-8deg",
-        "9deg",
-        "-9deg",
-        "6deg",
-        "-11deg",
-        "7deg",
-        "-8deg",
-        "9deg",
-        "-10deg",
-        "6deg",
-      ],
-    },
-    mobile: {
-      gapX: 292,
-      gapY: 336,
-      startX: -68,
-      startY: 110,
-      rowOffset: 118,
-      edgeX: 92,
-      edgeY: 144,
-      maxSlots: 12,
-      widths: ["198px", "150px", "186px", "144px", "194px", "152px", "188px"],
-      rotations: ["-10deg", "7deg", "-7deg", "8deg", "-9deg", "6deg", "-8deg"],
-    },
-  },
-  dark: {
-    desktop: {
-      gapX: 315,
-      gapY: 355,
-      startX: -85,
-      startY: 110,
-      rowOffset: 155,
-      edgeX: 130,
-      edgeY: 170,
-      maxSlots: 29,
-      widths: [
-        "250px",
-        "172px",
-        "226px",
-        "160px",
-        "240px",
-        "186px",
-        "254px",
-        "168px",
-        "218px",
-        "156px",
-        "236px",
-        "178px",
-        "230px",
-        "164px",
-        "246px",
-        "184px",
-      ],
-      rotations: [
-        "-12deg",
-        "8deg",
-        "-8deg",
-        "11deg",
-        "-10deg",
-        "7deg",
-        "-13deg",
-        "6deg",
-        "-7deg",
-        "10deg",
-        "-9deg",
-        "8deg",
-        "-11deg",
-        "7deg",
-        "-12deg",
-        "9deg",
-      ],
-    },
-    tablet: {
-      gapX: 330,
-      gapY: 360,
-      startX: -75,
-      startY: 120,
-      rowOffset: 145,
-      edgeX: 115,
-      edgeY: 160,
-      maxSlots: 18,
-      widths: [
-        "222px",
-        "164px",
-        "208px",
-        "154px",
-        "216px",
-        "170px",
-        "224px",
-        "160px",
-        "210px",
-        "168px",
-      ],
-      rotations: [
-        "-11deg",
-        "8deg",
-        "-8deg",
-        "10deg",
-        "-9deg",
-        "7deg",
-        "-12deg",
-        "6deg",
-        "-8deg",
-        "9deg",
-      ],
-    },
-    mobile: {
-      gapX: 305,
-      gapY: 340,
-      startX: -68,
-      startY: 112,
-      rowOffset: 122,
-      edgeX: 90,
-      edgeY: 140,
-      maxSlots: 10,
-      widths: ["194px", "148px", "182px", "142px", "190px", "150px"],
-      rotations: ["-10deg", "7deg", "-7deg", "9deg", "-9deg", "6deg"],
-    },
-  },
-};
 
 window.MtgDeckcheckerThemeMedia = {
   create({
@@ -292,9 +90,7 @@ window.MtgDeckcheckerThemeMedia = {
   }) {
     const storageKey = config.themeStorageKey ?? "mtg-deckchecker-theme";
     const ambientCardPool = MTG_DECKCHECKER_AMBIENT_CARD_POOL;
-    const heroCardPool = [...ambientCardPool];
     const normalizeCardKey = helpers.normalizeCardKey;
-    let ambientResizeHandle = 0;
     let themeMediaQuery = null;
 
     function initialize() {
@@ -306,9 +102,6 @@ window.MtgDeckcheckerThemeMedia = {
         window.localStorage.setItem(storageKey, nextTheme);
         applyTheme(nextTheme);
       });
-      window.addEventListener("resize", scheduleAmbientRender);
-      renderHeroMediaCards();
-      renderAmbientCardBackground();
     }
 
     function getCardByName(name) {
@@ -351,9 +144,6 @@ window.MtgDeckcheckerThemeMedia = {
         );
       }
 
-      if (elements.ambientBackground?.childElementCount) {
-        renderAmbientCardBackground();
-      }
     }
 
     function syncSystemThemePreference(event) {
@@ -364,140 +154,11 @@ window.MtgDeckcheckerThemeMedia = {
       applyTheme(event.matches ? "dark" : "light");
     }
 
-    function renderAmbientCardBackground() {
-      if (!elements.ambientBackground) {
-        return;
-      }
-
-      const slots = buildAmbientCardSlots();
-      const cards = slots.map((slot, index) =>
-        createAmbientCard(ambientCardPool[index % ambientCardPool.length], slot, index),
-      );
-      elements.ambientBackground.replaceChildren(...cards);
-    }
-
-    function buildAmbientCardSlots() {
-      const preset = getAmbientCardLayoutPreset();
-      const viewportWidth = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0);
-      const viewportHeight = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
-      const slots = [];
-      let slotIndex = 0;
-
-      for (
-        let rowIndex = 0, top = preset.startY;
-        top <= viewportHeight + preset.edgeY && slots.length < preset.maxSlots;
-        rowIndex += 1, top += preset.gapY
-      ) {
-        const rowOffset = rowIndex % 2 === 0 ? 0 : preset.rowOffset;
-
-        for (
-          let left = preset.startX + rowOffset;
-          left <= viewportWidth + preset.edgeX && slots.length < preset.maxSlots;
-          left += preset.gapX
-        ) {
-          slots.push({
-            left: `${left}px`,
-            top: `${top}px`,
-            width: preset.widths[slotIndex % preset.widths.length],
-            rotation: preset.rotations[slotIndex % preset.rotations.length],
-            scale: "1",
-          });
-          slotIndex += 1;
-        }
-      }
-
-      return slots;
-    }
-
-    function getAmbientCardLayoutPreset() {
-      const viewportWidth = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0);
-      const themePresets =
-        getActiveTheme() === "dark"
-          ? MTG_DECKCHECKER_AMBIENT_CARD_LAYOUT_PRESETS.dark
-          : MTG_DECKCHECKER_AMBIENT_CARD_LAYOUT_PRESETS.light;
-
-      if (viewportWidth <= 640) {
-        return themePresets.mobile;
-      }
-
-      if (viewportWidth <= 960) {
-        return themePresets.tablet;
-      }
-
-      return themePresets.desktop;
-    }
-
-    function renderHeroMediaCards() {
-      if (!elements.heroImages.length) {
-        return;
-      }
-
-      const cards = shuffleArray(heroCardPool).slice(0, elements.heroImages.length);
-      elements.heroImages.forEach((image, index) => {
-        const card = cards[index];
-        if (!card) {
-          return;
-        }
-
-        image.src = card.imageUrl;
-        image.alt = "";
-        image.title = card.name;
-        image.loading = "eager";
-        image.decoding = "async";
-        image.referrerPolicy = "no-referrer";
-      });
-    }
-
-    function createAmbientCard(card, slot, index) {
-      const figure = document.createElement("figure");
-      figure.className = `ambient-card ambient-card-slot-${index + 1}`;
-      figure.style.left = slot.left;
-      figure.style.top = slot.top;
-      figure.style.width = slot.width;
-      figure.style.setProperty("--ambient-rotation", slot.rotation);
-      figure.style.setProperty("--ambient-scale", slot.scale);
-      figure.style.setProperty("--ambient-slot", String(index));
-
-      const image = document.createElement("img");
-      image.src = card.imageUrl;
-      image.alt = "";
-      image.loading = "eager";
-      image.decoding = "async";
-      image.referrerPolicy = "no-referrer";
-      image.title = card.name;
-
-      figure.append(image);
-      return figure;
-    }
-
-    function scheduleAmbientRender() {
-      if (!elements.ambientBackground) {
-        return;
-      }
-
-      window.clearTimeout(ambientResizeHandle);
-      ambientResizeHandle = window.setTimeout(() => {
-        renderAmbientCardBackground();
-      }, 140);
-    }
-
-    function shuffleArray(values) {
-      const clone = [...values];
-
-      for (let index = clone.length - 1; index > 0; index -= 1) {
-        const swapIndex = Math.floor(Math.random() * (index + 1));
-        [clone[index], clone[swapIndex]] = [clone[swapIndex], clone[index]];
-      }
-
-      return clone;
-    }
 
     return {
       getActiveTheme,
       getCardByName,
       initialize,
-      renderAmbientCardBackground,
-      renderHeroMediaCards,
     };
   },
 };

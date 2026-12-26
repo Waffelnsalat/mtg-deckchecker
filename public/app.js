@@ -1,6 +1,4 @@
 const pageShell = document.querySelector(".page-shell");
-const ambientCardBackground = document.querySelector("#ambient-card-background");
-const heroMediaCardImages = Array.from(document.querySelectorAll(".hero-media-card img"));
 const versionBadge = document.querySelector("#version-badge");
 const themeToggle = document.querySelector("#theme-toggle");
 const reportButton = document.querySelector("#report-button");
@@ -49,9 +47,6 @@ const loadingOverlay = document.querySelector("#loading-overlay");
 const loadingTitle = document.querySelector("#loading-title");
 const loadingCopy = document.querySelector("#loading-copy");
 const quickReadAdvancedButton = document.querySelector("#quick-read-advanced-button");
-const recommendationsBox = document.querySelector("#recommendations-box");
-const recommendationsSummary = document.querySelector("#recommendations-summary");
-const recommendationsList = document.querySelector("#recommendations-list");
 const recommendationsSummaryAdvanced = document.querySelector("#recommendations-summary-advanced");
 const recommendationsListAdvanced = document.querySelector("#recommendations-list-advanced");
 const cardBreakdownCount = document.querySelector("#card-breakdown-count");
@@ -337,6 +332,9 @@ let currentAnalysisDocument = null;
 let analyzeRequestCounter = 0;
 let resultsViewMode = "simple";
 let advancedTabKey = "identity";
+let advancedScrollFrame = 0;
+let resultControlsReady = false;
+const renderedTabs = new Set();
 let pendingTargetBracketPromptResolve = null;
 let pendingStrategyChoicePromptResolve = null;
 let recommendationVisualRenderToken = 0;
@@ -400,8 +398,6 @@ const cardBreakdownController = window.MtgDeckcheckerCardBreakdown.create({
 });
 const recommendationsController = window.MtgDeckcheckerRecommendations.create({
   elements: {
-    summary: recommendationsSummary,
-    list: recommendationsList,
     summaryAdvanced: recommendationsSummaryAdvanced,
     listAdvanced: recommendationsListAdvanced,
   },
@@ -490,8 +486,6 @@ const quickReadController = window.MtgDeckcheckerQuickRead.create({
 });
 const themeMediaController = window.MtgDeckcheckerThemeMedia.create({
   elements: {
-    ambientBackground: ambientCardBackground,
-    heroImages: heroMediaCardImages,
     toggle: themeToggle,
   },
   config: {
@@ -755,8 +749,6 @@ const resultStateController = window.MtgDeckcheckerResultState.create({
     resultEmpty,
     decklistField,
     formStatus,
-    recommendationsSummary,
-    recommendationsList,
     recommendationsSummaryAdvanced,
     recommendationsListAdvanced,
     cardBreakdownCount,
@@ -794,6 +786,8 @@ const resultStateController = window.MtgDeckcheckerResultState.create({
       resolvedCardLookup = new Map();
     },
     clearAnalysisState: () => {
+      renderedTabs.clear();
+      recommendationVisualRenderToken += 1;
       currentAnalysisSnapshot = null;
       currentAnalysisDocument = null;
       resetOpeningHand();
@@ -913,9 +907,14 @@ openingHandDrawButton?.addEventListener("click", () => {
   renderOpeningHand(currentAnalysisDocument);
 });
 
-initializeMetricHelp();
-initializeSimpleValueDrilldowns();
-initializeCardBreakdownControls();
+function ensureResultControls() {
+  if (resultControlsReady) return;
+  initializeInsightDisclosures();
+  initializeMetricHelp();
+  initializeSimpleValueDrilldowns();
+  cardBreakdownController.initializeControls();
+  resultControlsReady = true;
+}
 
 const budgetEnabled = document.querySelector("#budget-enabled");
 const budgetOptions = document.querySelector("#budget-options");
@@ -989,9 +988,21 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-advancedTabButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    setAdvancedTabMode(button.dataset.advancedTab, { scrollToSection: true });
+advancedTabButtons.forEach((button, index) => {
+  button.addEventListener("click", () => setAdvancedTabMode(button.dataset.advancedTab));
+  button.addEventListener("keydown", (event) => {
+    const count = advancedTabButtons.length;
+    const next = {
+      ArrowLeft: (index + count - 1) % count,
+      ArrowRight: (index + 1) % count,
+      Home: 0,
+      End: count - 1,
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    const target = advancedTabButtons[next];
+    target.focus({ preventScroll: true });
+    setAdvancedTabMode(target.dataset.advancedTab);
   });
 });
 
@@ -1260,18 +1271,7 @@ function initializeSimpleValueDrilldowns() {
       `Open advanced details for ${getDrilldownCardLabel(cardElement)}.`,
     );
 
-    cardElement.addEventListener("mousedown", (event) => {
-      // Mouse focus can leave Chrome with a stale painted layer after the drilldown scroll.
-      // Keyboard focus is still kept for Enter/Space navigation.
-      event.preventDefault();
-    });
-
-    cardElement.addEventListener("click", (event) => {
-      openAdvancedDrilldown(drilldown);
-      if (event.detail > 0) {
-        resetDrilldownCardPaint(cardElement);
-      }
-    });
+    cardElement.addEventListener("click", () => openAdvancedDrilldown(drilldown));
 
     cardElement.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") {
@@ -1369,26 +1369,6 @@ function hideMetricHelp() {
   metricHelpTooltip.classList.remove("is-visible");
 }
 
-function resetDrilldownCardPaint(cardElement) {
-  cardElement.blur();
-  cardElement.classList.add("drilldown-card-repaint");
-
-  window.requestAnimationFrame(() => {
-    // Force a layout read before removing the repaint class so the card content is redrawn.
-    void cardElement.offsetHeight;
-    window.requestAnimationFrame(() => {
-      cardElement.classList.remove("drilldown-card-repaint");
-    });
-  });
-}
-
-function initializeCardBreakdownControls() {
-  cardBreakdownController.initializeControls();
-}
-
-function rerenderCardBreakdown() {
-  cardBreakdownController.rerender();
-}
 
 function getDrilldownCardLabel(cardElement) {
   return cardElement.querySelector(".stat-label, span")?.textContent?.trim() ?? "this value";
@@ -1402,128 +1382,32 @@ function openAdvancedDrilldown(drilldown) {
   resultsViewMode = "advanced";
   advancedTabKey = drilldown.tab;
   syncResultsView();
-  scrollToAdvancedDetail(drilldown.target, { smooth: false });
+  scrollToAdvancedSection(drilldown.target);
 }
 
-function setAdvancedTabMode(tabKey, options = {}) {
-  advancedTabKey = advancedTabPanels.some(
-    (panel) => panel.dataset.analysisTabPanel === tabKey,
-  )
-    ? tabKey
-    : advancedTabPanels[0]?.dataset.analysisTabPanel ?? "identity";
+function setAdvancedTabMode(tabKey) {
+  advancedTabKey = tabKey;
   syncAdvancedTabView();
-
-  if (options.scrollToSection) {
-    scrollToAdvancedSectionStart();
-  }
+  scrollToAdvancedSection();
 }
 
-function scrollToAdvancedSectionStart() {
-  if (!advancedAnalysis || advancedAnalysis.classList.contains("hidden")) {
-    return;
-  }
+function scrollToAdvancedSection(selector) {
+  window.cancelAnimationFrame(advancedScrollFrame);
+  advancedScrollFrame = window.requestAnimationFrame(() => {
+    if (!advancedAnalysis || advancedAnalysis.classList.contains("hidden")) return;
+    const panel = advancedTabPanels.find((entry) => entry.dataset.analysisTabPanel === advancedTabKey);
+    const detail = selector ? panel?.querySelector(selector) : null;
+    const target = detail?.closest(".note-box, .future-stat, .stat-card, .dashboard-section") ??
+      detail ?? panel?.querySelector(".dashboard-section") ?? advancedTabBar;
+    if (!target) return;
 
-  const scrollToStage = (behavior = "smooth") => {
-    const activePanel = advancedTabPanels.find(
-      (panel) => panel.dataset.analysisTabPanel === advancedTabKey,
-    );
-    const scrollTarget = activePanel?.querySelector(".dashboard-section") ?? advancedTabBar;
-
-    if (!scrollTarget) {
-      return;
-    }
-
-    const scrollRoot = document.scrollingElement ?? document.documentElement;
-    const scrollTop = window.scrollY || scrollRoot.scrollTop || document.body.scrollTop || 0;
-    const targetTop = scrollTarget.getBoundingClientRect().top + scrollTop;
-    const stickyOffset = (advancedTabBar?.getBoundingClientRect().height ?? 0) + 28;
-    const nextScrollTop = Math.max(0, targetTop - stickyOffset);
-
-    window.scrollTo({
-      top: nextScrollTop,
-      behavior,
-    });
-
-    if (scrollRoot.scrollTo) {
-      scrollRoot.scrollTo({
-        top: nextScrollTop,
-        behavior,
-      });
-    } else {
-      scrollRoot.scrollTop = nextScrollTop;
-    }
-  };
-
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      scrollToStage("smooth");
-      window.setTimeout(() => {
-        scrollToStage("auto");
-      }, 180);
-    });
+    const sticky = advancedTabBar && getComputedStyle(advancedTabBar).position === "sticky";
+    const offset = sticky || !selector ? (advancedTabBar?.offsetHeight ?? 0) + 28 : 12;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+    const instant = selector || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top, behavior: instant ? "instant" : "smooth" });
+    if (detail) flashDrilldownTarget(target);
   });
-}
-
-function scrollToAdvancedDetail(targetSelector, options = {}) {
-  if (!advancedAnalysis || advancedAnalysis.classList.contains("hidden")) {
-    return;
-  }
-
-  const behavior = options.smooth === false ? "auto" : "smooth";
-  const scrollToTarget = (scrollBehavior = behavior, shouldFlash = false) => {
-    const targetElement = targetSelector ? document.querySelector(targetSelector) : null;
-    const activePanel = advancedTabPanels.find(
-      (panel) => panel.dataset.analysisTabPanel === advancedTabKey,
-    );
-    const fallbackTarget = activePanel?.querySelector(".dashboard-section") ?? advancedTabBar;
-    const scrollTarget =
-      targetElement?.closest(".note-box, .future-stat, .stat-card, .dashboard-section") ??
-      targetElement ??
-      fallbackTarget;
-
-    if (!scrollTarget) {
-      return;
-    }
-
-    scrollWithAdvancedOffset(scrollTarget, scrollBehavior);
-    if (shouldFlash) {
-      flashDrilldownTarget(scrollTarget);
-    }
-  };
-
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      scrollToTarget(behavior);
-      window.setTimeout(() => {
-        scrollToTarget("auto", true);
-      }, 80);
-      window.setTimeout(() => {
-        scrollToTarget("auto");
-      }, 240);
-    });
-  });
-}
-
-function scrollWithAdvancedOffset(scrollTarget, behavior = "smooth") {
-  const scrollRoot = document.scrollingElement ?? document.documentElement;
-  const scrollTop = window.scrollY || scrollRoot.scrollTop || document.body.scrollTop || 0;
-  const targetTop = scrollTarget.getBoundingClientRect().top + scrollTop;
-  const stickyOffset = (advancedTabBar?.getBoundingClientRect().height ?? 0) + 28;
-  const nextScrollTop = Math.max(0, targetTop - stickyOffset);
-
-  window.scrollTo({
-    top: nextScrollTop,
-    behavior,
-  });
-
-  if (scrollRoot.scrollTo) {
-    scrollRoot.scrollTo({
-      top: nextScrollTop,
-      behavior,
-    });
-  } else {
-    scrollRoot.scrollTop = nextScrollTop;
-  }
 }
 
 function flashDrilldownTarget(targetElement) {
@@ -1531,8 +1415,6 @@ function flashDrilldownTarget(targetElement) {
     return;
   }
 
-  targetElement.classList.remove("drilldown-focus-pulse");
-  void targetElement.offsetWidth;
   targetElement.classList.add("drilldown-focus-pulse");
   window.setTimeout(() => {
     targetElement.classList.remove("drilldown-focus-pulse");
@@ -1544,7 +1426,6 @@ function syncResultsView() {
   const showAdvanced = hasAnalysis && resultsViewMode === "advanced";
 
   advancedAnalysis?.classList.toggle("hidden", !showAdvanced);
-  recommendationsBox?.classList.add("hidden");
   quickReadAdvancedButton?.classList.toggle("hidden", !hasAnalysis || showAdvanced);
   syncAdvancedTabView();
 }
@@ -1568,6 +1449,21 @@ function syncAdvancedTabView() {
   advancedTabPanels.forEach((panel) => {
     panel.classList.toggle("is-active", panel.dataset.analysisTabPanel === advancedTabKey);
   });
+
+  // Keep costly cards and recommendation images out of the initial results.
+  if (resultsViewMode !== "advanced" || !currentAnalysisSnapshot || renderedTabs.has(advancedTabKey)) return;
+  switch (advancedTabKey) {
+    case "cards":
+      cardBreakdownController.render(currentAnalysisDocument, currentAnalysisSnapshot);
+      break;
+    case "recommendations":
+      recommendationsController.render(currentAnalysisSnapshot.recommendations, recommendationVisualRenderToken);
+      break;
+    case "matchups":
+      renderWeakMatchups(currentAnalysisSnapshot.weaknesses);
+      break;
+  }
+  renderedTabs.add(advancedTabKey);
 }
 
 function buildAnalyzePayload(preferredStrategyKey = null, targetBracketOverride = null) {
@@ -1873,7 +1769,8 @@ function createSimpleTextItem(text) {
 
 function renderAnalyzedDeck(result) {
   const { document, analysis, validation, sources } = result;
-  const recommendations = analysis.recommendations;
+  ensureResultControls();
+  renderedTabs.clear();
   const strategy = analysis.strategy;
   const winStrategy = analysis.winStrategy;
   const structure = analysis.structure;
@@ -1893,16 +1790,11 @@ function renderAnalyzedDeck(result) {
     sources,
   });
   summaryPanelsController.render(analysis);
-  renderWeakMatchups(analysis.weaknesses);
   metricDetailsController.render(analysis);
   strategyRendererController.render(strategy, winStrategy);
   playGuideController.render(analysis, document);
   quickReadController.render(analysis);
-  recommendationVisualRenderToken += 1;
-  const recommendationRenderToken = recommendationVisualRenderToken;
-  renderRecommendations(recommendations, recommendationRenderToken);
   taggedCardSectionsController.render(analysis);
-  renderCardBreakdown(document, analysis);
   renderOpeningHand(document);
 
   resultStateController.showAnalysisResults();
@@ -1922,20 +1814,6 @@ function renderAnalyzedDeck(result) {
     syncDeckHighlight();
   }
 
-  triggerResultReveal();
-}
-
-function triggerResultReveal() {
-  if (!resultContent || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
-  resultContent
-    .querySelectorAll(".stat-card, .future-stat")
-    .forEach((element, index) => element.style.setProperty("--reveal-index", String(index + 1)));
-  resultContent.classList.remove("is-revealing");
-  void resultContent.offsetWidth;
-  resultContent.classList.add("is-revealing");
 }
 
 function applyImportedDecklist(decklistText, options = {}) {
@@ -2190,9 +2068,6 @@ function findResolvedCardForTaggedName(name) {
   return resolvedCardLookup.get(key) ?? null;
 }
 
-function renderRecommendations(recommendations, renderToken = recommendationVisualRenderToken) {
-  recommendationsController.render(recommendations, renderToken);
-}
 
 function initializeInsightDisclosures() {
   collapsibleInsightLists.forEach((listElement) => {
@@ -2287,11 +2162,15 @@ function clearAutofilledLeaderFields() {
 
 syncSupplementalLeaderFields();
 deckInputController.updateFilePickerLabel();
-initializeInsightDisclosures();
 themeMediaController.initialize();
 syncResultsView();
 
 function syncDeckHighlight() {
+  // background-attachment: local keeps the highlights aligned during native scrolling.
+  if (!highlightedIssueAnchors.length) {
+    clearDeckHighlight();
+    return;
+  }
   const lines = decklistField.value.split(/\r?\n/);
   const safeLines = lines.length ? lines : [""];
   const markedLineIndexes = findMarkedLineIndexes(safeLines);
@@ -2392,9 +2271,6 @@ function findBestMatchingLineIndex(lines, anchor, usedLineIndexes) {
   return bestIndex;
 }
 
-function renderCardBreakdown(deckDocument, analysis) {
-  cardBreakdownController.render(deckDocument, analysis);
-}
 
 function renderOpeningHand(deckDocument) {
   if (!openingHandBody) {

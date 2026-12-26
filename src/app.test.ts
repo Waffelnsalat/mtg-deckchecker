@@ -139,6 +139,16 @@ test("the visible release badge, config, package and changelog refer to the same
   assert.ok(badge?.[0].includes(`href="${config.releaseNotesUrl}"`));
 });
 
+test("the initial view avoids continuous card animation and native scrolling needs no JS redraw", () => {
+  const css = readFileSync("public/styles.css", "utf8");
+  const deckInput = readFileSync("public/deck-input.js", "utf8");
+  const html = readFileSync("public/index.html", "utf8");
+  assert.doesNotMatch(css, /backdrop-filter:|ambient-card-drift|hero-card-float/);
+  assert.doesNotMatch(deckInput, /addEventListener\(["']scroll["']/);
+  assert.doesNotMatch(html, /id="recommendations-list"/);
+  assert.match(html, /id="recommendations-list-advanced"/);
+});
+
 test("advanced UI smoke anchors and card breakdown data stay wired", () => {
   const html = readFileSync("public/index.html", "utf8");
   const frontendConfig = readFileSync("public/frontend-config.js", "utf8");
