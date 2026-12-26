@@ -2,106 +2,99 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { lookupCommanderEdhrecInsights } from "./edhrec";
 
-test("lookupCommanderEdhrecInsights parses target-bracket commander pages", async () => {
-  const restoreFetch = mockFetch((input) => {
-    const url = String(input);
+function commanderHtml(slug: string, bracket?: number, overrides = {}) {
+  const rec = {
+    cardId: "frantic-search", category: "top-cards", name: "Frantic Search",
+    synergy: 0.43, lift: 2.51, inclusion: 0.66, numDecks: 66, potentialDecks: 100,
+  };
+  const page = {
+    route: { section: "commandersFeatured", cardSlug: slug, bracket: bracket && `bracket-${bracket}` },
+    featured: { rec: { numDecks: 100, role: "commander", cardId: slug } },
+    optionsFilters: { tags: [{ slug: "spellslinger", label: "Spellslinger", count: 25 }] },
+    gallery: {
+      categories: [
+        { slug: "top-cards", label: "Top Cards" },
+        { slug: "instants", label: "Instants" },
+        { slug: "high-lift-cards", label: "High Lift" },
+      ],
+      recs: [
+        rec, { ...rec, category: "instants" },
+        { ...rec, category: "high-lift-cards", name: "Opt", cardId: "opt", synergy: -0.02 },
+        { ...rec, name: "Invalid", cardId: "../invalid" },
+      ],
+    },
+    ...overrides,
+  };
+  const row = '0:{"c":[]}\n4f:' + JSON.stringify(["$", "$L40", null, { page }]) + "\n";
+  return [row.slice(0, 44), row.slice(44)]
+    .map((part) => `<script>self.__next_f.push(${JSON.stringify([1, part])})</script>`)
+    .join("");
+}
 
-    assert.equal(url, "https://edhrec.com/commanders/kess-dissident-mage/optimized");
-
-    return textResponse(
-      createEdhrecHtml({
-        numDecks: 1200,
-        taglinks: [
-          { slug: "spellslinger", value: "Spellslinger", count: 412 },
-          { slug: "storm", value: "Storm", count: 120 },
-        ],
-        cardlists: [
-          {
-            header: "High Synergy Cards",
-            tag: "highsynergycards",
-            cardviews: [
-              {
-                name: "Mystical Tutor",
-                url: "/cards/mystical-tutor",
-                synergy: 0.47,
-                inclusion: 564,
-                num_decks: 564,
-                potential_decks: 1200,
-              },
-            ],
-          },
-        ],
-      }),
-    );
-  });
-
-  try {
-    const result = await lookupCommanderEdhrecInsights(createDocument("Kess, Dissident Mage"), 4);
-
-    assert.ok(result);
-    assert.equal(result?.pageLabel, "Optimized");
-    assert.equal(result?.deckCount, 1200);
-    assert.deepEqual(result?.themes.slice(0, 2), [
-      { slug: "spellslinger", label: "Spellslinger", count: 412 },
-      { slug: "storm", label: "Storm", count: 120 },
-    ]);
-    assert.equal(result?.cardsByName.get("mystical tutor")?.synergy, 0.47);
-  } finally {
-    restoreFetch();
-  }
+test("reads split EDHREC records and keeps lift separate from synergy", async (t) => {
+  const urls: string[] = [];
+  t.after(mockFetch((input) => {
+    urls.push(String(input));
+    return textResponse(commanderHtml("kess-dissident-mage", 4));
+  }));
+  const result = await lookupCommanderEdhrecInsights(createDocument("Kess, Dissident Mage"), 4);
+  assert.deepEqual(urls, ["https://edhrec.com/commanders/kess-dissident-mage/bracket-4"]);
+  assert.ok(result);
+  assert.equal(result.pageLabel, "Bracket 4");
+  assert.equal(result.deckCount, 100);
+  assert.deepEqual(result.themes, [{ slug: "spellslinger", label: "Spellslinger", count: 25 }]);
+  assert.equal(result.cardsByName.size, 2);
+  const card = result.cardsByName.get("frantic search");
+  assert.equal(card?.synergy, 0.43);
+  assert.equal(card?.inclusion, 0.66);
+  assert.equal(card?.numDecks, 66);
+  assert.equal(card?.potentialDecks, 100);
+  assert.equal(card?.url, "https://edhrec.com/cards/frantic-search");
+  assert.deepEqual(card?.listTags, ["topcards", "instants"]);
+  assert.deepEqual(result.cardsByName.get("opt")?.listTags, ["highliftcards"]);
+  assert.equal(result.cardsByName.get("opt")?.synergy, -0.02);
 });
 
-test("lookupCommanderEdhrecInsights falls back to the base commander page", async () => {
-  const seenUrls: string[] = [];
-  const restoreFetch = mockFetch((input) => {
-    const url = String(input);
-    seenUrls.push(url);
+test("rejects a bracket 1 redirect to bracket 2 and marks the unfiltered fallback", async (t) => {
+  const urls: string[] = [];
+  t.after(mockFetch((input) => {
+    urls.push(String(input));
+    return textResponse(commanderHtml("teysa-karlov", urls.length === 1 ? 2 : undefined));
+  }));
+  const result = await lookupCommanderEdhrecInsights(createDocument("Teysa Karlov"), 1);
+  assert.deepEqual(urls, [
+    "https://edhrec.com/commanders/teysa-karlov/bracket-1",
+    "https://edhrec.com/commanders/teysa-karlov",
+  ]);
+  assert.equal(result?.pageLabel, "All");
+  assert.equal(result?.url, urls[1]);
+});
 
-    if (url === "https://edhrec.com/commanders/teysa-karlov/core") {
-      return textResponse("missing", 404);
-    }
+test("uses the base page after HTTP failure but never accepts a mismatched commander", async (t) => {
+  const urls: string[] = [];
+  t.after(mockFetch((input) => {
+    urls.push(String(input));
+    return urls.length === 1 ? textResponse("missing", 404) : textResponse(commanderHtml("other"));
+  }));
+  assert.equal(await lookupCommanderEdhrecInsights(createDocument("Kenrith, the Returned King"), 3), null);
+  assert.deepEqual(urls, [
+    "https://edhrec.com/commanders/kenrith-the-returned-king/bracket-3",
+    "https://edhrec.com/commanders/kenrith-the-returned-king",
+  ]);
+});
 
-    assert.equal(url, "https://edhrec.com/commanders/teysa-karlov");
-
-    return textResponse(
-      createEdhrecHtml({
-        numDecks: 980,
-        cardlists: [
-          {
-            header: "Top Cards",
-            tag: "topcards",
-            cardviews: [
-              {
-                name: "Bastion of Remembrance",
-                url: "/cards/bastion-of-remembrance",
-                synergy: 0.22,
-                inclusion: 400,
-                num_decks: 400,
-                potential_decks: 980,
-              },
-            ],
-          },
-        ],
-      }),
-    );
-  });
-
-  try {
-    const result = await lookupCommanderEdhrecInsights(createDocument("Teysa Karlov"), 2);
-
-    assert.deepEqual(seenUrls, [
-      "https://edhrec.com/commanders/teysa-karlov/core",
-      "https://edhrec.com/commanders/teysa-karlov",
-    ]);
-    assert.ok(result);
-    assert.equal(result?.pageLabel, "All");
-    assert.equal(
-      result?.cardsByName.get("bastion of remembrance")?.listTags.includes("topcards"),
-      true,
-    );
-  } finally {
-    restoreFetch();
-  }
+test("empty, broken and unrequested bracket pages do not count as usable data", async (t) => {
+  const responses = [
+    commanderHtml("empty", 5, { gallery: { categories: [], recs: [] } }),
+    '<script>self.__next_f.push([1,broken])</script>',
+    commanderHtml("wrong", 2),
+    "<html>no recommendations</html>",
+  ];
+  t.after(mockFetch(() => textResponse(responses.shift()!)));
+  assert.equal(await lookupCommanderEdhrecInsights(createDocument("Empty"), 5), null);
+  assert.equal(await lookupCommanderEdhrecInsights(createDocument("Wrong")), null);
+  assert.equal(await lookupCommanderEdhrecInsights(createDocument("Missing")), null);
+  assert.equal(responses.length, 0);
 });
 
 function createDocument(commanderName: string) {
@@ -166,45 +159,4 @@ function textResponse(payload: string, status = 200) {
       return payload;
     },
   };
-}
-
-function createEdhrecHtml(input: {
-  numDecks: number;
-  taglinks?: Array<{
-    slug: string;
-    value: string;
-    count: number;
-  }>;
-  cardlists: Array<{
-    header: string;
-    tag: string;
-    cardviews: Array<{
-      name: string;
-      url: string;
-      synergy: number;
-      inclusion: number;
-      num_decks: number;
-      potential_decks: number;
-    }>;
-  }>;
-}) {
-  const payload = {
-    props: {
-      pageProps: {
-        data: {
-          num_decks_avg: input.numDecks,
-          panels: {
-            taglinks: input.taglinks ?? [],
-          },
-          container: {
-            json_dict: {
-              cardlists: input.cardlists,
-            },
-          },
-        },
-      },
-    },
-  };
-
-  return `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify(payload)}</script></body></html>`;
 }

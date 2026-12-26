@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1 - 2026-12-26
+
+### EDHREC-Anbindung repariert
+
+- Die Analyse liest Commander-Themen, Kartenlisten und Synergien aus dem neuen EDHREC-Seitenformat und verwendet nummerierte Bracket-URLs.
+- Commander und Bracket werden vor der Verwendung geprueft. Umleitungen auf ein anderes Bracket und leere Kartenlisten gelten nicht als Treffer.
+- Der Quellenstatus zeigt Deck-, Karten- und Themenzahlen sowie einen ausdruecklichen Hinweis, falls nur ungefilterte Commander-Daten verfuegbar sind.
+
 ## 1.6.0 - 2026-12-26
 
 ### Budget als optionale Hausregel

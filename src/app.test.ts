@@ -53,7 +53,7 @@ test("buildAnalysisSources marks unresolved cards and unavailable services as li
 });
 
 test("buildAnalysisSources reports ready optional sources when data is present", () => {
-  const sources = buildAnalysisSources({
+  const input: Parameters<typeof buildAnalysisSources>[0] = {
     document: createDocument({ unresolvedCount: 0, mainboardCount: 6 }),
     validation: { isValid: true, issues: [] },
     edhrec: {
@@ -106,10 +106,16 @@ test("buildAnalysisSources reports ready optional sources when data is present",
         exact: [],
       },
     },
-  });
+  };
 
+  const sources = buildAnalysisSources(input);
   assert.equal(sources.scryfall.status, "ok");
   assert.equal(sources.edhrec.status, "ok");
+  assert.match(sources.edhrec.summary, /All brackets: 10 decks/);
+  const fallback = buildAnalysisSources({ ...input, targetBracket: 2 });
+  assert.equal(fallback.edhrec.status, "partial");
+  assert.equal(fallback.edhrec.used, true);
+  assert.match(fallback.edhrec.detail ?? "", /Bracket 2.*unfiltered/);
   assert.equal(sources.commanderSpellbook.status, "ok");
   assert.equal(sources.recommander.status, "ok");
 });

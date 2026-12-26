@@ -267,6 +267,7 @@ export function createApp() {
       });
       const sources = buildAnalysisSources({
         document,
+        targetBracket,
         validation,
         edhrec,
         recommander,
@@ -405,6 +406,7 @@ export function createApp() {
 
 export function buildAnalysisSources(input: {
   document: DeckResolutionDocument;
+  targetBracket?: DeckBracketNumber;
   validation: DeckValidationResult;
   edhrec: Awaited<ReturnType<typeof lookupCommanderEdhrecInsights>>;
   recommander: Awaited<ReturnType<typeof lookupRecommanderRecommendations>>;
@@ -423,6 +425,7 @@ export function buildAnalysisSources(input: {
   const parseErrorCount = input.document.parse.errors.length;
   const scryfallLimited = unresolvedCount > 0 || parseErrorCount > 0;
   const hasCommander = commanderNames.length > 0;
+  const edhrecFallback = input.targetBracket !== undefined && input.edhrec?.pageLabel === "All";
   const comboLookupUnavailable = input.winConditions.combos.lookupStatus !== "ok";
   const recommendationCardCount = input.recommendations.topics.reduce(
     (sum, topic) => sum + topic.cards.length,
@@ -446,13 +449,16 @@ export function buildAnalysisSources(input: {
     edhrec: {
       key: "edhrec",
       label: "EDHREC",
-      status: input.edhrec ? "ok" : hasCommander ? "failed" : "partial",
+      status: edhrecFallback ? "partial" : input.edhrec ? "ok" : hasCommander ? "failed" : "partial",
       used: Boolean(input.edhrec),
       summary: input.edhrec
-        ? `${input.edhrec.pageLabel} commander page loaded with ${input.edhrec.lists.length} card list${input.edhrec.lists.length === 1 ? "" : "s"}.`
+        ? `${input.edhrec.pageLabel === "All" ? "All brackets" : input.edhrec.pageLabel}: ${input.edhrec.deckCount} decks, ${input.edhrec.cardsByName.size} cards, ${input.edhrec.themes.length} themes.`
         : hasCommander
           ? "Commander-page data was unavailable, so commander-specific trends were not used."
           : "No commander was resolved, so commander-page data could not be requested.",
+      detail: edhrecFallback
+        ? `Bracket ${input.targetBracket} data was unavailable. Using unfiltered commander trends.`
+        : undefined,
       url: input.edhrec?.url,
       affects: ["strategy detection", "commander themes", "recommendation fit"],
     },
