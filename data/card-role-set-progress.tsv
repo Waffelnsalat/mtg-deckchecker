@@ -14,7 +14,7 @@ pdrc	Dragon Con	1994-07-15	promo	1	false	done	1	1	0	true	data/card-role-workshee
 drk	The Dark	1994-08-01	expansion	122	false	done	119	119	0	true	data/card-role-worksheets/drk-role-review.tsv
 phpr	HarperPrism Book Promos	1994-09-01	promo	5	false	done	5	5	0	true	data/card-role-worksheets/phpr-role-review.tsv
 fem	Fallen Empires	1994-11-01	expansion	187	false	done	102	102	0	true	data/card-role-worksheets/fem-role-review.tsv
-pmei	Media and Collaboration Promos	1995-01-01	promo	101	false	done	90	90	0	true	data/card-role-worksheets/pmei-role-review.tsv
+pmei	Media and Collaboration Promos	1995-01-01	promo	119	false	done	90	90	0	true	data/card-role-worksheets/pmei-role-review.tsv
 4bb	Fourth Edition Foreign Black Border	1995-04-01	core	378	false	done	368	368	0	true	data/card-role-worksheets/4bb-role-review.tsv
 4ed	Fourth Edition	1995-04-01	core	380	false	done	368	368	0	true	data/card-role-worksheets/4ed-role-review.tsv
 ice	Ice Age	1995-06-03	expansion	383	false	done	373	373	0	true	data/card-role-worksheets/ice-role-review.tsv
@@ -111,7 +111,7 @@ ptor	Torment Promos	2002-02-04	promo	3	false	done	1	1	0	true	data/card-role-work
 tor	Torment	2002-02-04	expansion	143	false	done	143	143	0	true	data/card-role-worksheets/tor-role-review.tsv
 jud	Judgment	2002-05-27	expansion	143	false	done	143	143	0	true	data/card-role-worksheets/jud-role-review.tsv
 pjud	Judgment Promos	2002-05-27	promo	1	false	done	1	1	0	true	data/card-role-worksheets/pjud-role-review.tsv
-prm	Magic Online Promos	2002-06-24	promo	3094	true	done	2695	2695	0	true	data/card-role-worksheets/prm-role-review.tsv
+prm	Magic Online Promos	2002-06-24	promo	3096	true	done	2695	2695	0	true	data/card-role-worksheets/prm-role-review.tsv
 jp1	Hobby Japan Promos	2002-07-01	promo	5	false	done	5	5	0	true	data/card-role-worksheets/jp1-role-review.tsv
 pons	Onslaught Promos	2002-09-28	promo	1	false	done	1	1	0	true	data/card-role-worksheets/pons-role-review.tsv
 ons	Onslaught	2002-10-07	expansion	351	false	done	335	335	0	true	data/card-role-worksheets/ons-role-review.tsv
@@ -131,6 +131,7 @@ scg	Scourge	2003-05-26	expansion	143	false	done	143	143	0	true	data/card-role-wo
 p8ed	Eighth Edition Promos	2003-07-28	promo	1	false	done	1	1	0	true	data/card-role-worksheets/p8ed-role-review.tsv
 wc03	World Championship Decks 2003	2003-08-06	memorabilia	142	false	done	96	96	0	true	data/card-role-worksheets/wc03-role-review.tsv
 mrd	Mirrodin	2003-10-02	expansion	306	false	done	291	291	0	true	data/card-role-worksheets/mrd-role-review.tsv
+pmrd	Mirrodin Promos	2003-10-02	promo	1	false	done	1	1	0	true	data/card-role-worksheets/pmrd-role-review.tsv
 f04	Friday Night Magic 2004	2004-01-01	promo	12	false	done	12	12	0	true	data/card-role-worksheets/f04-role-review.tsv
 g04	Judge Gift Cards 2004	2004-01-01	promo	6	false	done	6	6	0	true	data/card-role-worksheets/g04-role-review.tsv
 p04	Magic Player Rewards 2004	2004-01-01	promo	6	false	done	6	6	0	true	data/card-role-worksheets/p04-role-review.tsv
@@ -139,7 +140,6 @@ dst	Darksteel	2004-02-06	expansion	165	false	done	165	165	0	true	data/card-role-
 pdst	Darksteel Promos	2004-02-06	promo	1	false	done	1	1	0	true	data/card-role-worksheets/pdst-role-review.tsv
 5dn	Fifth Dawn	2004-06-04	expansion	165	false	done	165	165	0	true	data/card-role-worksheets/5dn-role-review.tsv
 p5dn	Fifth Dawn Promos	2004-06-04	promo	1	false	done	1	1	0	true	data/card-role-worksheets/p5dn-role-review.tsv
-pmrd	Mirrodin Promos	2004-06-04	promo	1	false	done	1	1	0	true	data/card-role-worksheets/pmrd-role-review.tsv
 wc04	World Championship Decks 2004	2004-09-01	memorabilia	103	false	done	76	76	0	true	data/card-role-worksheets/wc04-role-review.tsv
 chk	Champions of Kamigawa	2004-10-01	expansion	307	false	done	291	291	0	true	data/card-role-worksheets/chk-role-review.tsv
 pchk	Champions of Kamigawa Promos	2004-10-01	promo	1	false	done	1	1	0	true	data/card-role-worksheets/pchk-role-review.tsv
@@ -180,7 +180,7 @@ pcsp	Coldsnap Promos	2006-07-21	promo	2	false	done	2	2	0	true	data/card-role-wor
 ptsp	Time Spiral Promos	2006-10-06	promo	3	false	done	3	3	0	true	data/card-role-worksheets/ptsp-role-review.tsv
 tsb	Time Spiral Timeshifted	2006-10-06	expansion	121	false	done	121	121	0	true	data/card-role-worksheets/tsb-role-review.tsv
 tsp	Time Spiral	2006-10-06	expansion	301	false	done	286	286	0	true	data/card-role-worksheets/tsp-role-review.tsv
-hho	Happy Holidays	2006-12-31	funny	23	false	done	21	21	0	true	data/card-role-worksheets/hho-role-review.tsv
+hho	Happy Holidays	2006-12-31	funny	25	false	done	21	21	0	true	data/card-role-worksheets/hho-role-review.tsv
 f07	Friday Night Magic 2007	2007-01-01	promo	12	false	done	12	12	0	true	data/card-role-worksheets/f07-role-review.tsv
 g07	Judge Gift Cards 2007	2007-01-01	promo	5	false	done	5	5	0	true	data/card-role-worksheets/g07-role-review.tsv
 p07	Magic Player Rewards 2007	2007-01-01	promo	7	false	done	7	7	0	true	data/card-role-worksheets/p07-role-review.tsv
@@ -453,6 +453,7 @@ tsoi	Shadows over Innistrad Tokens	2016-04-08	token	20	false	done	15	15	0	true	d
 w16	Welcome Deck 2016	2016-04-08	starter	16	false	done	16	16	0	true	data/card-role-worksheets/w16-role-review.tsv
 ema	Eternal Masters	2016-06-10	masters	249	false	done	249	249	0	true	data/card-role-worksheets/ema-role-review.tsv
 tema	Eternal Masters Tokens	2016-06-10	token	16	false	done	16	16	0	true	data/card-role-worksheets/tema-role-review.tsv
+ps16	San Diego Comic-Con 2016	2016-07-20	promo	5	false	done	5	5	0	true	data/card-role-worksheets/ps16-role-review.tsv
 emn	Eldritch Moon	2016-07-22	expansion	208	false	done	208	208	0	true	data/card-role-worksheets/emn-role-review.tsv
 pemn	Eldritch Moon Promos	2016-07-22	promo	77	false	done	65	65	0	true	data/card-role-worksheets/pemn-role-review.tsv
 temn	Eldritch Moon Tokens	2016-07-22	token	11	false	done	9	9	0	true	data/card-role-worksheets/temn-role-review.tsv
@@ -464,11 +465,10 @@ kld	Kaladesh	2016-09-30	expansion	278	false	done	264	264	0	true	data/card-role-w
 mps	Kaladesh Inventions	2016-09-30	masterpiece	54	false	done	54	54	0	true	data/card-role-worksheets/mps-role-review.tsv
 pkld	Kaladesh Promos	2016-09-30	promo	83	false	done	70	70	0	true	data/card-role-worksheets/pkld-role-review.tsv
 tkld	Kaladesh Tokens	2016-09-30	token	13	false	done	8	8	0	true	data/card-role-worksheets/tkld-role-review.tsv
-ps16	San Diego Comic-Con 2016	2016-10-01	promo	5	false	done	5	5	0	true	data/card-role-worksheets/ps16-role-review.tsv
 c16	Commander 2016	2016-11-11	commander	351	false	done	341	341	0	true	data/card-role-worksheets/c16-role-review.tsv
 oc16	Commander 2016 Oversized	2016-11-11	memorabilia	5	false	done	5	5	0	true	data/card-role-worksheets/oc16-role-review.tsv
 tc16	Commander 2016 Tokens	2016-11-11	token	21	false	done	20	20	0	true	data/card-role-worksheets/tc16-role-review.tsv
-pz2	Treasure Chest	2016-11-16	treasure_chest	282	true	done	282	282	0	true	data/card-role-worksheets/pz2-role-review.tsv
+pz2	Treasure Chest	2016-11-16	treasure_chest	270	true	done	282	282	0	true	data/card-role-worksheets/pz2-role-review.tsv
 opca	Planechase Anthology Planes	2016-11-25	planechase	86	false	done	86	86	0	true	data/card-role-worksheets/opca-role-review.tsv
 pca	Planechase Anthology	2016-11-25	planechase	156	false	done	136	136	0	true	data/card-role-worksheets/pca-role-review.tsv
 tpca	Planechase Anthology Tokens	2016-11-25	token	19	false	done	17	17	0	true	data/card-role-worksheets/tpca-role-review.tsv
@@ -541,7 +541,7 @@ m19	Core Set 2019	2018-07-13	core	314	false	done	299	299	0	true	data/card-role-w
 pm19	Core Set 2019 Promos	2018-07-13	promo	95	false	done	74	74	0	true	data/card-role-worksheets/pm19-role-review.tsv
 pss3	M19 Standard Showdown	2018-07-13	promo	5	false	done	5	5	0	true	data/card-role-worksheets/pss3-role-review.tsv
 tm19	Core Set 2019 Tokens	2018-07-13	token	18	false	done	18	18	0	true	data/card-role-worksheets/tm19-role-review.tsv
-ana	Arena New Player Experience	2018-07-14	starter	46	true	done	11	11	0	true	data/card-role-worksheets/ana-role-review.tsv
+ana	Arena New Player Experience	2018-07-14	starter	53	true	done	11	11	0	true	data/card-role-worksheets/ana-role-review.tsv
 oana	Arena New Player Experience Cards	2018-07-14	starter	14	true	done	14	14	0	true	data/card-role-worksheets/oana-role-review.tsv
 pana	MTG Arena Promos	2018-07-14	promo	83	true	done	23	23	0	true	data/card-role-worksheets/pana-role-review.tsv
 xana	Arena New Player Experience Extras	2018-07-14	memorabilia	20	true	done	20	20	0	true	data/card-role-worksheets/xana-role-review.tsv
@@ -573,13 +573,13 @@ prw2	RNA Ravnica Weekend	2019-02-16	promo	10	false	done	5	5	0	true	data/card-rol
 j19	Judge Gift Cards 2019	2019-04-10	promo	8	false	done	8	8	0	true	data/card-role-worksheets/j19-role-review.tsv
 pwar	War of the Spark Promos	2019-05-03	promo	176	false	done	92	92	0	true	data/card-role-worksheets/pwar-role-review.tsv
 twar	War of the Spark Tokens	2019-05-03	token	19	false	done	17	17	0	true	data/card-role-worksheets/twar-role-review.tsv
-war	War of the Spark	2019-05-03	expansion	312	false	done	266	266	0	true	data/card-role-worksheets/war-role-review.tsv
+war	War of the Spark	2019-05-03	expansion	311	false	done	266	266	0	true	data/card-role-worksheets/war-role-review.tsv
 tmh1	Modern Horizons Tokens	2019-05-30	token	21	false	done	21	21	0	true	data/card-role-worksheets/tmh1-role-review.tsv
 amh1	Modern Horizons Art Series	2019-06-14	memorabilia	54	false	done	54	54	0	true	data/card-role-worksheets/amh1-role-review.tsv
 mh1	Modern Horizons	2019-06-14	draft_innovation	255	false	done	255	255	0	true	data/card-role-worksheets/mh1-role-review.tsv
 pmh1	Modern Horizons Promos	2019-06-14	promo	2	false	done	2	2	0	true	data/card-role-worksheets/pmh1-role-review.tsv
 ss2	Signature Spellbook: Gideon	2019-06-28	spellbook	8	false	done	8	8	0	true	data/card-role-worksheets/ss2-role-review.tsv
-m20	Core Set 2020	2019-07-12	core	346	false	done	330	330	0	true	data/card-role-worksheets/m20-role-review.tsv
+m20	Core Set 2020	2019-07-12	core	345	false	done	330	330	0	true	data/card-role-worksheets/m20-role-review.tsv
 pm20	Core Set 2020 Promos	2019-07-12	promo	144	false	done	73	73	0	true	data/card-role-worksheets/pm20-role-review.tsv
 ppp1	M20 Promo Packs	2019-07-12	promo	5	false	done	5	5	0	true	data/card-role-worksheets/ppp1-role-review.tsv
 tm20	Core Set 2020 Tokens	2019-07-12	token	12	false	done	12	12	0	true	data/card-role-worksheets/tm20-role-review.tsv
@@ -588,8 +588,8 @@ ph18	2018 Heroes of the Realm	2019-08-01	funny	5	false	done	4	4	0	true	data/card
 tc19	Commander 2019 Tokens	2019-08-01	token	29	false	done	28	28	0	true	data/card-role-worksheets/tc19-role-review.tsv
 c19	Commander 2019	2019-08-23	commander	302	false	done	292	292	0	true	data/card-role-worksheets/c19-role-review.tsv
 oc19	Commander 2019 Oversized	2019-08-23	memorabilia	4	false	done	4	4	0	true	data/card-role-worksheets/oc19-role-review.tsv
-pwcs	Planeswalker Championship Promos	2019-10-01	promo	46	false	done	46	46	0	true	data/card-role-worksheets/pwcs-role-review.tsv
-eld	Throne of Eldraine	2019-10-04	expansion	398	false	done	286	286	0	true	data/card-role-worksheets/eld-role-review.tsv
+pwcs	Planeswalker Championship Promos	2019-10-01	promo	48	false	done	46	46	0	true	data/card-role-worksheets/pwcs-role-review.tsv
+eld	Throne of Eldraine	2019-10-04	expansion	397	false	done	286	286	0	true	data/card-role-worksheets/eld-role-review.tsv
 peld	Throne of Eldraine Promos	2019-10-04	promo	138	false	done	68	68	0	true	data/card-role-worksheets/peld-role-review.tsv
 teld	Throne of Eldraine Tokens	2019-10-04	token	20	false	done	17	17	0	true	data/card-role-worksheets/teld-role-review.tsv
 ptg	Ponies: The Galloping	2019-10-22	funny	3	false	done	3	3	0	true	data/card-role-worksheets/ptg-role-review.tsv
@@ -597,7 +597,7 @@ cmb1	Mystery Booster Playtest Cards 2019	2019-11-07	funny	121	false	done	121	121
 gn2	Game Night 2019	2019-11-15	box	64	false	done	59	59	0	true	data/card-role-worksheets/gn2-role-review.tsv
 tgn2	Game Night 2019 Tokens	2019-11-15	token	3	false	done	3	3	0	true	data/card-role-worksheets/tgn2-role-review.tsv
 ha1	Historic Anthology 1	2019-11-21	box	20	true	done	20	20	0	true	data/card-role-worksheets/ha1-role-review.tsv
-sld	Secret Lair Drop	2019-12-02	box	2640	false	done	1702	1702	0	true	data/card-role-worksheets/sld-role-review.tsv
+sld	Secret Lair Drop	2019-12-02	box	2944	false	done	1702	1702	0	true	data/card-role-worksheets/sld-role-review.tsv
 j20	Judge Gift Cards 2020	2020-01-01	promo	10	false	done	10	10	0	true	data/card-role-worksheets/j20-role-review.tsv
 pf20	MagicFest 2020	2020-01-01	promo	6	false	done	6	6	0	true	data/card-role-worksheets/pf20-role-review.tsv
 pthb	Theros Beyond Death Promos	2020-01-24	promo	137	false	done	68	68	0	true	data/card-role-worksheets/pthb-role-review.tsv
@@ -609,7 +609,7 @@ ha2	Historic Anthology 2	2020-03-12	box	25	true	done	25	25	0	true	data/card-role
 c20	Commander 2020	2020-04-17	commander	322	false	done	322	322	0	true	data/card-role-worksheets/c20-role-review.tsv
 oc20	Commander 2020 Oversized	2020-04-17	memorabilia	5	false	done	5	5	0	true	data/card-role-worksheets/oc20-role-review.tsv
 tc20	Commander 2020 Tokens	2020-04-17	token	20	false	done	20	20	0	true	data/card-role-worksheets/tc20-role-review.tsv
-iko	Ikoria: Lair of Behemoths	2020-04-24	expansion	390	false	done	266	266	0	true	data/card-role-worksheets/iko-role-review.tsv
+iko	Ikoria: Lair of Behemoths	2020-04-24	expansion	389	false	done	266	266	0	true	data/card-role-worksheets/iko-role-review.tsv
 piko	Ikoria: Lair of Behemoths Promos	2020-04-24	promo	137	false	done	68	68	0	true	data/card-role-worksheets/piko-role-review.tsv
 tiko	Ikoria: Lair of Behemoths Tokens	2020-04-24	token	14	false	done	12	12	0	true	data/card-role-worksheets/tiko-role-review.tsv
 plg20	Love Your LGS 2020	2020-05-18	promo	2	false	done	2	2	0	true	data/card-role-worksheets/plg20-role-review.tsv
@@ -621,12 +621,12 @@ m21	Core Set 2021	2020-07-03	core	397	false	done	285	285	0	true	data/card-role-w
 pm21	Core Set 2021 Promos	2020-07-03	promo	137	false	done	68	68	0	true	data/card-role-worksheets/pm21-role-review.tsv
 tm21	Core Set 2021 Tokens	2020-07-03	token	20	false	done	20	20	0	true	data/card-role-worksheets/tm21-role-review.tsv
 ajmp	Jumpstart Arena Exclusives	2020-07-17	starter	18	true	done	18	18	0	true	data/card-role-worksheets/ajmp-role-review.tsv
-jmp	Jumpstart	2020-07-17	draft_innovation	497	false	done	461	461	0	true	data/card-role-worksheets/jmp-role-review.tsv
+jmp	Jumpstart	2020-07-17	draft_innovation	496	false	done	461	461	0	true	data/card-role-worksheets/jmp-role-review.tsv
 ph19	2019 Heroes of the Realm	2020-08-01	funny	7	false	done	7	7	0	true	data/card-role-worksheets/ph19-role-review.tsv
 2xm	Double Masters	2020-08-07	masters	384	false	done	337	337	0	true	data/card-role-worksheets/2xm-role-review.tsv
 t2xm	Double Masters Tokens	2020-08-07	token	31	false	done	31	31	0	true	data/card-role-worksheets/t2xm-role-review.tsv
 akr	Amonkhet Remastered	2020-08-13	masters	339	true	done	309	309	0	true	data/card-role-worksheets/akr-role-review.tsv
-anb	Arena Beginner Set	2020-08-13	starter	120	true	done	120	120	0	true	data/card-role-worksheets/anb-role-review.tsv
+anb	Arena Beginner Set	2020-08-13	starter	118	true	done	120	120	0	true	data/card-role-worksheets/anb-role-review.tsv
 aznr	Zendikar Rising Art Series	2020-09-25	memorabilia	81	false	done	68	68	0	true	data/card-role-worksheets/aznr-role-review.tsv
 mznr	Zendikar Rising Minigames	2020-09-25	minigame	5	false	done	5	5	0	true	data/card-role-worksheets/mznr-role-review.tsv
 pznr	Zendikar Rising Promos	2020-09-25	promo	153	false	done	84	84	0	true	data/card-role-worksheets/pznr-role-review.tsv
@@ -635,8 +635,8 @@ tznc	Zendikar Rising Commander Tokens	2020-09-25	token	11	false	done	11	11	0	tru
 tznr	Zendikar Rising Tokens	2020-09-25	token	12	false	done	12	12	0	true	data/card-role-worksheets/tznr-role-review.tsv
 znc	Zendikar Rising Commander	2020-09-25	commander	142	false	done	140	140	0	true	data/card-role-worksheets/znc-role-review.tsv
 zne	Zendikar Rising Expeditions	2020-09-25	masterpiece	30	false	done	30	30	0	true	data/card-role-worksheets/zne-role-review.tsv
-znr	Zendikar Rising	2020-09-25	expansion	407	false	done	285	285	0	true	data/card-role-worksheets/znr-role-review.tsv
-plst	The List	2020-09-26	masters	5120	false	done	4855	4855	0	true	data/card-role-worksheets/plst-role-review.tsv
+znr	Zendikar Rising	2020-09-25	expansion	392	false	done	285	285	0	true	data/card-role-worksheets/znr-role-review.tsv
+plst	The List	2020-09-26	masters	5742	false	done	4855	4855	0	true	data/card-role-worksheets/plst-role-review.tsv
 klr	Kaladesh Remastered	2020-11-12	masters	302	true	done	292	292	0	true	data/card-role-worksheets/klr-role-review.tsv
 cmr	Commander Legends	2020-11-20	draft_innovation	718	false	done	531	531	0	true	data/card-role-worksheets/cmr-role-review.tsv
 pcmr	Commander Legends Promos	2020-11-20	promo	6	false	done	6	6	0	true	data/card-role-worksheets/pcmr-role-review.tsv
@@ -646,7 +646,7 @@ pj21	Judge Gift Cards 2021	2021-01-01	promo	10	false	done	10	10	0	true	data/card
 pl21	Year of the Ox 2021	2021-01-25	promo	6	false	done	6	6	0	true	data/card-role-worksheets/pl21-role-review.tsv
 akhm	Kaldheim Art Series	2021-02-05	memorabilia	81	false	done	79	79	0	true	data/card-role-worksheets/akhm-role-review.tsv
 khc	Kaldheim Commander	2021-02-05	commander	119	false	done	119	119	0	true	data/card-role-worksheets/khc-role-review.tsv
-khm	Kaldheim	2021-02-05	expansion	425	false	done	323	323	0	true	data/card-role-worksheets/khm-role-review.tsv
+khm	Kaldheim	2021-02-05	expansion	407	false	done	323	323	0	true	data/card-role-worksheets/khm-role-review.tsv
 mkhm	Kaldheim Minigames	2021-02-05	minigame	5	false	done	5	5	0	true	data/card-role-worksheets/mkhm-role-review.tsv
 pkhm	Kaldheim Promos	2021-02-05	promo	158	false	done	88	88	0	true	data/card-role-worksheets/pkhm-role-review.tsv
 skhm	Kaldheim Substitute Cards	2021-02-05	token	9	false	done	1	1	0	true	data/card-role-worksheets/skhm-role-review.tsv
@@ -662,13 +662,13 @@ oc21	Commander 2021 Display Commanders	2021-04-23	memorabilia	5	false	done	5	5	0
 pstx	Strixhaven: School of Mages Promos	2021-04-23	promo	164	false	done	90	90	0	true	data/card-role-worksheets/pstx-role-review.tsv
 sstx	Strixhaven: School of Mages Substitute Cards	2021-04-23	token	9	false	done	1	1	0	true	data/card-role-worksheets/sstx-role-review.tsv
 sta	Strixhaven Mystical Archive	2021-04-23	masterpiece	126	false	done	63	63	0	true	data/card-role-worksheets/sta-role-review.tsv
-stx	Strixhaven: School of Mages	2021-04-23	expansion	393	false	done	290	290	0	true	data/card-role-worksheets/stx-role-review.tsv
+stx	Strixhaven: School of Mages	2021-04-23	expansion	383	false	done	290	290	0	true	data/card-role-worksheets/stx-role-review.tsv
 tc21	Commander 2021 Tokens	2021-04-23	token	30	false	done	30	30	0	true	data/card-role-worksheets/tc21-role-review.tsv
 tstx	Strixhaven: School of Mages Tokens	2021-04-23	token	9	false	done	9	9	0	true	data/card-role-worksheets/tstx-role-review.tsv
 ha5	Historic Anthology 5	2021-05-27	box	25	true	done	25	25	0	true	data/card-role-worksheets/ha5-role-review.tsv
 amh2	Modern Horizons 2 Art Series	2021-06-18	memorabilia	162	false	done	75	75	0	true	data/card-role-worksheets/amh2-role-review.tsv
 h1r	Modern Horizons 1 Timeshifts	2021-06-18	draft_innovation	40	false	done	40	40	0	true	data/card-role-worksheets/h1r-role-review.tsv
-mh2	Modern Horizons 2	2021-06-18	draft_innovation	493	false	done	310	310	0	true	data/card-role-worksheets/mh2-role-review.tsv
+mh2	Modern Horizons 2	2021-06-18	draft_innovation	492	false	done	310	310	0	true	data/card-role-worksheets/mh2-role-review.tsv
 mmh2	Modern Horizons 2 Minigames	2021-06-18	minigame	5	false	done	5	5	0	true	data/card-role-worksheets/mmh2-role-review.tsv
 pmh2	Modern Horizons 2 Promos	2021-06-18	promo	86	false	done	80	80	0	true	data/card-role-worksheets/pmh2-role-review.tsv
 pw21	Wizards Play Network 2021	2021-06-18	promo	6	false	done	6	6	0	true	data/card-role-worksheets/pw21-role-review.tsv
@@ -676,7 +676,7 @@ tmh2	Modern Horizons 2 Tokens	2021-06-18	token	21	false	done	18	18	0	true	data/c
 plg21	Love Your LGS 2021	2021-06-22	promo	11	false	done	9	9	0	true	data/card-role-worksheets/plg21-role-review.tsv
 aafr	Adventures in the Forgotten Realms Art Series	2021-07-23	memorabilia	81	false	done	76	76	0	true	data/card-role-worksheets/aafr-role-review.tsv
 afc	Forgotten Realms Commander	2021-07-23	commander	331	false	done	275	275	0	true	data/card-role-worksheets/afc-role-review.tsv
-afr	Adventures in the Forgotten Realms	2021-07-23	expansion	424	false	done	288	288	0	true	data/card-role-worksheets/afr-role-review.tsv
+afr	Adventures in the Forgotten Realms	2021-07-23	expansion	402	false	done	288	288	0	true	data/card-role-worksheets/afr-role-review.tsv
 mafr	Adventures in the Forgotten Realms Minigames	2021-07-23	minigame	5	false	done	5	5	0	true	data/card-role-worksheets/mafr-role-review.tsv
 oafc	Forgotten Realms Commander Display Commanders	2021-07-23	memorabilia	4	false	done	4	4	0	true	data/card-role-worksheets/oafc-role-review.tsv
 oafr	Forgotten Realms Oversized Cards	2021-07-23	memorabilia	3	false	done	3	3	0	true	data/card-role-worksheets/oafr-role-review.tsv
@@ -688,7 +688,7 @@ cmb2	Mystery Booster Playtest Cards 2021	2021-08-20	funny	121	false	done	121	121
 j21	Jumpstart: Historic Horizons	2021-08-26	draft_innovation	389	true	done	389	389	0	true	data/card-role-worksheets/j21-role-review.tsv
 amid	Midnight Hunt Art Series	2021-09-24	memorabilia	81	false	done	75	75	0	true	data/card-role-worksheets/amid-role-review.tsv
 mic	Midnight Hunt Commander	2021-09-24	commander	187	false	done	149	149	0	true	data/card-role-worksheets/mic-role-review.tsv
-mid	Innistrad: Midnight Hunt	2021-09-24	expansion	399	false	done	279	279	0	true	data/card-role-worksheets/mid-role-review.tsv
+mid	Innistrad: Midnight Hunt	2021-09-24	expansion	392	false	done	279	279	0	true	data/card-role-worksheets/mid-role-review.tsv
 mmid	Innistrad: Midnight Hunt Minigames	2021-09-24	minigame	3	false	done	3	3	0	true	data/card-role-worksheets/mmid-role-review.tsv
 omic	Midnight Hunt Commander Display Commanders	2021-09-24	memorabilia	2	false	done	2	2	0	true	data/card-role-worksheets/omic-role-review.tsv
 pmid	Innistrad: Midnight Hunt Promos	2021-09-24	promo	155	false	done	84	84	0	true	data/card-role-worksheets/pmid-role-review.tsv
@@ -704,7 +704,7 @@ svow	Innistrad: Crimson Vow Substitute Cards	2021-11-19	token	9	false	done	1	1	0
 tvoc	Crimson Vow Commander Tokens	2021-11-19	token	6	false	done	6	6	0	true	data/card-role-worksheets/tvoc-role-review.tsv
 tvow	Innistrad: Crimson Vow Tokens	2021-11-19	token	21	false	done	21	21	0	true	data/card-role-worksheets/tvow-role-review.tsv
 voc	Crimson Vow Commander	2021-11-19	commander	188	false	done	150	150	0	true	data/card-role-worksheets/voc-role-review.tsv
-vow	Innistrad: Crimson Vow	2021-11-19	expansion	423	false	done	283	283	0	true	data/card-role-worksheets/vow-role-review.tsv
+vow	Innistrad: Crimson Vow	2021-11-19	expansion	412	false	done	283	283	0	true	data/card-role-worksheets/vow-role-review.tsv
 ymid	Alchemy: Innistrad	2021-12-09	alchemy	63	true	done	63	63	0	true	data/card-role-worksheets/ymid-role-review.tsv
 p22	Judge Gift Cards 2022	2022-01-01	promo	10	false	done	10	10	0	true	data/card-role-worksheets/p22-role-review.tsv
 cc2	Commander Collection: Black	2022-01-28	arsenal	9	false	done	9	9	0	true	data/card-role-worksheets/cc2-role-review.tsv
@@ -712,7 +712,7 @@ dbl	Innistrad: Double Feature	2022-01-28	draft_innovation	535	false	done	532	532
 aneo	Neon Dynasty Art Series	2022-02-18	memorabilia	81	false	done	72	72	0	true	data/card-role-worksheets/aneo-role-review.tsv
 mneo	Kamigawa: Neon Dynasty Minigames	2022-02-18	minigame	3	false	done	3	3	0	true	data/card-role-worksheets/mneo-role-review.tsv
 nec	Neon Dynasty Commander	2022-02-18	commander	179	false	done	139	139	0	true	data/card-role-worksheets/nec-role-review.tsv
-neo	Kamigawa: Neon Dynasty	2022-02-18	expansion	531	false	done	304	304	0	true	data/card-role-worksheets/neo-role-review.tsv
+neo	Kamigawa: Neon Dynasty	2022-02-18	expansion	515	false	done	304	304	0	true	data/card-role-worksheets/neo-role-review.tsv
 pneo	Kamigawa: Neon Dynasty Promos	2022-02-18	promo	148	false	done	77	77	0	true	data/card-role-worksheets/pneo-role-review.tsv
 sneo	Kamigawa: Neon Dynasty Substitute Cards	2022-02-18	token	9	false	done	1	1	0	true	data/card-role-worksheets/sneo-role-review.tsv
 tnec	Neon Dynasty Commander Tokens	2022-02-18	token	12	false	done	12	12	0	true	data/card-role-worksheets/tnec-role-review.tsv
@@ -728,7 +728,7 @@ msnc	Streets of New Capenna Minigames	2022-04-29	minigame	3	false	done	3	3	0	tru
 ncc	New Capenna Commander	2022-04-29	commander	447	false	done	350	350	0	true	data/card-role-worksheets/ncc-role-review.tsv
 pncc	New Capenna Commander Promos	2022-04-29	promo	75	false	done	75	75	0	true	data/card-role-worksheets/pncc-role-review.tsv
 psnc	Streets of New Capenna Promos	2022-04-29	promo	161	false	done	80	80	0	true	data/card-role-worksheets/psnc-role-review.tsv
-snc	Streets of New Capenna	2022-04-29	expansion	513	false	done	310	310	0	true	data/card-role-worksheets/snc-role-review.tsv
+snc	Streets of New Capenna	2022-04-29	expansion	469	false	done	310	310	0	true	data/card-role-worksheets/snc-role-review.tsv
 tncc	New Capenna Commander Tokens	2022-04-29	token	36	false	done	36	36	0	true	data/card-role-worksheets/tncc-role-review.tsv
 tsnc	Streets of New Capenna Tokens	2022-04-29	token	19	false	done	14	14	0	true	data/card-role-worksheets/tsnc-role-review.tsv
 ptsnc	Streets of New Capenna Southeast Asia Tokens	2022-04-30	promo	6	false	done	1	1	0	true	data/card-role-worksheets/ptsnc-role-review.tsv
@@ -740,10 +740,10 @@ oclb	Battle for Baldur's Gate Oversized Cards	2022-06-10	memorabilia	1	false	don
 pclb	Battle for Baldur's Gate Promos	2022-06-10	promo	104	false	done	99	99	0	true	data/card-role-worksheets/pclb-role-review.tsv
 tclb	Battle for Baldur's Gate Tokens	2022-06-10	token	51	false	done	51	51	0	true	data/card-role-worksheets/tclb-role-review.tsv
 plg22	Love Your LGS 2022	2022-07-01	promo	2	false	done	2	2	0	true	data/card-role-worksheets/plg22-role-review.tsv
-hbg	Alchemy Horizons: Baldur's Gate	2022-07-07	alchemy	436	true	done	421	421	0	true	data/card-role-worksheets/hbg-role-review.tsv
+hbg	Alchemy Horizons: Baldur's Gate	2022-07-07	alchemy	408	true	done	421	421	0	true	data/card-role-worksheets/hbg-role-review.tsv
 2x2	Double Masters 2022	2022-07-08	masters	579	false	done	332	332	0	true	data/card-role-worksheets/2x2-role-review.tsv
 t2x2	Double Masters 2022 Tokens	2022-07-08	token	24	false	done	24	24	0	true	data/card-role-worksheets/t2x2-role-review.tsv
-sch	Store Championships	2022-07-09	promo	50	false	done	50	50	0	true	data/card-role-worksheets/sch-role-review.tsv
+sch	Store Championships	2022-07-09	promo	56	false	done	50	50	0	true	data/card-role-worksheets/sch-role-review.tsv
 ea1	Explorer Anthology 1	2022-07-28	box	20	true	done	20	20	0	true	data/card-role-worksheets/ea1-role-review.tsv
 ha6	Historic Anthology 6	2022-07-28	box	20	true	done	20	20	0	true	data/card-role-worksheets/ha6-role-review.tsv
 ph21	2021 Heroes of the Realm	2022-08-01	funny	4	false	done	4	4	0	true	data/card-role-worksheets/ph21-role-review.tsv
@@ -752,7 +752,7 @@ p30a	30th Anniversary Play Promos	2022-09-02	promo	30	false	done	30	30	0	true	da
 p30m	30th Anniversary Misc Promos	2022-09-02	promo	5	false	done	3	3	0	true	data/card-role-worksheets/p30m-role-review.tsv
 admu	Dominaria United Art Series	2022-09-09	memorabilia	81	false	done	73	73	0	true	data/card-role-worksheets/admu-role-review.tsv
 dmc	Dominaria United Commander	2022-09-09	commander	240	false	done	192	192	0	true	data/card-role-worksheets/dmc-role-review.tsv
-dmu	Dominaria United	2022-09-09	expansion	453	false	done	288	288	0	true	data/card-role-worksheets/dmu-role-review.tsv
+dmu	Dominaria United	2022-09-09	expansion	436	false	done	288	288	0	true	data/card-role-worksheets/dmu-role-review.tsv
 fdmu	Dominaria United Jumpstart Front Cards	2022-09-09	memorabilia	10	false	done	10	10	0	true	data/card-role-worksheets/fdmu-role-review.tsv
 mdmu	Dominaria United Minigames	2022-09-09	minigame	3	false	done	3	3	0	true	data/card-role-worksheets/mdmu-role-review.tsv
 p30h	30th Anniversary History Promos	2022-09-09	promo	10	false	done	5	5	0	true	data/card-role-worksheets/p30h-role-review.tsv
@@ -771,11 +771,11 @@ ulst	The List (Unfinity Foil Edition)	2022-10-07	funny	62	false	done	62	62	0	tru
 unf	Unfinity	2022-10-07	funny	639	false	done	266	266	0	true	data/card-role-worksheets/unf-role-review.tsv
 gn3	Game Night: Free-for-All	2022-10-14	box	135	false	done	125	125	0	true	data/card-role-worksheets/gn3-role-review.tsv
 tgn3	Game Night: Free-for-All Tokens	2022-10-14	token	10	false	done	10	10	0	true	data/card-role-worksheets/tgn3-role-review.tsv
-slc	Secret Lair Countdown	2022-11-01	box	84	false	done	58	58	0	true	data/card-role-worksheets/slc-role-review.tsv
+slc	Secret Lair Countdown	2022-11-01	box	145	false	done	58	58	0	true	data/card-role-worksheets/slc-role-review.tsv
 abro	The Brothers' War Art Series	2022-11-18	memorabilia	81	false	done	79	79	0	true	data/card-role-worksheets/abro-role-review.tsv
 bot	Transformers	2022-11-18	eternal	29	false	done	15	15	0	true	data/card-role-worksheets/bot-role-review.tsv
 brc	The Brothers' War Commander	2022-11-18	commander	209	false	done	176	176	0	true	data/card-role-worksheets/brc-role-review.tsv
-bro	The Brothers' War	2022-11-18	expansion	399	false	done	292	292	0	true	data/card-role-worksheets/bro-role-review.tsv
+bro	The Brothers' War	2022-11-18	expansion	387	false	done	292	292	0	true	data/card-role-worksheets/bro-role-review.tsv
 brr	The Brothers' War Retro Artifacts	2022-11-18	masterpiece	189	false	done	63	63	0	true	data/card-role-worksheets/brr-role-review.tsv
 fbro	The Brothers' War Jumpstart Front Cards	2022-11-18	memorabilia	5	false	done	5	5	0	true	data/card-role-worksheets/fbro-role-review.tsv
 mbro	The Brothers' War Minigames	2022-11-18	minigame	3	false	done	3	3	0	true	data/card-role-worksheets/mbro-role-review.tsv
@@ -809,16 +809,16 @@ onc	Phyrexia: All Will Be One Commander	2023-02-10	commander	174	false	done	144	
 one	Phyrexia: All Will Be One	2023-02-10	expansion	479	false	done	271	271	0	true	data/card-role-worksheets/one-role-review.tsv
 pl23	Year of the Rabbit 2023	2023-02-10	promo	6	false	done	6	6	0	true	data/card-role-worksheets/pl23-role-review.tsv
 pone	Phyrexia: All Will Be One Promos	2023-02-10	promo	160	false	done	80	80	0	true	data/card-role-worksheets/pone-role-review.tsv
-unk	Unknown Event	2023-02-15	funny	512	false	done	506	506	0	true	data/card-role-worksheets/unk-role-review.tsv
-slp	Secret Lair Promo	2023-02-17	promo	54	false	done	52	52	0	true	data/card-role-worksheets/slp-role-review.tsv
-yone	Alchemy: Phyrexia	2023-02-28	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/yone-role-review.tsv
+unk	Unknown Event	2023-02-15	funny	558	false	done	506	506	0	true	data/card-role-worksheets/unk-role-review.tsv
+slp	Secret Lair Promo	2023-02-17	promo	58	false	done	52	52	0	true	data/card-role-worksheets/slp-role-review.tsv
+yone	Alchemy: Phyrexia	2023-02-28	alchemy	31	true	done	30	30	0	true	data/card-role-worksheets/yone-role-review.tsv
 sir	Shadows over Innistrad Remastered	2023-03-21	masters	294	true	done	284	284	0	true	data/card-role-worksheets/sir-role-review.tsv
 sis	Shadows of the Past	2023-03-21	masters	76	true	done	76	76	0	true	data/card-role-worksheets/sis-role-review.tsv
 amom	March of the Machine Art Series	2023-04-21	memorabilia	81	false	done	78	78	0	true	data/card-role-worksheets/amom-role-review.tsv
 fmom	March of the Machine Jumpstart Front Cards	2023-04-21	memorabilia	5	false	done	5	5	0	true	data/card-role-worksheets/fmom-role-review.tsv
 moc	March of the Machine Commander	2023-04-21	commander	450	false	done	388	388	0	true	data/card-role-worksheets/moc-role-review.tsv
 mom	March of the Machine	2023-04-21	expansion	387	false	done	296	296	0	true	data/card-role-worksheets/mom-role-review.tsv
-mul	Multiverse Legends	2023-04-21	masterpiece	261	false	done	66	66	0	true	data/card-role-worksheets/mul-role-review.tsv
+mul	Multiverse Legends	2023-04-21	masterpiece	260	false	done	66	66	0	true	data/card-role-worksheets/mul-role-review.tsv
 pmom	March of the Machine Promos	2023-04-21	promo	134	false	done	80	80	0	true	data/card-role-worksheets/pmom-role-review.tsv
 smom	March of the Machine Substitute Cards	2023-04-21	token	1	false	done	1	1	0	true	data/card-role-worksheets/smom-role-review.tsv
 tmoc	March of the Machine Commander Tokens	2023-04-21	token	46	false	done	46	46	0	true	data/card-role-worksheets/tmoc-role-review.tsv
@@ -829,7 +829,7 @@ mat	March of the Machine: The Aftermath	2023-05-12	expansion	230	false	done	50	5
 altr	Tales of Middle-earth Art Series	2023-06-23	memorabilia	81	false	done	78	78	0	true	data/card-role-worksheets/altr-role-review.tsv
 fltr	Tales of Middle-earth Front Cards	2023-06-23	memorabilia	10	false	done	10	10	0	true	data/card-role-worksheets/fltr-role-review.tsv
 ltc	Tales of Middle-earth Commander	2023-06-23	commander	591	false	done	341	341	0	true	data/card-role-worksheets/ltc-role-review.tsv
-ltr	The Lord of the Rings: Tales of Middle-earth	2023-06-23	draft_innovation	856	false	done	291	291	0	true	data/card-role-worksheets/ltr-role-review.tsv
+ltr	The Lord of the Rings: Tales of Middle-earth	2023-06-23	draft_innovation	854	false	done	291	291	0	true	data/card-role-worksheets/ltr-role-review.tsv
 mltr	The Lord of the Rings: Tales of Middle-earth Minigames	2023-06-23	minigame	1	false	done	1	1	0	true	data/card-role-worksheets/mltr-role-review.tsv
 pltr	Tales of Middle-earth Promos	2023-06-23	promo	86	false	done	84	84	0	true	data/card-role-worksheets/pltr-role-review.tsv
 tltc	Tales of Middle-earth Commander Tokens	2023-06-23	token	15	false	done	15	15	0	true	data/card-role-worksheets/tltc-role-review.tsv
@@ -852,28 +852,28 @@ woc	Wilds of Eldraine Commander	2023-09-08	commander	173	false	done	143	143	0	tr
 woe	Wilds of Eldraine	2023-09-08	expansion	381	false	done	281	281	0	true	data/card-role-worksheets/woe-role-review.tsv
 wot	Wilds of Eldraine: Enchanting Tales	2023-09-08	masterpiece	103	false	done	63	63	0	true	data/card-role-worksheets/wot-role-review.tsv
 wwoe	WOE Japanese Promo Tokens	2023-09-08	token	6	false	done	6	6	0	true	data/card-role-worksheets/wwoe-role-review.tsv
-ywoe	Alchemy: Wilds of Eldraine	2023-10-10	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/ywoe-role-review.tsv
+ywoe	Alchemy: Wilds of Eldraine	2023-10-10	alchemy	31	true	done	30	30	0	true	data/card-role-worksheets/ywoe-role-review.tsv
 twho	Doctor Who Tokens	2023-10-13	token	64	false	done	25	25	0	true	data/card-role-worksheets/twho-role-review.tsv
 who	Doctor Who	2023-10-13	commander	1178	false	done	358	358	0	true	data/card-role-worksheets/who-role-review.tsv
 altc	Tales of Middle-earth Scene Box	2023-11-04	memorabilia	24	false	done	24	24	0	true	data/card-role-worksheets/altc-role-review.tsv
 alci	The Lost Caverns of Ixalan Art Series	2023-11-17	memorabilia	81	false	done	71	71	0	true	data/card-role-worksheets/alci-role-review.tsv
 lcc	The Lost Caverns of Ixalan Commander	2023-11-17	commander	370	false	done	313	313	0	true	data/card-role-worksheets/lcc-role-review.tsv
-lci	The Lost Caverns of Ixalan	2023-11-17	expansion	416	false	done	292	292	0	true	data/card-role-worksheets/lci-role-review.tsv
+lci	The Lost Caverns of Ixalan	2023-11-17	expansion	415	false	done	292	292	0	true	data/card-role-worksheets/lci-role-review.tsv
 plci	The Lost Caverns of Ixalan Promos	2023-11-17	promo	136	false	done	68	68	0	true	data/card-role-worksheets/plci-role-review.tsv
 pmat	March of the Machine: The Aftermath Promos	2023-11-17	promo	8	false	done	8	8	0	true	data/card-role-worksheets/pmat-role-review.tsv
 rex	Jurassic World Collection	2023-11-17	eternal	45	false	done	26	26	0	true	data/card-role-worksheets/rex-role-review.tsv
 slci	The Lost Caverns of Ixalan Substitute Cards	2023-11-17	token	1	false	done	1	1	0	true	data/card-role-worksheets/slci-role-review.tsv
-spg	Special Guests	2023-11-17	masterpiece	165	false	done	139	139	0	true	data/card-role-worksheets/spg-role-review.tsv
+spg	Special Guests	2023-11-17	masterpiece	175	false	done	139	139	0	true	data/card-role-worksheets/spg-role-review.tsv
 tlcc	The Lost Caverns of Ixalan Commander Tokens	2023-11-17	token	18	false	done	18	18	0	true	data/card-role-worksheets/tlcc-role-review.tsv
 tlci	The Lost Caverns of Ixalan Tokens	2023-11-17	token	19	false	done	19	19	0	true	data/card-role-worksheets/tlci-role-review.tsv
 trex	Jurassic World Collection Tokens	2023-11-17	token	2	false	done	2	2	0	true	data/card-role-worksheets/trex-role-review.tsv
-ylci	Alchemy: Ixalan	2023-12-05	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/ylci-role-review.tsv
+ylci	Alchemy: Ixalan	2023-12-05	alchemy	31	true	done	30	30	0	true	data/card-role-worksheets/ylci-role-review.tsv
 pf24	MagicFest 2024	2024-01-01	promo	2	false	done	2	2	0	true	data/card-role-worksheets/pf24-role-review.tsv
 pw24	Wizards Play Network 2024	2024-01-01	promo	18	false	done	18	18	0	true	data/card-role-worksheets/pw24-role-review.tsv
 rvr	Ravnica Remastered	2024-01-12	masters	531	false	done	313	313	0	true	data/card-role-worksheets/rvr-role-review.tsv
 trvr	Ravnica Remastered Tokens	2024-01-12	token	20	false	done	20	20	0	true	data/card-role-worksheets/trvr-role-review.tsv
 pl24	Year of the Dragon 2024	2024-02-08	promo	7	false	done	7	7	0	true	data/card-role-worksheets/pl24-role-review.tsv
-amkm	Murders at Karlov Manor Art Series	2024-02-09	memorabilia	49	false	done	43	43	0	true	data/card-role-worksheets/amkm-role-review.tsv
+amkm	Murders at Karlov Manor Art Series	2024-02-09	memorabilia	54	false	done	43	43	0	true	data/card-role-worksheets/amkm-role-review.tsv
 mkc	Murders at Karlov Manor Commander	2024-02-09	commander	358	false	done	304	304	0	true	data/card-role-worksheets/mkc-role-review.tsv
 mkm	Murders at Karlov Manor	2024-02-09	expansion	451	false	done	279	279	0	true	data/card-role-worksheets/mkm-role-review.tsv
 pmkm	Murders at Karlov Manor Promos	2024-02-09	promo	180	false	done	90	90	0	true	data/card-role-worksheets/pmkm-role-review.tsv
@@ -883,7 +883,7 @@ wmkm	MKM Japanese Promo Tokens	2024-02-09	token	4	false	done	4	4	0	true	data/car
 pss4	MKM Standard Showdown	2024-02-10	promo	5	false	done	5	5	0	true	data/card-role-worksheets/pss4-role-review.tsv
 clu	Ravnica: Clue Edition	2024-02-23	draft_innovation	284	false	done	268	268	0	true	data/card-role-worksheets/clu-role-review.tsv
 fclu	Ravnica: Clue Edition Front Cards	2024-02-23	memorabilia	10	false	done	10	10	0	true	data/card-role-worksheets/fclu-role-review.tsv
-punk	Black Lotus Unknown Planechase	2024-02-24	funny	52	false	done	46	46	0	true	data/card-role-worksheets/punk-role-review.tsv
+ounk	Black Lotus Unknown Planechase	2024-02-24	funny	116	false	pending	0			false	-
 ymkm	Alchemy: Murders at Karlov Manor	2024-03-05	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/ymkm-role-review.tsv
 pip	Fallout	2024-03-08	commander	1068	false	done	336	336	0	true	data/card-role-worksheets/pip-role-review.tsv
 tpip	Fallout Tokens	2024-03-08	token	22	false	done	19	19	0	true	data/card-role-worksheets/tpip-role-review.tsv
@@ -901,7 +901,7 @@ yotj	Alchemy: Outlaws of Thunder Junction	2024-05-07	alchemy	30	true	done	30	30	
 amh3	Modern Horizons 3 Art Series	2024-06-14	memorabilia	54	false	done	54	54	0	true	data/card-role-worksheets/amh3-role-review.tsv
 h2r	Modern Horizons 2 Timeshifts	2024-06-14	draft_innovation	16	false	done	16	16	0	true	data/card-role-worksheets/h2r-role-review.tsv
 m3c	Modern Horizons 3 Commander	2024-06-14	commander	398	false	done	320	320	0	true	data/card-role-worksheets/m3c-role-review.tsv
-mh3	Modern Horizons 3	2024-06-14	draft_innovation	528	false	done	313	313	0	true	data/card-role-worksheets/mh3-role-review.tsv
+mh3	Modern Horizons 3	2024-06-14	draft_innovation	524	false	done	313	313	0	true	data/card-role-worksheets/mh3-role-review.tsv
 pmh3	Modern Horizons 3 Promos	2024-06-14	promo	92	false	done	81	81	0	true	data/card-role-worksheets/pmh3-role-review.tsv
 smh3	Modern Horizons 3 Substitute Cards	2024-06-14	token	1	false	done	1	1	0	true	data/card-role-worksheets/smh3-role-review.tsv
 tm3c	Modern Horizons 3 Commander Tokens	2024-06-14	token	28	false	done	28	28	0	true	data/card-role-worksheets/tm3c-role-review.tsv
@@ -911,7 +911,7 @@ acr	Assassin's Creed	2024-07-05	draft_innovation	309	false	done	138	138	0	true	d
 macr	Assassin's Creed Minigames	2024-07-05	minigame	3	false	done	3	3	0	true	data/card-role-worksheets/macr-role-review.tsv
 tacr	Assassin's Creed Tokens	2024-07-05	token	8	false	done	8	8	0	true	data/card-role-worksheets/tacr-role-review.tsv
 ablb	Bloomburrow Art Series	2024-08-02	memorabilia	54	false	done	52	52	0	true	data/card-role-worksheets/ablb-role-review.tsv
-blb	Bloomburrow	2024-08-02	expansion	398	false	done	280	280	0	true	data/card-role-worksheets/blb-role-review.tsv
+blb	Bloomburrow	2024-08-02	expansion	397	false	done	280	280	0	true	data/card-role-worksheets/blb-role-review.tsv
 blc	Bloomburrow Commander	2024-08-02	commander	356	false	done	312	312	0	true	data/card-role-worksheets/blc-role-review.tsv
 mb2	Mystery Booster 2	2024-08-02	masters	385	false	done	385	385	0	true	data/card-role-worksheets/mb2-role-review.tsv
 pblb	Bloomburrow Promos	2024-08-02	promo	160	false	done	80	80	0	true	data/card-role-worksheets/pblb-role-review.tsv
@@ -922,14 +922,14 @@ plg24	Love Your LGS 2024	2024-08-06	promo	7	false	done	7	7	0	true	data/card-role
 yblb	Alchemy: Bloomburrow	2024-08-20	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/yblb-role-review.tsv
 adsk	Duskmourn: House of Horror Art Series	2024-09-27	memorabilia	54	false	done	51	51	0	true	data/card-role-worksheets/adsk-role-review.tsv
 dsc	Duskmourn: House of Horror Commander	2024-09-27	commander	373	false	done	346	346	0	true	data/card-role-worksheets/dsc-role-review.tsv
-dsk	Duskmourn: House of Horror	2024-09-27	expansion	419	false	done	278	278	0	true	data/card-role-worksheets/dsk-role-review.tsv
+dsk	Duskmourn: House of Horror	2024-09-27	expansion	417	false	done	278	278	0	true	data/card-role-worksheets/dsk-role-review.tsv
 pdsk	Duskmourn: House of Horror Promos	2024-09-27	promo	160	false	done	80	80	0	true	data/card-role-worksheets/pdsk-role-review.tsv
 tdsc	Duskmourn Commander Tokens	2024-09-27	token	23	false	done	22	22	0	true	data/card-role-worksheets/tdsc-role-review.tsv
 tdsk	Duskmourn: House of Horror Tokens	2024-09-27	token	19	false	done	19	19	0	true	data/card-role-worksheets/tdsk-role-review.tsv
 ydsk	Alchemy: Duskmourn	2024-10-15	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/ydsk-role-review.tsv
 pltc	Tales of Middle-earth Deluxe Commander Kit	2024-10-16	promo	4	false	done	4	4	0	true	data/card-role-worksheets/pltc-role-review.tsv
 afdn	Foundations Art Series	2024-11-15	memorabilia	55	false	done	52	52	0	true	data/card-role-worksheets/afdn-role-review.tsv
-fdc	Foundations Commander	2024-11-15	commander	3	false	done	3	3	0	true	data/card-role-worksheets/fdc-role-review.tsv
+fdc	Foundations Commander	2024-11-15	commander	319	false	done	317	317	0	true	data/card-role-worksheets/fdc-role-review.tsv
 fdn	Foundations	2024-11-15	core	771	false	done	517	517	0	true	data/card-role-worksheets/fdn-role-review.tsv
 ffdn	Foundations Front Cards	2024-11-15	memorabilia	10	false	done	10	10	0	true	data/card-role-worksheets/ffdn-role-review.tsv
 fj25	Foundations Jumpstart Front Cards	2024-11-15	memorabilia	46	false	done	46	46	0	true	data/card-role-worksheets/fj25-role-review.tsv
@@ -939,7 +939,7 @@ tfdn	Foundations Tokens	2024-11-15	token	33	false	done	33	33	0	true	data/card-ro
 pio	Pioneer Masters	2024-12-10	masters	398	true	done	398	398	0	true	data/card-role-worksheets/pio-role-review.tsv
 pf25	MagicFest 2025	2025-01-01	promo	19	false	done	19	19	0	true	data/card-role-worksheets/pf25-role-review.tsv
 pw25	Wizards Play Network 2025	2025-01-01	promo	16	false	done	16	16	0	true	data/card-role-worksheets/pw25-role-review.tsv
-pspl	Spotlight Series	2025-01-03	promo	13	false	done	12	12	0	true	data/card-role-worksheets/pspl-role-review.tsv
+pspl	Spotlight Series	2025-01-03	promo	15	false	done	12	12	0	true	data/card-role-worksheets/pspl-role-review.tsv
 ainr	Innistrad Remastered Art Series	2025-01-24	memorabilia	25	false	done	25	25	0	true	data/card-role-worksheets/ainr-role-review.tsv
 inr	Innistrad Remastered	2025-01-24	masters	495	false	done	300	300	0	true	data/card-role-worksheets/inr-role-review.tsv
 tinr	Innistrad Remastered Tokens	2025-01-24	token	27	false	done	27	27	0	true	data/card-role-worksheets/tinr-role-review.tsv
@@ -952,20 +952,20 @@ pl25	Year of the Snake 2025	2025-02-14	promo	6	false	done	6	6	0	true	data/card-r
 tdft	Aetherdrift Tokens	2025-02-14	token	14	false	done	13	13	0	true	data/card-role-worksheets/tdft-role-review.tsv
 tdrc	Aetherdrift Commander Tokens	2025-02-14	token	17	false	done	17	17	0	true	data/card-role-worksheets/tdrc-role-review.tsv
 pssc	Secret Lair Showcase Planes	2025-02-21	memorabilia	10	false	done	10	10	0	true	data/card-role-worksheets/pssc-role-review.tsv
-ydft	Alchemy: Aetherdrift	2025-03-04	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/ydft-role-review.tsv
+ydft	Alchemy: Aetherdrift	2025-03-04	alchemy	31	true	done	30	30	0	true	data/card-role-worksheets/ydft-role-review.tsv
 plg25	Love Your LGS 2025	2025-03-26	promo	2	false	done	2	2	0	true	data/card-role-worksheets/plg25-role-review.tsv
 atdm	Tarkir: Dragonstorm Art Series	2025-04-11	memorabilia	54	false	done	48	48	0	true	data/card-role-worksheets/atdm-role-review.tsv
 ptdm	Tarkir: Dragonstorm Promos	2025-04-11	promo	160	false	done	80	80	0	true	data/card-role-worksheets/ptdm-role-review.tsv
 tdc	Tarkir: Dragonstorm Commander	2025-04-11	commander	413	false	done	373	373	0	true	data/card-role-worksheets/tdc-role-review.tsv
-tdm	Tarkir: Dragonstorm	2025-04-11	expansion	427	false	done	283	283	0	true	data/card-role-worksheets/tdm-role-review.tsv
+tdm	Tarkir: Dragonstorm	2025-04-11	expansion	426	false	done	283	283	0	true	data/card-role-worksheets/tdm-role-review.tsv
 ttdc	Tarkir: Dragonstorm Commander Tokens	2025-04-11	token	34	false	done	34	34	0	true	data/card-role-worksheets/ttdc-role-review.tsv
 ttdm	Tarkir: Dragonstorm Tokens	2025-04-11	token	16	false	done	16	16	0	true	data/card-role-worksheets/ttdm-role-review.tsv
 ytdm	Alchemy: Tarkir	2025-04-29	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/ytdm-role-review.tsv
 pa1	Pioneer Anthology 1	2025-05-05	box	11	true	done	11	11	0	true	data/card-role-worksheets/pa1-role-review.tsv
 afin	Final Fantasy Art Series	2025-06-13	memorabilia	53	false	done	51	51	0	true	data/card-role-worksheets/afin-role-review.tsv
-fca	Final Fantasy: Through the Ages	2025-06-13	masterpiece	66	false	done	65	65	0	true	data/card-role-worksheets/fca-role-review.tsv
+fca	Final Fantasy: Through the Ages	2025-06-13	masterpiece	65	false	done	65	65	0	true	data/card-role-worksheets/fca-role-review.tsv
 fic	Final Fantasy Commander	2025-06-13	commander	486	false	done	339	339	0	true	data/card-role-worksheets/fic-role-review.tsv
-fin	Final Fantasy	2025-06-13	expansion	599	false	done	313	313	0	true	data/card-role-worksheets/fin-role-review.tsv
+fin	Final Fantasy	2025-06-13	expansion	598	false	done	313	313	0	true	data/card-role-worksheets/fin-role-review.tsv
 pfin	Final Fantasy Promos	2025-06-13	promo	94	false	done	94	94	0	true	data/card-role-worksheets/pfin-role-review.tsv
 pss5	FIN Standard Showdown	2025-06-13	promo	2	false	done	2	2	0	true	data/card-role-worksheets/pss5-role-review.tsv
 rfin	Final Fantasy Regional Promos	2025-06-13	promo	2	false	done	2	2	0	true	data/card-role-worksheets/rfin-role-review.tsv
@@ -976,14 +976,14 @@ aeoe	Edge of Eternities Art Series	2025-08-01	memorabilia	54	false	done	50	50	0	
 eoc	Edge of Eternities Commander	2025-08-01	commander	191	false	done	171	171	0	true	data/card-role-worksheets/eoc-role-review.tsv
 eoe	Edge of Eternities	2025-08-01	expansion	400	false	done	266	266	0	true	data/card-role-worksheets/eoe-role-review.tsv
 eos	Edge of Eternities: Stellar Sights	2025-08-01	masterpiece	180	false	done	45	45	0	true	data/card-role-worksheets/eos-role-review.tsv
-pbig	The Big Score Promos	2025-08-01	promo	14	false	done	14	14	0	true	data/card-role-worksheets/pbig-role-review.tsv
+pbig	The Big Score Promos	2025-08-01	promo	30	false	done	14	14	0	true	data/card-role-worksheets/pbig-role-review.tsv
 peoe	Edge of Eternities Promos	2025-08-01	promo	160	false	done	80	80	0	true	data/card-role-worksheets/peoe-role-review.tsv
 teoc	Edge of Eternities Commander Tokens	2025-08-01	token	16	false	done	16	16	0	true	data/card-role-worksheets/teoc-role-review.tsv
 teoe	Edge of Eternities Tokens	2025-08-01	token	12	false	done	8	8	0	true	data/card-role-worksheets/teoe-role-review.tsv
 aa1	Arena Anthology 1	2025-08-19	box	26	true	done	26	26	0	true	data/card-role-worksheets/aa1-role-review.tsv
 aa2	Arena Anthology 2	2025-08-19	box	25	true	done	25	25	0	true	data/card-role-worksheets/aa2-role-review.tsv
-yeoe	Alchemy: Edge of Eternities	2025-08-19	alchemy	40	true	done	40	40	0	true	data/card-role-worksheets/yeoe-role-review.tsv
-ph23	2023 Heroes of the Realm	2025-08-24	funny	2	false	done	2	2	0	true	data/card-role-worksheets/ph23-role-review.tsv
+yeoe	Alchemy: Edge of Eternities	2025-08-19	alchemy	41	true	done	40	40	0	true	data/card-role-worksheets/yeoe-role-review.tsv
+ph23	2023 Heroes of the Realm	2025-08-24	funny	3	false	done	2	2	0	true	data/card-role-worksheets/ph23-role-review.tsv
 aa3	Arena Anthology 3	2025-09-23	box	25	true	done	25	25	0	true	data/card-role-worksheets/aa3-role-review.tsv
 aa4	Arena Anthology 4	2025-09-23	box	28	true	done	28	28	0	true	data/card-role-worksheets/aa4-role-review.tsv
 om1	Through the Omenpaths	2025-09-23	expansion	189	true	done	188	188	0	true	data/card-role-worksheets/om1-role-review.tsv
@@ -994,26 +994,27 @@ pspm	Marvel's Spider-Man Promos	2025-09-26	promo	68	false	done	68	68	0	true	data
 spe	Marvel's Spider-Man Eternal	2025-09-26	eternal	26	false	done	26	26	0	true	data/card-role-worksheets/spe-role-review.tsv
 spm	Marvel's Spider-Man	2025-09-26	expansion	286	false	done	193	193	0	true	data/card-role-worksheets/spm-role-review.tsv
 tspm	Marvel's Spider-Man Tokens	2025-09-26	token	7	false	done	7	7	0	true	data/card-role-worksheets/tspm-role-review.tsv
-lmar	Marvel Legends Series Inserts	2025-09-30	promo	4	false	done	4	4	0	true	data/card-role-worksheets/lmar-role-review.tsv
+lmar	Marvel Legends Series Inserts	2025-09-30	promo	8	false	done	4	4	0	true	data/card-role-worksheets/lmar-role-review.tsv
 atla	Avatar: the Last Airbender Art Series	2025-11-21	memorabilia	54	false	done	51	51	0	true	data/card-role-worksheets/atla-role-review.tsv
 atle	Avatar: the Last Airbender Eternal Art Series	2025-11-21	memorabilia	12	false	done	12	12	0	true	data/card-role-worksheets/atle-role-review.tsv
 ftla	Avatar: The Last Airbender Beginner Box Front Cards	2025-11-21	memorabilia	10	false	done	10	10	0	true	data/card-role-worksheets/ftla-role-review.tsv
 jtla	Avatar: The Last Airbender Jumpstart Front Cards	2025-11-21	memorabilia	46	false	done	46	46	0	true	data/card-role-worksheets/jtla-role-review.tsv
 ptla	Avatar: The Last Airbender Promos	2025-11-21	promo	80	false	done	80	80	0	true	data/card-role-worksheets/ptla-role-review.tsv
+stla	Avatar: The Last Airbender Substitute Cards	2025-11-21	token	1	false	pending	0			false	-
 tla	Avatar: The Last Airbender	2025-11-21	expansion	394	false	done	286	286	0	true	data/card-role-worksheets/tla-role-review.tsv
 tle	Avatar: The Last Airbender Eternal	2025-11-21	eternal	317	false	done	242	242	0	true	data/card-role-worksheets/tle-role-review.tsv
 ttla	Avatar: The Last Airbender Tokens	2025-11-21	token	22	false	done	11	11	0	true	data/card-role-worksheets/ttla-role-review.tsv
 ttle	Avatar: The Last Airbender Eternal Tokens	2025-11-21	token	2	false	done	2	2	0	true	data/card-role-worksheets/ttle-role-review.tsv
 afic	Final Fantasy Scene Box	2025-12-05	memorabilia	24	false	done	24	24	0	true	data/card-role-worksheets/afic-role-review.tsv
-pf26	MagicFest 2026	2026-01-01	promo	13	false	done	7	7	0	true	data/card-role-worksheets/pf26-role-review.tsv
-pw26	Wizards Play Network 2026	2026-01-01	promo	23	false	done	16	16	0	true	data/card-role-worksheets/pw26-role-review.tsv
+pf26	MagicFest 2026	2026-01-01	promo	19	false	in_progress	15	19	4	true	data/card-role-worksheets/pf26-role-review.tsv
+pw26	Wizards Play Network 2026	2026-01-01	promo	25	false	in_progress	22	25	3	true	data/card-role-worksheets/pw26-role-review.tsv
 aecl	Lorwyn Eclipsed Art Series	2026-01-23	memorabilia	54	false	done	50	50	0	true	data/card-role-worksheets/aecl-role-review.tsv
 ecc	Lorwyn Eclipsed Commander	2026-01-23	commander	176	false	done	153	153	0	true	data/card-role-worksheets/ecc-role-review.tsv
-ecl	Lorwyn Eclipsed	2026-01-23	expansion	408	false	done	278	278	0	true	data/card-role-worksheets/ecl-role-review.tsv
+ecl	Lorwyn Eclipsed	2026-01-23	expansion	408	false	done	273	273	0	true	data/card-role-worksheets/ecl-role-review.tsv
 pecl	Lorwyn Eclipsed Promos	2026-01-23	promo	80	false	done	80	80	0	true	data/card-role-worksheets/pecl-role-review.tsv
 tecc	Lorwyn Eclipsed Commander Tokens	2026-01-23	token	13	false	done	13	13	0	true	data/card-role-worksheets/tecc-role-review.tsv
 tecl	Lorwyn Eclipsed Tokens	2026-01-23	token	13	false	done	13	13	0	true	data/card-role-worksheets/tecl-role-review.tsv
-yecl	Alchemy: Lorwyn Eclipsed	2026-02-03	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/yecl-role-review.tsv
+yecl	Alchemy: Lorwyn Eclipsed	2026-02-03	alchemy	33	true	done	33	33	0	true	data/card-role-worksheets/yecl-role-review.tsv
 pl26	Year of the Horse 2026	2026-02-17	promo	5	false	done	5	5	0	true	data/card-role-worksheets/pl26-role-review.tsv
 atmt	Teenage Mutant Ninja Turtles Art Series	2026-03-06	memorabilia	54	false	done	51	51	0	true	data/card-role-worksheets/atmt-role-review.tsv
 ftmc	Teenage Mutant Ninja Turtles Eternal Front Cards	2026-03-06	memorabilia	5	false	done	5	5	0	true	data/card-role-worksheets/ftmc-role-review.tsv
@@ -1029,20 +1030,42 @@ soc	Secrets of Strixhaven Commander	2026-04-24	commander	426	false	done	375	375	
 sos	Secrets of Strixhaven	2026-04-24	expansion	368	false	done	271	271	0	true	data/card-role-worksheets/sos-role-review.tsv
 tsoc	Secrets of Strixhaven Commander Tokens	2026-04-24	token	30	false	done	30	30	0	true	data/card-role-worksheets/tsoc-role-review.tsv
 tsos	Secrets of Strixhaven Tokens	2026-04-24	token	14	false	done	9	9	0	true	data/card-role-worksheets/tsos-role-review.tsv
-ysos	Alchemy: Secrets of Strixhaven	2026-05-19	alchemy	30	true	done	30	30	0	true	data/card-role-worksheets/ysos-role-review.tsv
+ysos	Alchemy: Secrets of Strixhaven	2026-05-19	alchemy	32	true	done	32	32	0	true	data/card-role-worksheets/ysos-role-review.tsv
 amsh	Marvel Super Heroes Art Series	2026-06-26	memorabilia	66	false	done	57	57	0	true	data/card-role-worksheets/amsh-role-review.tsv
 fmsc	Marvel Super Heroes Jumpstart Front Cards	2026-06-26	memorabilia	61	false	done	59	59	0	true	data/card-role-worksheets/fmsc-role-review.tsv
 msc	Marvel Super Heroes Commander	2026-06-26	commander	866	false	done	616	616	0	true	data/card-role-worksheets/msc-role-review.tsv
 msh	Marvel Super Heroes	2026-06-26	expansion	453	false	done	281	281	0	true	data/card-role-worksheets/msh-role-review.tsv
+smsh	Marvel Super Heroes Substitute Cards	2026-06-26	token	1	false	pending	0			false	-
 tmsc	Marvel Super Heroes Commander Tokens	2026-06-26	token	32	false	done	17	17	0	true	data/card-role-worksheets/tmsc-role-review.tsv
 tmsh	Marvel Super Heroes Tokens	2026-06-26	token	27	false	done	21	21	0	true	data/card-role-worksheets/tmsh-role-review.tsv
-hob	The Hobbit	2026-08-14	expansion	321	false	done	15	15	0	true	data/card-role-worksheets/hob-role-review.tsv
-hoc	The Hobbit Eternal	2026-08-14	eternal	158	false	done	4	4	0	true	data/card-role-worksheets/hoc-role-review.tsv
+ahob	The Hobbit Art Series	2026-08-14	memorabilia	54	false	pending	0			false	-
+ahoc	The Hobbit Eternal Art Series	2026-08-14	memorabilia	12	false	pending	0			false	-
+hob	The Hobbit	2026-08-14	expansion	321	false	in_progress	16	193	177	true	data/card-role-worksheets/hob-role-review.tsv
+hoc	The Hobbit Eternal	2026-08-14	eternal	158	false	in_progress	96	117	21	true	data/card-role-worksheets/hoc-role-review.tsv
 thob	The Hobbit Tokens	2026-08-14	token	15	false	done	2	2	0	true	data/card-role-worksheets/thob-role-review.tsv
-mbc	Mystery Booster: Commander Edition	2026-10-01	draft_innovation	2	false	pending	0			false	
-fra	Reality Fracture	2026-10-02	expansion	43	false	done	4	4	0	true	data/card-role-worksheets/fra-role-review.tsv
-frc	Reality Fracture Commander	2026-10-02	commander	2	false	pending	0			false	
-sds	Stardates	2026-11-13	masterpiece	1	false	pending	0			false	
-trc	Star Trek Commander	2026-11-13	commander	11	false	done	1	1	0	true	data/card-role-worksheets/trc-role-review.tsv
-trk	Star Trek	2026-11-13	expansion	61	false	pending	0			false	
-ttrk	Star Trek Tokens	2026-11-13	token	1	false	pending	0			false	
+slz	The Zeta Set	2026-09-02	box	380	false	done	128	128	0	true	-
+afra	Reality Fracture Art Series	2026-10-02	memorabilia	54	false	pending	0			false	-
+fra	Reality Fracture	2026-10-02	expansion	462	false	in_progress	20	285	265	true	data/card-role-worksheets/fra-role-review.tsv
+frc	Reality Fracture Commander	2026-10-02	commander	103	false	in_progress	69	87	18	true	-
+pfra	Reality Fracture Promos	2026-10-02	promo	90	false	in_progress	10	90	80	true	-
+tfdc	Foundations Commander Tokens	2026-10-02	token	17	false	pending	0			false	-
+tfra	Reality Fracture Tokens	2026-10-02	token	18	false	pending	0			false	-
+tfrc	Reality Fracture Commander Tokens	2026-10-02	token	17	false	pending	0			false	-
+yfra	Alchemy: Reality Fracture	2026-10-13	alchemy	31	true	pending	0	31	31	true	-
+mbc	Mystery Booster Commander Edition	2026-10-19	draft_innovation	80	false	in_progress	21	80	59	true	-
+atrc	Star Trek Commander Art Series	2026-11-13	memorabilia	12	false	pending	0			false	-
+atrk	Star Trek Art Series	2026-11-13	memorabilia	54	false	pending	0			false	-
+punk	Prismatic Pride	2026-11-13	funny	20	false	pending	0	20	20	true	data/card-role-worksheets/punk-role-review.tsv
+sds	Stardates	2026-11-13	masterpiece	30	false	done	30	30	0	true	-
+trc	Star Trek Commander	2026-11-13	commander	556	false	in_progress	164	336	172	true	data/card-role-worksheets/trc-role-review.tsv
+trk	Star Trek	2026-11-13	expansion	587	false	in_progress	17	311	294	true	-
+ttrc	Star Trek Commander Tokens	2026-11-13	token	14	false	pending	0			false	-
+ttrk	Star Trek Tokens	2026-11-13	token	27	false	pending	0			false	-
+pf27	MagicFest 2027	2027-01-01	promo	2	false	pending	0			false	-
+pw27	Wizards Play Network 2027	2027-01-01	promo	4	false	pending	0			false	-
+nac	Nauctis: The Sunken Realm Commander	2027-02-05	commander	4	false	pending	0			false	-
+nau	Nauctis: The Sunken Realm	2027-02-05	expansion	24	false	pending	0			false	-
+tnau	Nauctis: The Sunken Realm Tokens	2027-02-05	token	1	false	pending	0			false	-
+mdc	Darkhold Destiny Commander	2027-04-09	commander	1	false	pending	0			false	-
+mdd	Marvel: Darkhold Destiny	2027-04-09	expansion	12	false	pending	0			false	-
+tmdd	Marvel: Darkhold Destiny Tokens	2027-04-09	token	6	false	pending	0			false	-

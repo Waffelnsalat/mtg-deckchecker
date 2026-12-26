@@ -246,6 +246,13 @@ test("importDecklistFromUrl maps Moxfield boards into decklist text", async () =
   }
 });
 
+test("Moxfield access denial stops immediately with a paste-decklist alternative", async (t) => {
+  let requests = 0;
+  t.after(mockFetch(() => { requests++; return jsonResponse({}, 403); }));
+  await assert.rejects(importDecklistFromUrl("https://moxfield.com/decks/test"), /paste the deck text/);
+  assert.equal(requests, 1);
+});
+
 function mockFetch(
   implementation: (
     input: string | URL | Request,

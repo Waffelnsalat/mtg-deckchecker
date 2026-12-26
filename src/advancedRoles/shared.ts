@@ -1,5 +1,10 @@
 import { ScryfallCard } from "../types";
 
+// The token's loyalty abilities and recruit's loot are not direct draw spells.
+export function withoutIndirectDrawReminders(text: string) {
+  return text.replace(/\((?:put [^()]{0,60}loyalty counters? on a jace token|draw a card, then discard a card\. if you discarded a nonland card)[^()]*\)/gi, "");
+}
+
 export function getCardOracleText(card: ScryfallCard) {
   return normalizeText(
     [card.oracle_text ?? "", ...(card.card_faces?.map((face) => face.oracle_text ?? "") ?? [])]

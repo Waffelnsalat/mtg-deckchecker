@@ -1,0 +1,616 @@
+Invisible Woman
+Mister Fantastic
+Human Torch
+The Thing
+Captain America, Team Leader
+Doctor Doom, King of Latveria
+T'Challa, the Black Panther
+Galactus, Devourer of Worlds
+Molecule Man
+Silver Surfer, Galactus's Herald
+Avenge
+Dora Milaje Elite
+Everett K. Ross, Hapless Attaché
+Falcon and Redwing
+Hatut Zeraze Strike Force
+Hercules, Olympian Hero
+Heroic Return
+Heroic Sacrifice
+Invisible Force Field
+King Solomon's Frogs
+Methods of the Mighty
+Midnight Angel Armor
+Queen Mother Ramonda
+Royal Talon Fighter Jet
+The Spear of Bashenga
+Ultimate Nullification
+Winter Soldier, Reborn Avenger
+Council of Reeds
+Extract Power
+Fantastic Elasticity
+Glorious Purpose
+Helmut Zemo, Mastermind
+Iron Man, Armored Avenger
+Jarvis, Earth's Mightiest Butler
+Kang Dynasty
+Lockjaw, Slobbering Teleporter
+Professor Hulk
+Valeria Richards, Precocious
+The Wasp, Winsome Avenger
+West Coast Expansion
+Age of Ultron
+Damocles Base, Sword of Kang
+Endless Ranks of HYDRA
+The Frightful Four
+Iron Monger, Sadistic Tycoon
+Klaw, Master of Sound
+Abomination, World Ravager
+Alicia Masters, Skilled Sculptor
+Batroc the Leaper
+Firebird, Blazing Ranger
+Flame On!
+Franklin Richards, Ascendant
+Killmonger, Ruthless Usurper
+Lady Loki, Agent of Chaos
+Living Laser
+Loki's Scepter
+Nova Flame
+Photon, Mighty Marvel
+Puppet Master, String Puller
+She-Hulk, Wallbreaker
+Stilt-Man, Towering Terror
+Titania, Proud Pummeler
+War Machine, Avenging Arsenal
+Ancestral Communion
+Fight for the Throne
+It's Clobberin' Time!
+M'Baku, Jabari Chieftain
+Medusa, Inhuman Queen
+Nakia, Wakandan Operative
+W'Kabi, Shield of the Nation
+Wakanda Forever!
+Zuri, Warrior of Wakanda
+Ant-Man, Elusive Avenger
+Archnemesis
+Bast, Panther Goddess
+Black Bolt, Inhuman King
+Black Widow, Agile Avenger
+Captain Marvel, Apex Avenger
+Cosmic Crucible
+Crystal, Inhuman Princess
+Director Nick Fury
+Dragon Man, Reformed Robot
+First Family
+Hawkeye, Avenging Archer
+Kang Prime
+Loki, the Deceiver
+Love on the Battlefield
+Namor, Atlantean King
+Okoye, Mighty and Adored
+Power Pack
+Quicksilver, Speedster
+Red Ghost, Intangible Genius
+Scarlet Witch, Chaotic Avenger
+Shang-Chi and the Ten Rings
+Shuri, the Black Panther
+The Squadron Sinister
+Storm, Queen of Wakanda
+T'Chaka, Venerable King
+Typhoid Mary, Fractured
+Ultron, Unlimited
+Willie Lumpkin, Postman
+Avengers Quinjet
+Doom's Time Platform
+The Fantasticar
+Heart-Shaped Herb
+H.E.R.B.I.E., Lovable Robot
+Hulkbuster Armor
+Jocasta, Automaton Avenger
+Kimoyo Beads
+N'Yami-Class Mother Ship
+Negative Zone Portal
+Panther Habit
+Panther Robot
+Shuri's Fabricator
+Tri-Sentinel, Act of Vengeance
+Unstable Molecule Suit
+Vibranium Mining Mech
+Vibranium Strike Gauntlets
+Vision, Synthezoid Avenger
+The Great Mound
+Austere Command
+Bastion Protector
+Bovine Intervention
+Cleansing Nova
+Clever Concealment
+Collective Effort
+Cut a Deal
+Destroy Evil
+Dismantling Wave
+Dispatch
+Divine Visitation
+Folk Hero
+Generous Gift
+Gift of Immortality
+Ingenious Smith
+Loyal Retainers
+Make Your Move
+Martial Coup
+Monologue Tax
+Palace Jailer
+Path to Exile
+Promise of Loyalty
+Swords to Plowshares
+Tragic Arrogance
+Valorous Stance
+Vanquish the Horde
+Arcane Denial
+Chameleon, Master of Disguise
+Deep Analysis
+Kindred Discovery
+Propaganda
+Quantum Misalignment
+Reconnaissance Mission
+Recurring Insight
+Black Market Connections
+Kindred Dominance
+Lethal Scheme
+Night's Whisper
+Syphon Mind
+Tombstone, Career Criminal
+Toxic Deluge
+Withering Torment
+Blasphemous Act
+Chaos Warp
+Into the Time Vortex
+Seize the Day
+Superior Foes of Spider-Man
+Vandalblast
+Beast Within
+Birds of Paradise
+Conduit of Worlds
+Cultivate
+Farseek
+Greater Good
+Harmonize
+Loyal Guardian
+Nature's Lore
+Overwhelming Stampede
+Path of Discovery
+Terramorph
+Three Visits
+Bedevil
+Expressive Iteration
+Galvanic Iteration
+Hull Breach
+Prowler, Clawed Thief
+Rip Apart
+Taunt from the Rampart
+Terminate
+Whirlwind of Thought
+Arcane Signet
+Chromatic Lantern
+Coveted Jewel
+Currency Converter
+Door of Destinies
+Gilded Lotus
+Helm of the Host
+Hero's Blade
+Lightning Greaves
+Metallic Mimic
+Metalwork Colossus
+Meteor Golem
+Mirage Mirror
+Patchwork Banner
+Progenitor's Icon
+Relic of Legends
+Skullclamp
+Sol Ring
+Solemn Simulacrum
+Swiftfoot Boots
+Talisman of Conviction
+Talisman of Creativity
+Talisman of Dominance
+Talisman of Indulgence
+Talisman of Progress
+Thought Vessel
+Tome of Legends
+Trading Post
+Whispersilk Cloak
+Bountiful Promenade
+Canopy Vista
+Canyon Slough
+Choked Estuary
+Cinder Glade
+Clifftop Retreat
+Coastal Peak
+Command Tower
+Crumbling Necropolis
+Dragonskull Summit
+Drowned Catacomb
+Evolving Wilds
+Exotic Orchard
+Fabled Passage
+Fetid Pools
+Foreboding Ruins
+Fortified Village
+Frostboil Snarl
+Furycalm Snarl
+Glacial Fortress
+Glittering Massif
+Hinterland Harbor
+Irrigated Farmland
+Luxury Suite
+Mystic Monastery
+Path of Ancestry
+Plaza of Heroes
+Port Town
+Prairie Stream
+Radiant Summit
+Razorverge Thicket
+Rejuvenating Springs
+Rootbound Crag
+Scattered Groves
+Scavenger Grounds
+Scorched Geyser
+Secluded Courtyard
+Smoldering Marsh
+Sodden Verdure
+Spectator Seating
+Sulfur Falls
+Sungrass Prairie
+Sunken Hollow
+Sunpetal Grove
+Terramorphic Expanse
+Throne of the High City
+Unclaimed Territory
+Scourglass
+Mind's Dilation
+Raise the Palisade
+Spark Double
+Titan of Littjara
+Annie Joins Up
+Fleecemane Lion
+Genesis Ultimatum
+Containment Construct
+Fellwar Stone
+Hammer of Nazahn
+Herald's Horn
+Mind's Eye
+Sword of the Animist
+Thran Dynamo
+Iron Man, Futurist Paragon
+Hulk, Always Angry
+Thor, Guardian of Midgard
+Black Widow, Intel Expert
+Captain America, Unbowed
+Hawkeye, Trick Shot
+Ultron, Machine Overlord
+Thanos, Death's Consort
+M.O.D.O.K., Evil Intellect
+Absorbing Man and Titania
+Abomination, Irradiated Brute
+Loki, God of Lies
+Fall to Earth
+Hawkeye, Clint Barton
+Iconic Shield
+Mockingbird, Bobbi Morse
+Peggy Carter, Secret Agent
+Valkyrior Skyrider
+Wondrous Revival
+A.I.M. Bot
+Blue Marvel, Adam Brashear
+Graviton, Fundamental Force
+Repulsor Bots
+Stark's Ingenuity
+Boomerang, Blade Flinger
+Doom's Servo-Guards
+Glamorous Grapplers
+Infernal Rebirth
+Madame Hydra, Reanimated
+Minotaur, Roxxon CEO
+Ultimo, Civilization's End
+Experimental Armor
+Furious Strength
+Happy Hogan, Dauntless Driver
+The Immortal Weapons
+Marvelous Melee
+Quicksilver, Pietro Maximoff
+She-Hulk, Jennifer Walters
+Smashing Spree
+Wiccan, Young Avenger
+Colossal Collision
+The Fabulous Frog-Man
+Feral Ferocity
+Flora Colossus
+Gamma Grotesque
+Moon-Boy, Dino Rider
+Thing Swing
+Warriors of Wakanda
+Atlas, Sizable Stooge
+Brawn, Amadeus Cho
+Gert and Old Lace, Runaways
+Iron Lad, Young Avenger
+Patriot, Young Avenger
+Stature, Young Avenger
+War Machine, James Rhodes
+Team Transmitter
+Victor Mancha, Runaway
+Pacifism
+Doom Blade
+Thriving Bluff
+Thriving Grove
+Thriving Heath
+Thriving Isle
+Thriving Moor
+Amazing Spider-Girl
+Black Panther, Most Dangerous
+Blur of Heroism
+Bucky Barnes, Eager Ally
+Captain America, Liberator
+Captain America, Skybound
+Captain Marvel, Shooting Star
+Doctor Spectrum
+Doctor Strange, Surgeon
+Donald Blake, Guise of Thor
+Falcon, Joaquin Torres
+Foggy Nelson, On Retainer
+General Thunderbolt Ross
+Hawkeye, Bowslinger
+Heroic Teamwork
+The Howling Commandos
+Hyperion, Supreme Hero
+Hyperion's Atomic Vision
+Infinity Formula
+Matt Murdock, Justice Seeker
+Nick Fury, Spymaster
+Nighthawk, Dark Defender
+Origin of Captain America
+Photon, Lady of Light
+Quantum Entanglement
+Secure Detention
+Strategic Intervention
+Stunning Shot
+Ultimate Alliance
+Vault Guardsman
+Wakandan Shield Guard
+Wall Off
+Zarda, the Power Princess
+Atlantean Skirmisher
+Collector's Case
+Daughter of the Deep
+Dismissive Denial
+Fantastic Bounce
+Flying Drone
+Happy Hogan, Bodyguard
+Immortus, Master of Eternity
+Imperial Cosmographer
+Impossible Man
+Iron Man, Bleeding Edge
+Living Lies of Loki
+Loki, Lord of Misrule
+Multiversal Recruitment
+Mysterio's Mirage
+Namor, Scourge of the Seas
+Namora, the Sea Queen
+Origin of Iron Man
+Pharaoh Rama-Tut
+Quantum Reduction
+Reed Richards, Smartest Man
+Shi'ar Soldier
+Shipwreck Patrol
+Silver Surfer, Cosmic Voyager
+Spaceshift
+Timeline Inquiry
+Victor Timely, Wily Tycoon
+Virtual Assistant
+Vision, Spectral Synthezoid
+Vulture, Feathered Fiend
+Wasp, Shrinking Savior
+Armed Assailant
+Black Widow, Deadly Hunter
+Bob, Reluctant HYDRA Agent
+Citizen V, Helmut Zemo
+Count Nefaria
+Criminal Enterprise
+Crimson Cowl, Master of Evil
+Doctor Doom, Unrivaled
+Doombot Harbinger
+Fixer, Techno Terror
+Green Goblin, Back for More
+Grim Reaper's Scythe
+Hammerhead, Maggia Boss
+HYDRA Disintegrator
+Kingpin, Wilson Fisk
+MACH-1, Swooping Scoundrel
+Minion Missile
+Origin of Black Widow
+Radioactive Man
+Sadistic Slash
+Titanium Man
+Ultron the Annihilator
+Ultron's Auxiliary
+Undead Hand Ninja
+Valentina Allegra de Fontaine
+Villainous Syndication
+Viper, Cruel Conspirator
+Void Helix
+Voltaic Whip
+White Widow, Yelena Belova
+Alex Wilder, Runaway
+Asgardian Inspiration
+Big Wheel
+Bionic Blow
+Captain America's Motorcycle
+Chase Stein, Runaway
+Contract Hero
+Crossover Collaboration
+Daredevil, Fearless Fighter
+Daredevil's Billy Club
+Elektra, Femme Fatale
+Heroes for Hire
+Hulkling, Young Avenger
+Inspired Fire
+Intrepid Ace
+Iron Fist, Hero for Hire
+Jack of Hearts, Volatile Hero
+Karolina Dean, Runaway
+Lady Spider, Maybelle Reilly
+Luke Cage, Hero for Hire
+Mjölnir's Might
+Molly Hayes, Runaway
+Molten Lavamancer
+Nico Minoru, Runaway
+Origin of Thor
+Pick Up the Pace
+Quinjet Technician
+Sky Cycle
+Spider-Man, New Champion
+Stick, Fearless Mentor
+The Vision and Scarlet Witch
+Wanda's Vision
+Whirlwind, Killer Cyclone
+The Whizzer, Classic Speedster
+Accelerated Evolution
+Advancing the Spirit
+Beast Mode
+Big Bertha
+Black Tom Cassidy
+Bushmaster, Coiled Henchman
+Colossus, Steel Stalwart
+Darwin, Adaptive Mutant
+Devil Dinosaur
+Doorman
+Flatman
+Giant-Man, Gargantuan Genius
+Hit-Monkey
+Hulk, Strongest There Is
+Hulk's Thunderclap
+Lucky the Pizza Dog
+Mister Immortal
+Origin of the Hulk
+Return of the Mole Man
+Rhino, Terrible Trampler
+Sauron, Dino Devotee
+Shang-Chi, Martial Mentor
+Storm, Shaker of Skies
+Tippy-Toe, Terrific Partner
+Voracious Brood
+White Tiger, Amulet Keeper
+Wolverine, Claws Out
+X-23, Deadly Weapon
+Ant-Man, Reformed Rogue
+Astonishing Spider-Man
+The Fantastic Four
+Iceman and Firestar
+Marvel Boy, Noh-Varr
+Ms. Marvel, Elastic Ally
+She-Hulk, Attorney-at-Law
+Shuri, Vibranium Technologist
+Tiger Shark, Abyssal Hunter
+Wakandan Tusker
+Daily Bugle Newspaper
+Iron Suitcase
+Machine Man, Model X-51
+Swordsman's Steel
+The Thanos-Copter
+Fogwell's Gym
+Rescue, Pepper Potts
+Thor, Asgard's Avenger
+Doctor Jane Foster
+Virtuous Variant
+Ant-Man's Air Force
+Mist-Cloaked Herald
+TVA Bureaucrat
+Songbird, Sonic Screamer
+Extremis Elite
+Living Lightning, Charged Up
+Sif's Spearmaster
+Goliath, Mass Manipulator
+Wolfsbane, Highland Hero
+Aunt May
+City Pigeon
+Costume Closet
+Daily Bugle Reporters
+Flash Thompson, Spider-Fan
+MJ, Rising Star
+Selfless Police Captain
+Spectacular Tactics
+Spider-Man, Web-Slinger
+Spider-UK
+Starling, Aerial Ally
+Sudden Strike
+Thwip!
+Wild Pack Squad
+The Clone Saga
+Doc Ock, Sinister Scientist
+Doc Ock's Henchmen
+Flying Octobot
+Robotics Mastery
+Think Twice
+Time Warp
+Unstable Experiment
+Whoosh!
+Alien Symbiosis
+Common Crook
+Dark Ritual
+Deadly Dispute
+Doomfall
+Doomsday
+Inner Demons Gangsters
+The Spot's Portal
+Swarm, Being of Bees
+Venom, Evil Unleashed
+Venomized Cat
+Big Score
+Grapeshot
+Heroes' Hangout
+Hobgoblin, Mantled Marauder
+Lightning Bolt
+Masked Meower
+Romantic Rendezvous
+Shock
+Stegron the Dinosaur Man
+Taxi Driver
+Unlucky Witness
+Wisecrack
+Commune with Dinosaurs
+Lurking Lizards
+Scout the City
+Spider-Rex, Daring Dino
+Terrific Team-Up
+Gallant Citizen
+Mob Lookout
+Pumpkin Bombardment
+Rhino's Rampage
+Eerie Gravestone
+Rocket-Powered Goblin Glider
+Spider-Mobile
+Savage Lands
+Black Panther, Claws of Bast
+Iron Man, Modern Marvel
+Black Widow, Daring Operative
+Spider-Man, Web-Spinner
+Hulk, Brutal Brawler
+Ant-Man, Scott Lang
+Captain America, Steve Rogers
+Captain's Defense
+The Falcon, Sam Wilson
+Hawkeye's Shot
+Hero in Training
+Mandroid Squadron
+Soldier On
+The Wasp, Janet Van Dyne
+Winter Soldier, Bucky Barnes
+Black Widow, Natasha Romanoff
+Concentrated Fire
+Crimson Operative
+Hulk, Bruce Banner
+Iron Man, Tony Stark
+Power Boost
+Repulsor Rays
+Scarlet Witch, Wanda Maximoff
+Spider-Man, Hometown Hero
+Mountain
+Plains
+Spider-Gwen, Free Spirit

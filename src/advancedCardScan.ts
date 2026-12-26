@@ -15,6 +15,7 @@ import {
   hasCardType,
   isPermanentCard,
   normalizeText,
+  withoutIndirectDrawReminders,
 } from "./advancedRoles/shared";
 import {
   AdvancedRoleHit,
@@ -70,7 +71,7 @@ export function inferAdvancedRoleProfile(card: ScryfallCard) {
   const land = hasCardType(card, "Land");
   const equipment = hasCardType(card, "Equipment");
 
-  detectAdvancedDrawRoles(profile, text, permanent);
+  detectAdvancedDrawRoles(profile, withoutIndirectDrawReminders(text), permanent);
   detectAdvancedRampRoles(profile, text, permanent, land);
   detectAdvancedTutorRoles(profile, text, permanent);
   detectAdvancedRemovalRoles(profile, text);

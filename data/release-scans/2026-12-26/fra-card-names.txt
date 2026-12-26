@@ -1,0 +1,285 @@
+Emrakul, the Exigent Doom
+Academic Ascent
+Blossom-Blessed Angel // Seed Suture
+Campus Crier
+Enlightened Confidant
+Fateshaper Aspirant
+Flickering Hound
+Generous Revival
+Germinate Recruits
+Graft Surgeon
+Guiding Hydra
+Hexhaven Battalion
+Kindred Judgment
+Loyal Tutor
+Memory Trap
+Predictive Preparations
+Prophesied End
+Refute Destiny
+Repurposed Enforcer
+Return to the Light Realms
+Shatterwing Pegasus
+Surgical Precision
+Unflinching Hortimancer
+Your Fate Ends Here
+Countersculpt
+Cruel Calculations
+Cryotheory Adept
+Diviner of Victory // Unwind History
+Divining Duelist
+Icy Reception
+Infinite Coursework
+Jace's Machinations
+Mindseeker Oculus
+Perfected Theory
+Plan for All Outcomes
+Precise Redaction
+Protege's Awakening
+Seasoned Cryomancer
+Semester Foreseer // Peer Review
+Sphinx of False Conclusions
+Sphinx's Approach
+Surveillance Phantasm
+The Theorist, Jace Beleren
+Theorist's Proxy
+Undulating Witness
+Unsummon
+Variable Chaser // Arc of Fortune
+Apex Witchstalker
+Bloodline Recollector // Ancestral Craving
+Break Under Pressure
+Cast Away Doubt
+Dark Matter Manipulator
+Darklight Phoenix
+Extended Absence
+Extrapolate the Impossible
+Last Gasp
+Lich's Relic
+Multiply by Zero
+Overwrite the Multiverse
+Rampart Hunter
+Rank Rat
+Rewrite Regrets
+Rise of the Deathbringer
+Sanctum Lurker
+Screeching Soulbreaker
+Silence the Echo
+Solve for Disappointment
+Terminal Criticism
+Theoretical Necromancer
+Void Extrapolator // Omit Variables
+Vraska's Final Mercy
+Ajani's Anguish
+Artifist Acumen
+Awaken the Inferno
+Blazing Crescendo
+Chandra's Emberling
+Command the Stage
+Craterclaw Colossus
+Curse-Marred Demon
+Draconic Visitor
+Eardrum Rattler
+Essence Burn
+Face Yourself
+Fulminous Forte
+Hallway Heckler // Vicious Verse
+Heartstring Puller
+Identity Echo
+Master of Barbs
+No Admittance
+Pompous Battlemage // Improvised Act
+Pyre Rhymer // Molten Tide
+Skilled Battlecarver
+Stingcaster Mage
+Tether Technician
+Violent Echoes
+Wrath of the Bloodmane
+Arcane Amphisbaena
+Bestial Incursion
+Budding Insurgent
+Carnivorous Cultivator // Enroot
+Compel Brutality
+Flourishing Grapple
+Gardenize
+Greenhouse Propagator
+Heartwood Crafter // Soul Tether
+Hexhaven Invigorator
+Hungering Puppetbeast
+Hunter's Axe
+Inspired Tethermage
+Omnipresence
+Puppet Crafting
+Restore with Empathy
+Simulacrum Shaper
+Something Worth Saving
+Sureshot Sower
+Tarmogoyf
+Tethermage's Advantage
+Verdant Kraken
+Vinelasher Adept
+Wrecking Gecko
+Aerid Konstrari
+Avatar of Burgeoning Echoes
+Blessed Ghoul
+Bloombrute
+Charge the Sanctum
+Clash of Elements
+Craftwork Crusher
+Denzilore Fatehold
+Desperate Futurescribe
+Emergency Phytomedic // Seed Suture
+Entrust the Spark
+Fatehold Charm
+Fatehold Chronologist // Peer Review
+Ferocity of the Hunt
+Frostbite Pyromental
+Grim Repriser
+Ingris Stingerquill
+Konstrari Charm
+Konstrari Improviser // Soul Tether
+Kwia Vigorbloom
+Mind Meanderer
+Null Summoner
+Paradox Shaper // Omit Variables
+Primal Witchstalker
+Proctor of Potential
+Prudent Fateseer // Peer Review
+Recursive Recruitment
+Solarium Sentry
+Solitary Cell
+Stingerquill Charm
+Stingerquill Voxmancer // Vicious Verse
+Stinging Vitriol
+Tam's Resistance
+Tenured Tethermage
+Theorix Charm
+Theorix Metamage // Omit Variables
+Twinned Vision
+Twisted Fates
+Uldaros Theorix
+Vigorbloom Charm
+Vigorbloom Vanguard // Seed Suture
+Vindictive Triumph
+Warrior's Blades
+Whiplash Wordsmith // Vicious Verse
+Woodwork Prodigy // Soul Tether
+Afterthought Sentry
+Archive Arbiter
+Codie, Ravenous Codex
+The Echoverse Fulcrum
+Eye of Jace
+Keeper of the Quiet Hour
+Living Library
+Medic's Kitesail
+Murmuring Volume
+Dedicated Commons
+Deserted Beach
+Fatehold Annex
+Formidable Commons
+Hall of Echoes
+Haunted Ridge
+Hexhaven Dueling Arena
+Innovative Commons
+Konstrari Annex
+Meticulous Commons
+Overgrown Farmland
+Rockfall Vale
+Roiling Canopy
+Room of Refuge
+Shipwreck Marsh
+Stingerquill Annex
+Theorist's Sanctum
+Theorix Annex
+Transformative Commons
+Vigorbloom Annex
+Ajani Resolute
+Danitha, Sword of Hope
+Ghalta the Immovable
+Gideon's Memorial
+Koth of the Homestead
+Liliana the Faultless
+Lyra, Archangel of Dawn
+Rescue Girl, First Responder
+Saheeli, Consul of Oversight
+Teyo, Lightshield Expert
+Thalia, the Survivor
+Tomik, Orzhov Lawmage
+Way of the Healer
+Way of the Mentor
+Yoshimaru, Beloved Companion
+Yuriko, Blade of the Mighty
+Arni, Humble Scribe
+Chandra, Chill of Compliance
+Fblthp, Impossibly Lost
+Geist of Saint Thalia
+Hapatra, the Desert Frost
+Jace, Reality Sculptor
+Lyra, Tolarian Archangel
+Proft, Consulting Detective
+Ruric Thar, Biomagus
+Samut, Tyrant of Naktamun
+Tetsuko Umezawa, Fugitive
+Traxos, Academy Guardian
+Way of the Cryomancer
+Way of the Mind Sculptor
+Yargle, Goliath of Otaria
+Yuriko, Hope from the Shadows
+Danitha, Spear of Agony
+Gallia, Tragic Host
+Garruk, Veiled Butcher
+Gideon the Oathless
+Liliana the Repentant
+Loot, the Anomaly
+Mabel, Bitter Recluse
+Massacre Girl, Most Wanted
+Proft, Sinister Mastermind
+Teyo, Diamondblade Mage
+Tinybones, Pocket Nuisance
+Way of the Deathbringer
+Way of the Necromancer
+Winter, Tormented Loner
+Yargle, Glutton of Urborg
+Ajani Unrelenting
+Arni, Renowned Champion
+Chandra, Torch of Defiance
+Gallia, the Merrymaker
+Jiang Yanggu, Alone
+Kiora of Fire and Ashes
+Koth, the Geomancer
+Marwyn, the Clearcutter
+Pia, Determined Rebuilder
+Samut, Hazoret's Champion
+Tetsuko Umezawa, Pursuer
+Tomik, Izzet Sparkmage
+Way of the Pyromancer
+Way of the Warlord
+Winter, Team Player
+Edgar, Moonlit Sovereign
+Fblthp, Knows the Way
+Garruk, Curse Breaker
+Ghalta the Unstoppable
+Jiang Yanggu, Never Alone
+Loot, the Nexus
+Marwyn, the Preserver
+Pia, Aether Ascetic
+Ruric Thar, Magecrusher
+Titanbones, Towering Heart
+Way of the Paradox
+Way of the Wildspeaker
+Yoshimaru, Scrappy Stray
+Edgar, Ancient Bloodlord
+Hapatra, the Desert Fang
+Karn, Gilded Guardian
+Kiora of Salt and Sand
+Mabel, Valley Hero
+Saheeli, Jewel of Avishkar
+Tam, the Possibility
+Vraska, Soul of Stone
+Vraska, the Cutting Glare
+Karn, Argent Defender
+Traxos, Scourge Eternal
+Plains
+Island
+Swamp
+Mountain
+Forest

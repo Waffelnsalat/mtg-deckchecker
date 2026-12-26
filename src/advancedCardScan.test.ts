@@ -3,6 +3,35 @@ import test from "node:test";
 import { analyzeDeckAdvancedRoles, getRoleWeight, inferAdvancedRoleProfile } from "./advancedCardScan";
 import { DeckResolutionDocument, DeckSection, ScryfallCard } from "./types";
 
+test("2026 mechanics keep conditional access separate from direct draw", () => {
+  for (const [keyword, text, role] of [
+    ["Recruit", "Recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a token.)", "selection"],
+    ["Empower Jace", "Empower Jace 2. (Put two loyalty counters on a Jace token you control. Create a token with -3: Draw a card.)", "counter_support"],
+    ["Beam me up", "Beam me up {2}{W}", "graveyard_support"],
+    ["Assimilate", "Each opponent reveals a card. Assimilate one of them.", "theft_support"],
+  ]) {
+    const profile = inferAdvancedRoleProfile(createCard(keyword, "Instant", 2, text, { keywords: [keyword] }));
+    assert.ok(profile?.roles.has(role), keyword);
+    assert.ok(!profile?.roles.has("direct_draw"), keyword);
+  }
+  const seek = inferAdvancedRoleProfile(createCard("Listener", "Creature", 2, "Seek out - Whenever you draw your second card each turn, gain 1 life.", { keywords: ["Seek", "Seek out"] }));
+  assert.ok(seek?.roles.has("seek_out"));
+  assert.ok(!seek?.roles.has("selection"));
+});
+
+test("2026 interaction patterns distinguish single targets, stack tempo and board wipes", () => {
+  for (const [text, role] of [
+    ["The owner of target spell or creature puts it on their choice of the top or bottom of their library.", "spell_tempo"],
+    ["Target creature or Spacecraft's owner puts it on their choice of the top or bottom of their library.", "tempo_removal"],
+    ["Target creature deals damage equal to its power to itself.", "targeted_removal"],
+    ["It deals X damage to target attacking or blocking creature an opponent controls.", "targeted_removal"],
+  ]) {
+    const profile = inferAdvancedRoleProfile(createCard("Interaction", "Instant", 2, text));
+    assert.ok(profile?.roles.has(role), text);
+    assert.ok(!profile?.roles.has("mass_removal"));
+  }
+});
+
 test("inferAdvancedRoleProfile recognizes repeatable impulse card flow", () => {
   const profile = inferAdvancedRoleProfile(
     createCard(

@@ -151,6 +151,7 @@ test("validateEdhDeck accepts a commander-legal planeswalker", () => {
 test("validateEdhDeck accepts a commander-legal legendary vehicle", () => {
   const commanderCard = createCard({
     name: "Adrestia",
+    power: "4", toughness: "3",
     type_line: "Legendary Artifact — Vehicle",
     color_identity: ["U"],
     legalities: { commander: "legal" },
@@ -179,6 +180,7 @@ test("validateEdhDeck accepts a commander-legal legendary vehicle", () => {
 test("validateEdhDeck accepts a commander-legal legendary spacecraft", () => {
   const commanderCard = createCard({
     name: "Dawnsire, Sunstar Dreadnought",
+    power: "20", toughness: "20",
     type_line: "Legendary Artifact — Spacecraft",
     color_identity: ["W"],
     legalities: { commander: "legal" },
@@ -628,6 +630,50 @@ test("validateEdhDeck accepts attraction and sticker support when supplemental s
   assert.equal(validation.issues.length, 0);
 });
 
+function validateRelease(commander: Partial<ScryfallCard>, others: Partial<ScryfallCard>[], size = 100) {
+  const entries = [
+    createResolvedCard(1, "commander", "Leader", createCard({
+      type_line: "Legendary Creature", legalities: { commander: "legal" }, ...commander,
+    })),
+    createResolvedCard(2, "mainboard", "Wastes", createCard({ name: "Wastes", type_line: "Basic Land" }), size - 1 - others.length),
+    ...others.map((card, i) => createResolvedCard(i + 3, "mainboard", "Card " + i, createCard({ name: "Card " + i, ...card }))),
+  ];
+  return validateEdhDeck(createDocument(entries)).issues.map(issue => issue.code);
+}
+
+test("format legality alone does not qualify a planeswalker or an uncrewed station as commander", () => {
+  for (const type_line of ["Legendary Planeswalker", "Legendary Artifact - Spacecraft"]) {
+    assert.deepEqual(validateRelease({ type_line }, []), ["illegal_commander"]);
+  }
+  for (const commander of ["banned", "not_legal"]) {
+    assert.deepEqual(validateRelease({}, [{ legalities: { commander } }]), ["illegal_mainboard_card"]);
+  }
+});
+
+test("Rulebreaker grants only its specified exceptions, not a new commander identity", () => {
+  const basic = { type_line: "Basic Land", color_identity: ["B"] };
+  const land = { type_line: "Land", color_identity: ["B"] };
+  for (const [condition, type_line] of [
+    ["Angel", "Creature - Angel"], ["Aura", "Enchantment - Aura"], ["Phyrexian", "Creature - Phyrexian"],
+    ["artifact creature and Equipment", "Artifact Creature"], ["artifact creature and Equipment", "Artifact - Equipment"],
+    ["creature cards with mana value 7 or greater", "Creature"],
+  ]) {
+    const clause = condition.includes("mana value") ? condition : condition + " cards";
+    const commander = { oracle_text: "Rulebreaker - A deck with this commander can have " + clause + " of any color identity and any basic land cards." };
+    assert.deepEqual(validateRelease(commander, [basic, { type_line, cmc: 7, color_identity: ["R"] }]), []);
+    assert.deepEqual(validateRelease(commander, [land, { type_line: "Creature", cmc: 6, color_identity: ["R"] }]),
+      ["color_identity_mismatch", "color_identity_mismatch"]);
+  }
+  assert.deepEqual(validateRelease({ oracle_text: "A deck with this commander can have any land cards." }, [land]), []);
+  const spellRule = { oracle_text: "The color identity of instant and sorcery cards in your deck can include one color of your choice." };
+  assert.deepEqual(validateRelease(spellRule, [
+    { type_line: "Instant", color_identity: ["G"] }, { type_line: "Sorcery", color_identity: ["R"] },
+  ]), ["color_identity_mismatch"]);
+  const sizeRule = { oracle_text: "A deck with this commander has no maximum deck size." };
+  assert.deepEqual(validateRelease(sizeRule, [], 201), []);
+  assert.deepEqual(validateRelease(sizeRule, [], 99), ["mainboard_size", "deck_size"]);
+});
+
 function createDocument(resolvedCards: DeckResolutionDocument["result"]["resolvedCards"]): DeckResolutionDocument {
   const totalCards = resolvedCards.reduce((sum, card) => sum + card.quantity, 0);
 
@@ -675,6 +721,8 @@ function createResolvedCard(
 function createCard(overrides: Partial<ScryfallCard>): ScryfallCard {
   return {
     id: overrides.id ?? "card-id",
+    power: overrides.power,
+    toughness: overrides.toughness,
     name: overrides.name ?? "Card Name",
     cmc: overrides.cmc ?? 0,
     type_line: overrides.type_line ?? "Creature",

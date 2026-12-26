@@ -271,7 +271,7 @@ async function fetchMoxfieldDeck(parsedUrl: ParsedDeckImportUrl): Promise<Moxfie
     const directResponse = await fetch(apiUrl, {
       headers: {
         Accept: "application/json, text/plain, */*",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "User-Agent": "mtg-deckchecker/1.6.2",
       },
       signal: AbortSignal.timeout(DECK_IMPORT_TIMEOUT_MS),
     });
@@ -280,8 +280,8 @@ async function fetchMoxfieldDeck(parsedUrl: ParsedDeckImportUrl): Promise<Moxfie
       return (await directResponse.json()) as MoxfieldDeckResponse;
     }
 
-    if (directResponse.status === 404) {
-      throw new DeckImportError("Moxfield deck not found or not public.", 404);
+    if ([401, 403, 404, 429].includes(directResponse.status)) {
+      throw createMoxfieldStatusError(directResponse.status);
     }
   } catch (error) {
     if (error instanceof DeckImportError) {
@@ -367,7 +367,7 @@ function createMoxfieldStatusError(status: number) {
     return new DeckImportError("Moxfield deck not found or not public.", 404);
   }
 
-  if (status === 403) {
+  if (status === 401 || status === 403 || status === 429) {
     return new DeckImportError(
       "Moxfield is currently blocking automated deck imports from this server. Use Moxfield's export/copy decklist option, paste the deck text into the decklist box, then analyze it.",
       502,

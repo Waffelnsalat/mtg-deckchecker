@@ -97,6 +97,8 @@ export function validateEdhDeck(
   const expectedMainboardSize = 100 - expectedCommanderCount;
   const mainboardQuantity = sumQuantities(mainboardCards);
   const mainDeckQuantity = commanderQuantity + mainboardQuantity;
+  const noMaximum = commanderCards.some(({ card }) =>
+    getOracleText(card).includes("a deck with this commander has no maximum deck size"));
 
   if (options.partnerName && options.backgroundName) {
     issues.push({
@@ -116,21 +118,33 @@ export function validateEdhDeck(
     });
   }
 
-  if (mainboardQuantity !== expectedMainboardSize) {
+  if (mainboardQuantity < expectedMainboardSize || (!noMaximum && mainboardQuantity > expectedMainboardSize)) {
     issues.push({
       code: "mainboard_size",
-      message: `The EDH mainboard must contain ${expectedMainboardSize} cards, but this deck has ${mainboardQuantity}.`,
+      message: `The EDH mainboard must contain ${noMaximum ? "at least " : ""}${expectedMainboardSize} cards, but this deck has ${mainboardQuantity}.`,
     });
   }
 
-  if (mainDeckQuantity !== 100) {
+  if (mainDeckQuantity < 100 || (!noMaximum && mainDeckQuantity > 100)) {
     issues.push({
       code: "deck_size",
-      message: `The commander plus mainboard must contain 100 cards, but this deck has ${mainDeckQuantity}.`,
+      message: `The commander plus mainboard must contain ${noMaximum ? "at least " : ""}100 cards, but this deck has ${mainDeckQuantity}.`,
     });
   }
 
   validateCompanion(companionCards, options, issues);
+  for (const entry of mainboardCards) {
+    const legality = entry.card.legalities?.commander;
+    if (legality && legality !== "legal") {
+      issues.push({
+        code: "illegal_mainboard_card",
+        message: `"${entry.card.name}" is ${legality.replaceAll("_", " ")} in Commander.`,
+        cardName: entry.card.name,
+        lineNumber: entry.lineNumber,
+        section: entry.section,
+      });
+    }
+  }
 
   if (commanderCards.length > 0) {
     validateCommanderLegality(commanderCards, commanderMode, options, issues);
@@ -350,11 +364,19 @@ function validateColorIdentity(
 ) {
   const commanderIdentity = buildCombinedColorIdentity(commanderCards);
   const allowedColors = new Set(commanderIdentity);
+  const rules = commanderCards.map(({ card }) => getOracleText(card)).join("\n");
+  const spellException = rules.includes("the color identity of instant and sorcery cards in your deck can include one color of your choice");
+  let extraSpellColor: string | undefined;
 
   for (const card of mainboardCards) {
     const illegalColors = (card.card.color_identity ?? []).filter((color) => !allowedColors.has(color));
     if (illegalColors.length === 0) {
       continue;
+    }
+    if (allowsOffColorCard(rules, card.card)) continue;
+    if (spellException && illegalColors.length === 1 && /\b(?:instant|sorcery)\b/.test(getPrimaryTypeLine(card.card))) {
+      extraSpellColor ??= illegalColors[0];
+      if (extraSpellColor === illegalColors[0]) continue;
     }
 
     issues.push({
@@ -365,6 +387,20 @@ function validateColorIdentity(
       section: card.section,
     });
   }
+}
+
+// Rulebreaker changes only the specified deckbuilding restriction, not the commander's identity.
+function allowsOffColorCard(rules: string, card: ScryfallCard) {
+  const type = getPrimaryTypeLine(card);
+  if (rules.includes("can have any land cards") && /\bland\b/.test(type)) return true;
+  if (rules.includes("any basic land cards") && isBasicLand(card)) return true;
+  if (rules.includes("creature cards with mana value 7 or greater of any color identity") &&
+      /\bcreature\b/.test(type) && card.cmc >= 7) return true;
+  if (rules.includes("artifact creature and equipment cards of any color identity") &&
+      /\b(?:artifact creature|equipment)\b/.test(type)) return true;
+  return ["angel", "aura", "phyrexian"].some((subtype) =>
+    rules.includes(`can have ${subtype} cards of any color identity`) &&
+    (type.split(/\s+/).includes(subtype) || /\bchangeling\b/i.test(card.oracle_text ?? "") && subtype !== "aura"));
 }
 
 function validateSingletonRules(cards: ResolvedDeckCard[], issues: DeckValidationIssue[]) {
@@ -437,12 +473,9 @@ function isLegalCommander(card: ScryfallCard): boolean {
     return false;
   }
 
-  return (
-    typeLine.includes("creature") ||
-    typeLine.includes("planeswalker") ||
-    typeLine.includes("vehicle") ||
-    typeLine.includes("spacecraft")
-  );
+  if (typeLine.includes("creature")) return true;
+  const front = card.card_faces?.[0] ?? card;
+  return /\b(?:vehicle|spacecraft)\b/.test(typeLine) && !!front.power && !!front.toughness;
 }
 
 function determineCommanderMode(

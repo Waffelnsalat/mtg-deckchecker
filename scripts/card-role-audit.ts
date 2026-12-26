@@ -127,6 +127,9 @@ interface ScryfallSearchPayload {
 
 interface ScryfallApiCard {
   id: string;
+  set: string;
+  power?: string;
+  toughness?: string;
   oracle_id?: string;
   name: string;
   mana_cost?: string;
@@ -167,6 +170,9 @@ async function main() {
       return;
     case "summary":
       await printSummary();
+      return;
+    case "scan":
+      await scanReleases(args);
       return;
     case "next-set":
       await printNextOpenSet();
@@ -353,8 +359,9 @@ async function writeSetProgress() {
     loadWorksheetProgress(),
   ]);
   const ledgerCounts = countLedgerEntriesByFirstSet(ledger);
+  const scanned = await loadReleaseProgress(ledger);
   const entries = sets.sets.map((set): SetProgressEntry => {
-    const worksheet = worksheetProgress.get(set.code);
+    const worksheet = scanned.get(set.code) ?? worksheetProgress.get(set.code);
     if (worksheet) {
       return {
         code: set.code,
@@ -373,7 +380,7 @@ async function writeSetProgress() {
         totalUniqueOracleIds: worksheet.totalUniqueOracleIds,
         openOracleIds: worksheet.openOracleIds,
         progressKnown: true,
-        worksheetPath: worksheet.worksheetPath,
+        worksheetPath: worksheetProgress.get(set.code)?.worksheetPath,
       };
     }
 
@@ -399,7 +406,7 @@ async function writeSetProgress() {
     generatedAt: new Date().toISOString(),
     sourceSets: relativePath(SETS_PATH),
     sourceLedger: relativePath(AUDIT_PATH),
-    note: "Set progress is exact when a worksheet exists. Sets without worksheets are marked from ledger firstSet counts only.",
+    note: "Release scans compare current set IDs against the ledger. Other sets use worksheet counts or ledger firstSet counts only.",
     summary,
     sets: entries,
   });
@@ -753,7 +760,7 @@ function buildSetProgressTsv(entries: SetProgressEntry[]) {
       entry.totalUniqueOracleIds ?? "",
       entry.openOracleIds ?? "",
       entry.progressKnown,
-      entry.worksheetPath ?? "",
+      entry.worksheetPath ?? "-",
     ].map(formatTsvCell).join("\t"),
   );
 
@@ -941,6 +948,8 @@ function toScryfallCard(card: ScryfallApiCard): ScryfallCard {
   return {
     id: card.id,
     oracle_id: card.oracle_id,
+    power: card.power,
+    toughness: card.toughness,
     name: card.name,
     mana_cost: card.mana_cost ?? "",
     cmc: card.cmc ?? 0,
@@ -963,9 +972,66 @@ function getScryfallTags(card: ScryfallApiCard) {
   return [...new Set(card.oracle_tags ?? [])].sort();
 }
 
-async function fetchCardsForSet(setCode: string) {
+async function loadReleaseProgress(ledger: AuditLedger) {
+  const root = path.join(DATA_DIR, "release-scans");
+  const reviewed = getReviewedOracleIds(ledger);
+  const progress = new Map<string, { reviewedOracleIds: number; totalUniqueOracleIds: number; openOracleIds: number }>();
+  for (const date of (await readdir(root)).sort()) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const dir = path.join(root, date);
+    const files = new Set(await readdir(dir));
+    if (!files.has("roles.tsv")) continue;
+    const bySet = new Map<string, Set<string>>();
+    for (const row of parseWorksheetTsv(await readFile(path.join(dir, "roles.tsv"), "utf8"))) {
+      // The catch-all list contains only new prints, not a complete set.
+      if (!files.has(row.set + "-card-names.txt")) continue;
+      const ids = bySet.get(row.set) ?? new Set<string>();
+      ids.add(row.oracleId);
+      bySet.set(row.set, ids);
+    }
+    for (const [code, ids] of bySet) {
+      const open = [...ids].filter(id => !reviewed.has(id)).length;
+      progress.set(code, { reviewedOracleIds: ids.size - open, totalUniqueOracleIds: ids.size, openOracleIds: open });
+    }
+  }
+  return progress;
+}
+
+async function scanReleases([from, through, ...codes]: string[]) {
+  const { sets } = await loadSets();
+  const validDate = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date);
+  if (!validDate(from) || !validDate(through) || through < from || !codes.length ||
+      codes.some((code) => !sets.some((set) => set.code === code))) {
+    throw new Error("Expected scan YYYY-MM-DD YYYY-MM-DD <set codes...>");
+  }
+  const dir = path.join(DATA_DIR, "release-scans", through);
+  await mkdir(dir, { recursive: true });
+  const rows = ["set\tname\toracleId\tcommander\tkeywords\troles"];
+  const queries = new Map(codes.map((code) => [code, `e:${code} date<=${through}`]));
+  // New cards also appear in ongoing sets whose set date predates the scan.
+  queries.set("other", `game:paper date>=${from} date<=${through} not:reprint -st:token -st:memorabilia -e:${codes.join(" -e:")}`);
+  for (const [code, query] of queries) {
+    await sleep(1300);
+    const cards = dedupeByOracleId(await fetchSearch(query, "cards"));
+    const names = getUniqueCardNames(cards);
+    await writeFile(path.join(dir, `${code}-card-names.txt`), names.join("\n") + "\n");
+    for (const card of cards) {
+      const roles = await detectCurrentRoles(card);
+      rows.push([card.set, card.name, card.oracle_id ?? card.id, card.legalities?.commander ?? "unknown",
+        card.keywords?.join(",") || "-", roles.join(",") || "-"].map(formatTsvCell).join("\t"));
+    }
+    console.log(code, cards.length);
+  }
+  await writeFile(path.join(dir, "roles.tsv"), rows.join("\n") + "\n");
+}
+
+function fetchCardsForSet(setCode: string) {
+  return fetchSearch(`e:${setCode}`, "prints");
+}
+
+async function fetchSearch(query: string, unique: "cards" | "prints") {
   const cards: ScryfallApiCard[] = [];
-  let url = `${SCRYFALL_SEARCH_URL}?q=${encodeURIComponent(`e:${setCode}`)}&unique=prints&order=set`;
+  let url = `${SCRYFALL_SEARCH_URL}?q=${encodeURIComponent(query)}&unique=${unique}&order=set`;
 
   while (url) {
     const payload = await fetchJson<ScryfallSearchPayload>(url);
@@ -1160,6 +1226,7 @@ function relativePath(filePath: string) {
 
 function printHelp() {
   console.log("Card role audit commands:");
+  console.log("  npm run audit:cards -- scan <from> <through> <codes...>  Automated release scan, dates YYYY-MM-DD.");
   console.log("  npm run audit:cards -- refresh-sets  Fetch and store every Scryfall set.");
   console.log("  npm run audit:cards -- summary       Show ledger progress.");
   console.log("  npm run audit:cards -- next-set      Show the oldest set with open oracle IDs.");

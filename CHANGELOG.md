@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.2 - 2026-12-26
+
+### Set-Audit und externe Datenquellen
+
+- Neuer automatischer Jahresscan mit Namenslisten, Rollen und Commander-Legalitaet. Der manuelle Fortschritt unterscheidet jetzt Vorschau- und vollstaendige Kartenlisten.
+- Neue Mechanik-Tags unter anderem fuer Recruit, Empower Jace, Prepared, Assimilate, Beam me up und Seek out. Indirektes Kartenziehen und einzelne Schadensziele werden genauer eingeordnet.
+- Der Validator beachtet Rulebreaker-Ausnahmen, die Formatlegalitaet im Hauptdeck und die Voraussetzungen fuer Planeswalker, Vehicles und Spacecraft als Commander.
+- Spellbook und Recommander melden unbrauchbare Antworten nicht mehr als Treffer. Bei gesperrtem Moxfield-Import erscheint sofort der Hinweis zum Einfuegen der Deckliste.
+
 ## 1.6.1 - 2026-12-26
 
 ### EDHREC-Anbindung repariert

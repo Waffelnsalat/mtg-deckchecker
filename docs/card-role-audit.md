@@ -1,5 +1,53 @@
 # Card Role Audit
 
+## Release scan: 2026-12-26
+
+The former set snapshot was retrieved on 2026-08-03. It included previews, not complete
+releases (for example 15 HOB worksheet rows and one TRC row). The refreshed
+[set catalog](../data/scryfall-sets.json) contains 1,070 records, including future products.
+The [scan](../data/release-scans/2026-12-26/roles.tsv) includes all 29 dated 2026 sets
+through December 26 other than tokens and memorabilia, plus FDC (Scryfall dates the set
+to 2024; [Wizards released the decks in October 2026](https://magic.wizards.com/en/news/announcements/foundations-commander-decklists)).
+The other list covers new paper cards in ongoing products, not all reprints or all extras.
+The scan uses the default Scryfall card search, one entry per Oracle ID per set, not per variant.
+
+- 4,800 rows, 4,119 distinct IDs, 3,876 Commander-legal IDs. No legal card was left
+  without a detected role. Eight rows without roles are outside Commander legality.
+- 1,016 legal IDs have no entry in the prior ledger. The scan is automatic, **not**
+  a manual sign-off or a check of every synergy, deck score, combo or rule.
+- [Name-only files](../data/release-scans/2026-12-26/) accompany the results.
+  The progress command compares scanned IDs with the ledger, superseding old preview
+  counts without overwriting worksheets. Other sets still use existing worksheet counts.
+- Scope: Lorwyn Eclipsed, TMNT, Secrets of Strixhaven, Marvel Super Heroes,
+  [The Hobbit](https://magic.wizards.com/en/news/feature/the-hobbit-release-notes),
+  [Reality Fracture](https://magic.wizards.com/en/news/feature/reality-fracture-release-notes),
+  [Mystery Booster Commander Edition](https://magic.wizards.com/en/news/feature/mystery-booster-commander-edition-release-notes),
+  [Star Trek](https://magic.wizards.com/en/news/feature/star-trek-release-notes),
+  [Star Trek Commander](https://magic.wizards.com/en/news/announcements/star-trek-commander-decklists),
+  related Commander/Eternal sets, promos and other sets listed in the command below.
+- The Commander validator distinguishes format legality from eligibility to lead the deck.
+  [Vehicle and Spacecraft eligibility](https://magic.wizards.com/en/news/announcements/edge-of-eternities-update-bulletin)
+  requires power and toughness. Rulebreaker exceptions use English Oracle wording, not names.
+  They change validation, not mana-base or recommendation heuristics. The extra spell color
+  is inferred from the first applicable spell. Format legality uses Scryfall when available.
+
+```bash
+npm run audit:cards -- refresh-sets
+npm run audit:cards -- scan 2026-01-01 2026-12-26 pf26 pw26 ecc ecl pecl yecl pl26 pza tmc tmt psos soa soc sos ysos msc msh hob hoc slz fra frc fdc pfra mbc trk trc sds punk yfra
+npm run audit:cards -- progress
+```
+
+### Integration checks
+
+Snapshot, not uptime guarantees. Scryfall collection and paper EUR search returned
+12 cards and 12 quotes. Named exact and fuzzy searches resolved Pure Energy and
+Lightning Bolt, and image delivery returned JPEG data. Set search used pagination
+and honored a rate-limit pause. Commander Spellbook found Heliod, Sun-Crowned plus
+Walking Ballista. Recommander returned 167 ranked suggestions. Archidekt deck
+7184014 imported 100 entries. Moxfield returned HTTP 403: use a text export instead.
+EDHREC is covered by the 1.6.1 regression tests and the release smoke test.
+Local report and export routes are not external services.
+
 This workflow reviews Magic cards set by set, oldest first, so wording gaps and missing mechanics can be found once and kept covered by tests.
 
 ## Files

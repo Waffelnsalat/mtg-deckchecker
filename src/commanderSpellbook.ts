@@ -103,9 +103,12 @@ async function fetchDeckInfiniteCombos(
     }
 
     const payload = (await response.json()) as CommanderSpellbookResponse;
-    const results = payload.results ?? {};
+    const results = payload.results;
+    if (!Array.isArray(results?.included)) {
+      throw new Error("Commander Spellbook response is missing the included combo list.");
+    }
     const exact = dedupeExactCombos(
-      (results.included ?? []).map((combo) => normalizeExactCombo(combo, commanderNames)),
+      results.included.map((combo) => normalizeExactCombo(combo, commanderNames)),
     );
 
     return {

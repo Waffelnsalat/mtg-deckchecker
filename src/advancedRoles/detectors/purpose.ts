@@ -24,6 +24,39 @@ export function detectAdvancedPurposeRoles(
 ) {
   const permanent = isPermanentCard(card);
   const keywords = new Set((card.keywords ?? []).map(normalizeKeyword));
+  // Scryfall also emits "Seek" for the unrelated second-draw ability word.
+  if (keywords.has("seek out") && !/\bseek (?!out\b)/.test(text)) keywords.delete("seek");
+  for (const mechanic of [
+    "recruit", "storied", "empower jace", "prepared", "rulebreaker", "beam me up",
+    "assimilate", "face a dilemma", "federation", "strange new worlds", "battlefront", "seek out",
+  ]) {
+    if (keywords.has(mechanic)) {
+      addRole(profile, mechanic.replaceAll(" ", "_"), 0.2, "Uses or references the " + mechanic + " mechanic.");
+    }
+  }
+  if (keywords.has("recruit")) {
+    addRole(profile, "selection", 0.5, "Recruit filters a card and can create a Soldier.");
+    addRole(profile, "token_support", 0.38, "Recruit can create a Soldier after discarding a nonland card.");
+  }
+  if (keywords.has("empower jace")) {
+    addRole(profile, "counter_support", 0.42, "Empower Jace adds loyalty counters.");
+    addRole(profile, "token_support", 0.36, "Empower Jace creates the planeswalker token if needed.");
+  }
+  if (keywords.has("beam me up")) {
+    addRole(profile, "graveyard_support", 0.52, "Beam me up allows another cast from the graveyard.");
+  }
+  if (keywords.has("assimilate") && /\b(?:opponent|each opponent|that player|their)\b/.test(text)) {
+    addRole(profile, "theft_support", 0.48, "Assimilation can put an opposing card under your control.");
+  }
+  if (/\breveal [^.]{0,90}cards you own [^.]{0,90}from outside the game\b/.test(text)) {
+    addRole(profile, "outside_game", 0.12, "Outside-game access does not fetch cards under normal Commander rules.");
+  }
+  if (/\bcast [^.]{0,140}from your hand without paying (?:its|their) mana costs?\b/.test(text)) {
+    addRole(profile, "free_cast", 0.52, "Allows casting from hand without paying mana costs under a condition.");
+  }
+  if (/\bchoose target (?:noncreature )?spell an opponent controls\. that player may exile it\b/.test(text)) {
+    addRole(profile, "politics", 0.4, "The opponent can exile the spell or allow the alternative effect.");
+  }
   const diceText = hasDiceText(text);
   const coinText = hasCoinFlipText(text);
   const replacementText = hasReplacementText(text);
@@ -1476,7 +1509,7 @@ export function addKeywordDerivedRoles(
     addRole(profile, "politics", 0.3, "Advanced scan recognized political keyword data.");
   }
 
-  if (has(["landfall", "domain", "landship", "awaken", "chroma", "converge", "adamant", "vivid", "sweep"])) {
+  if (has(["landfall", "domain", "landship", "awaken", "chroma", "converge", "adamant", "vivid", "sweep", "strange new worlds"])) {
     addRole(profile, "lands_matter", 0.4, "Advanced scan recognized land-matters keyword data.");
   }
 

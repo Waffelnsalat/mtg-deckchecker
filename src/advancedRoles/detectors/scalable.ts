@@ -132,7 +132,7 @@ export function hasXPlayerDamageText(text: string) {
 }
 
 export function hasXCreatureDamageText(text: string) {
-  return /\bdeals? (?:\w+\s+times\s+)?x damage\b[^.]{0,160}\b(?:target creature|all creatures|each creature|creatures target opponent controls|creatures? [^.]{0,80} controls)\b/.test(
+  return /\bdeals? (?:\w+\s+times\s+)?x damage\b[^.]{0,160}\b(?:all creatures|each creature|creatures (?:target |each )?(?:player|opponent) controls)\b/.test(
     text,
   );
 }

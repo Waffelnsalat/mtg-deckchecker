@@ -12,6 +12,7 @@ import {
   inferAdvancedRoleProfile,
 } from "./advancedCardScan";
 import { applyEffectQualityDiscount } from "./activationCost";
+import { withoutIndirectDrawReminders } from "./advancedRoles/shared";
 import { applyCommanderAvailabilityToDrawHits } from "./commanderAvailability";
 import { CommanderColorProfile, getCommanderColorProfile } from "./commanderColorProfile";
 import {
@@ -1361,14 +1362,14 @@ function getDrawSegments(card: ScryfallCard) {
     return [
       {
         typeLine: card.type_line,
-        text: normalizeText(card.oracle_text ?? ""),
+        text: normalizeText(withoutIndirectDrawReminders(card.oracle_text ?? "")),
       },
     ];
   }
 
   return card.card_faces.map((face) => ({
     typeLine: face.type_line ?? "",
-    text: normalizeText(face.oracle_text ?? ""),
+    text: normalizeText(withoutIndirectDrawReminders(face.oracle_text ?? "")),
   }));
 }
 

@@ -128,6 +128,7 @@ export function detectAdvancedRemovalRoles(profile: CardRoleProfile, text: strin
     /\bdestroy each permanent chosen this way\b/.test(text) ||
     /\bdestroy each creature chosen this way\b/.test(text);
   const targetedDamageRemoval =
+    /\btarget creature deals damage equal to its power to itself\b/.test(text) ||
     /\bdeals? (?:x|\d+|that much) damage to any (?:other )?target\b/.test(text) ||
     /\bdeals? damage to any target equal to (?:three times )?the number of (?:creatures|artifacts|lands|permanents) (?:you control|tapped this way)\b/.test(text) ||
     /\bdeals? an amount of damage chosen at random from 0 to x to any target\b/.test(text) ||
@@ -211,6 +212,9 @@ export function detectAdvancedRemovalRoles(profile: CardRoleProfile, text: strin
     /\bfor each creature\b[^.]{0,120}\bchoose a number from \d+ to \d+ at random\b[\s\S]{0,120}\bdeals that much damage to that creature\b/.test(text) ||
     massLandDenial;
   const tempoRemoval =
+    /\bowner of target (?:spell or )?(?:creature|permanent) puts it on their choice of the top or bottom of their library\b/.test(text) ||
+    /\btarget (?:creature|artifact|permanent)(?: or spacecraft)?'s owner puts it on their choice of the top or bottom of their library\b/.test(text) ||
+    /\bchoose target (?:nonland )?permanent\. its owner may put it on top of their library\.[^.]{0,120}\. if they didn't put the card on top of their library, they put it on the bottom\b/.test(text) ||
     /\beach player returns a creature they control to its owner'?s hand\b/.test(text) ||
     /\beach player returns a permanent they control to its owner'?s hand unless they pay \d+ life\b/.test(text) ||
     /\bat the beginning of each player'?s upkeep\b[^.]{0,160}\bthat player returns a permanent they control to its owner'?s hand unless they pay \d+ life\b/.test(text) ||
@@ -444,6 +448,7 @@ export function detectAdvancedStackRoles(profile: CardRoleProfile, text: string)
     /\bfor each spell and ability your opponents control\b[^.]{0,120}\bcounter it unless its controller pays\b/.test(text) ||
     /\bwhenever an opponent casts a spell from their hand\b[\s\S]{0,180}\bif it shares a card type with that spell, counter that spell\b/.test(text);
   const spellTempo =
+    /\bowner of target spell(?: or creature)? puts it on their choice of the top or bottom of their library\b/.test(text) ||
     /\breturn target spell\b[^.]{0,120}\bto (?:its|their) owner's hand\b/.test(text) ||
     /\bcopy target instant or sorcery spell\b[^.]{0,160}\breturn it to (?:its|their) owner'?s hand\b/.test(text) ||
     /\btarget spell, nonland permanent, or card in a graveyard\b[^.]{0,160}\btop or bottom of (?:their|its) library\b/.test(text) ||

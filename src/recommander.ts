@@ -111,7 +111,14 @@ export async function lookupRecommanderRecommendations(
       return null;
     }
 
-    const cards = normalizeRecommendations(payload.data?.recommendations ?? []);
+    if (!Array.isArray(payload.data?.recommendations)) {
+      throw new Error("Recommander response is missing the recommendation list.");
+    }
+    const cards = normalizeRecommendations(payload.data.recommendations);
+    if (cards.length === 0) {
+      cache.set(cacheKey, { expiresAt: now + 60_000, value: null });
+      return null;
+    }
     const insights: RecommanderInsights = {
       source: RECOMMANDER_SOURCE,
       url: RECOMMANDER_API_URL,
