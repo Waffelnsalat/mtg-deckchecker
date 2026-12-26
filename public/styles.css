@@ -267,13 +267,50 @@ html[data-theme="dark"] body {
   inset: 0 0 auto;
   height: 100vh;
   height: 100svh;
+  overflow: clip;
   pointer-events: none;
-  opacity: 0.085;
-  background:
-    url("/assets/hero-card-sol-ring.jpg") left 3% top 10% / 160px auto no-repeat,
-    url("/assets/hero-card-atraxa.jpg") right 2% top 20% / 180px auto no-repeat,
-    url("/assets/hero-card-command-tower.jpg") left 7% bottom 8% / 196px auto no-repeat,
-    url("/assets/hero-card-sol-ring.jpg") right 6% bottom 4% / 150px auto no-repeat;
+}
+
+.ambient-card-background > span {
+  position: absolute;
+  aspect-ratio: 63 / 88;
+  border-radius: 5% / 3.6%;
+  background: url("/assets/hero-card-sol-ring.jpg") center / cover no-repeat;
+  opacity: 0.12;
+}
+
+html[data-theme="dark"] .ambient-card-background > span {
+  opacity: 0.09;
+}
+
+.ambient-card-background > :nth-child(1) {
+  top: 12%;
+  left: 3%;
+  width: min(170px, 21svh);
+  transform: rotate(-11deg);
+}
+
+.ambient-card-background > :nth-child(2) {
+  top: 17%;
+  right: 3%;
+  width: min(190px, 22svh);
+  background-image: url("/assets/hero-card-atraxa.jpg");
+  transform: rotate(7deg);
+}
+
+.ambient-card-background > :nth-child(3) {
+  bottom: 9%;
+  left: 6%;
+  width: min(200px, 23svh);
+  background-image: url("/assets/hero-card-command-tower.jpg");
+  transform: rotate(9deg);
+}
+
+.ambient-card-background > :nth-child(4) {
+  bottom: 6%;
+  right: 6%;
+  width: min(160px, 20svh);
+  transform: rotate(-8deg);
 }
 
 .hero {

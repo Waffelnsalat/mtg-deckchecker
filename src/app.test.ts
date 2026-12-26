@@ -149,6 +149,21 @@ test("the initial view avoids continuous card animation and native scrolling nee
   assert.match(html, /id="recommendations-list-advanced"/);
 });
 
+test("tilted background cards stay decorative and reuse only local hero artwork", () => {
+  const css = readFileSync("public/styles.css", "utf8");
+  const html = readFileSync("public/index.html", "utf8");
+  assert.match(html, /class="ambient-card-background" aria-hidden="true"/);
+  const rules = css.match(/\.ambient-card-background[^{]*\{[^}]*\}/g)?.join("\n") ?? "";
+  assert.match(rules, /rotate\(-\d+deg\)/);
+  assert.match(rules, /rotate\(\d+deg\)/);
+  assert.doesNotMatch(rules, /animation|filter:|mix-blend-mode|will-change/);
+  const images = Array.from(rules.matchAll(/url\("([^"]+)"\)/g), match => match[1]);
+  assert.ok(images.length > 0);
+  for (const image of images) {
+    assert.ok(image.startsWith("/assets/") && html.includes(`src="${image}"`));
+  }
+});
+
 test("advanced UI smoke anchors and card breakdown data stay wired", () => {
   const html = readFileSync("public/index.html", "utf8");
   const frontendConfig = readFileSync("public/frontend-config.js", "utf8");

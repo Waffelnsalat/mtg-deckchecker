@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.4 - 2026-12-26
+
+### Geneigte Hintergrundkarten
+
+- Die vier transparenten Karten am Rand sind wieder leicht in unterschiedliche Richtungen geneigt. Sie verwenden die drei lokalen Titelbilder ohne Animationen, Filter oder JavaScript-Berechnungen.
+- Auf schmalen Bildschirmen bleiben die Randkarten ausgeblendet.
+
 ## 1.6.3 - 2026-12-26
 
 ### Fluessigeres Scrollen und weniger Arbeit beim Start
