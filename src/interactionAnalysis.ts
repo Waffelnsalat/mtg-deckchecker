@@ -1,3 +1,4 @@
+import { reconcileHits } from "./advancedRoles/effectEvidence";
 import {
   getRoleReason,
   getRoleWeight,
@@ -75,7 +76,7 @@ export function analyzeDeckRemoval(document: DeckResolutionDocument): DeckRemova
     for (const hit of card.hits) {
       const amount = roundTo(hit.weight * card.quantity, 2);
 
-      if (hit.tag === "targeted_removal") {
+      if (hit.tag === "targeted_removal" || hit.tag === "edict_removal") {
         counts.targeted += amount;
       } else if (hit.tag === "mass_removal") {
         counts.mass += amount;
@@ -384,6 +385,7 @@ function detectRemovalHits(
     }
   }
 
+  reconcileHits(card, hits, ["targeted_removal", "edict_removal", "mass_removal", "tempo_removal", "hand_attack"]);
   return [...hits.entries()].map(([tag, value]) => ({
     tag,
     weight: roundTo(applyEffectQualityDiscount(value.weight, qualityText), 2),
@@ -495,6 +497,7 @@ function detectSpellInteractionHits(
     }
   }
 
+  reconcileHits(card, hits, ["hard_stack", "soft_stack", "spell_tempo", "broad_stack", "stax_piece", "graveyard_hate"]);
   return [...hits.entries()].map(([tag, value]) => ({
     tag,
     weight: roundTo(applyEffectQualityDiscount(value.weight, qualityText), 2),

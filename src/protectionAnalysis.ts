@@ -1,3 +1,4 @@
+import { reconcileHits } from "./advancedRoles/effectEvidence";
 import {
   getRoleReason,
   getRoleWeight,
@@ -292,6 +293,7 @@ function detectProtectionHits(
     }
   }
 
+  reconcileHits(card, hits, ["broad_protection", "targeted_protection", "equipment_protection", "self_bounce", "flicker"]);
   return [...hits.entries()].map(([tag, value]) => ({
     tag,
     weight: roundTo(applyEffectQualityDiscount(value.weight, qualityText), 2),

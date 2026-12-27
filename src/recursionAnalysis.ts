@@ -1,3 +1,4 @@
+import { reconcileHits } from "./advancedRoles/effectEvidence";
 import {
   getRoleReason,
   getRoleWeight,
@@ -291,6 +292,7 @@ function detectRecursionHits(
     }
   }
 
+  reconcileHits(card, hits, ["battlefield_recursion", "hand_recursion", "replay_recursion", "mass_recursion", "library_recursion"]);
   return [...hits.entries()].map(([tag, value]) => ({
     tag,
     weight: roundTo(applyEffectQualityDiscount(value.weight, qualityText), 2),

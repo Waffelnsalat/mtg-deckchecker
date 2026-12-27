@@ -258,7 +258,7 @@ export async function lookupPaperPrices(cards: Pick<ScryfallCard, "oracle_id">[]
       await waitForScryfallTurn();
       if (Date.now() >= deadline) break;
       const response = await fetch(SCRYFALL_API_BASE + "/cards/search?" + query, {
-        headers: { Accept: "application/json", "User-Agent": "mtg-deckchecker/1.6.5" },
+        headers: { Accept: "application/json", "User-Agent": "mtg-deckchecker/1.7.0" },
         signal: AbortSignal.timeout(Math.max(1, deadline - Date.now())),
       });
       if (response.status === 429) registerScryfallBackoff(getRetryDelayMs(response, 1));

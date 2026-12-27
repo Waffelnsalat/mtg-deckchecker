@@ -57,8 +57,6 @@ export function hasReplacementText(text: string) {
   return (
     /\bif\b[\s\S]{0,180}\bwould\b[\s\S]{0,180}\binstead\b/.test(text) ||
     /\breplacement effect\b/.test(text) ||
-    /\bas though\b/.test(text) ||
-    /\btriggered ability\b[\s\S]{0,120}\btriggers? an additional time\b/.test(text) ||
     /\bignore (?:the|one of those)\b[\s\S]{0,80}\b(?:rolls?|flips?)\b/.test(text)
   );
 }
@@ -68,7 +66,7 @@ export function hasDoublerOrMultiplierText(text: string) {
     /\bif\b[\s\S]{0,180}\bwould\b[\s\S]{0,180}\b(?:twice|double|additional)\b[\s\S]{0,140}\binstead\b/.test(text) ||
     /\btriggers? an additional time\b/.test(text) ||
     /\btriggered ability\b[\s\S]{0,160}\btriggers?[^.]{0,80}\badditional time\b/.test(text) ||
-    /\b(?:double|doubles?)\b[^.]{0,160}\b(?:counters?|tokens?|mana|power|toughness|damage|life|life total)\b/.test(text) ||
+    /\bdoubles? (?!strike)[^.]{0,160}\b(?:counters?|tokens?|mana|power|toughness|damage|life|life total)\b/.test(text) ||
     /\btwice (?:that many|the number|as much)\b/.test(text) ||
     /\badditional (?:time|counter|token|mana|combat phase|copy)\b/.test(text)
   );
@@ -192,6 +190,7 @@ export function hasCombatKeyword(card: ScryfallCard) {
 export function getCacheKey(card: ScryfallCard) {
   return [
     card.id,
+    card.oracle_id ?? "",
     card.name,
     card.oracle_text ?? "",
     card.type_line,

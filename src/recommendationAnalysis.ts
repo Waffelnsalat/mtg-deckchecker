@@ -2637,7 +2637,7 @@ function classifyRecommendationCard(card: ScryfallCard) {
     topics.add("ramp");
   }
 
-  if (hasAnyRole(profile, ["draw", "direct_draw", "repeatable_draw", "repeatable_advantage", "selection"])) {
+  if (hasAnyRole(profile, ["draw", "direct_draw", "delayed_draw", "repeatable_draw", "repeatable_advantage", "selection", "impulse_access"])) {
     topics.add("card_flow");
   }
 
@@ -2649,6 +2649,8 @@ function classifyRecommendationCard(card: ScryfallCard) {
     hasAnyRole(profile, [
       "removal",
       "targeted_removal",
+      "edict_removal",
+      "library_removal",
       "mass_removal",
       "tempo_removal",
       "hand_attack",

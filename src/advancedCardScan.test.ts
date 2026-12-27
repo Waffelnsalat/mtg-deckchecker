@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { analyzeDeckRamp } from "./rampAnalysis";
+import { analyzeDeckRemoval } from "./interactionAnalysis";
 import { analyzeDeckAdvancedRoles, getRoleWeight, inferAdvancedRoleProfile } from "./advancedCardScan";
 import { DeckResolutionDocument, DeckSection, ScryfallCard } from "./types";
 
@@ -70,7 +72,8 @@ test("inferAdvancedRoleProfile recognizes each-opponent edict removal", () => {
     ),
   );
 
-  assert.ok(getRoleWeight(profile, "targeted_removal") > 0.7);
+  assert.ok(getRoleWeight(profile, "edict_removal") > 0.7);
+  assert.equal(getRoleWeight(profile, "targeted_removal"), 0);
 });
 
 test("inferAdvancedRoleProfile recognizes plural edict wording like Make an Example", () => {
@@ -83,7 +86,7 @@ test("inferAdvancedRoleProfile recognizes plural edict wording like Make an Exam
     ),
   );
 
-  assert.ok(getRoleWeight(profile, "targeted_removal") > 0.7);
+  assert.ok(getRoleWeight(profile, "edict_removal") > 0.7);
 });
 
 test("inferAdvancedRoleProfile recognizes equipment-based phasing protection", () => {
@@ -429,7 +432,8 @@ test("inferAdvancedRoleProfile recognizes token, counter, and trigger replacemen
   assert.ok(getRoleWeight(counterProfile, "counter_support") > 0);
   assert.ok(getRoleWeight(counterProfile, "replacement_engine") > 0);
   assert.ok(getRoleWeight(triggerProfile, "copy_support") > 0);
-  assert.ok(getRoleWeight(triggerProfile, "replacement_engine") > 0);
+  assert.equal(getRoleWeight(triggerProfile, "replacement_engine"), 0);
+  assert.ok(getRoleWeight(triggerProfile, "multiplier_support") > 0);
 });
 
 test("inferAdvancedRoleProfile categorizes face-down support and commander cost reduction", () => {
@@ -1172,7 +1176,7 @@ test("inferAdvancedRoleProfile recognizes broader theft and borrowed-resource ef
 
   assert.ok(getRoleWeight(permanentTheftProfile, "theft_support") > 0);
   assert.ok(getRoleWeight(castOpponentProfile, "theft_support") > 0);
-  assert.ok(getRoleWeight(castOpponentProfile, "replacement_engine") > 0);
+  assert.equal(getRoleWeight(castOpponentProfile, "replacement_engine"), 0);
 });
 
 test("inferAdvancedRoleProfile recognizes broader cheat and flash timing effects", () => {
@@ -1193,8 +1197,9 @@ test("inferAdvancedRoleProfile recognizes broader cheat and flash timing effects
     ),
   );
 
-  assert.ok(getRoleWeight(cheatProfile, "cost_reduction") > 0);
-  assert.ok(getRoleWeight(flashProfile, "replacement_engine") > 0);
+  assert.equal(getRoleWeight(cheatProfile, "cost_reduction"), 0);
+  assert.ok(getRoleWeight(cheatProfile, "cheat_into_play") > 0);
+  assert.equal(getRoleWeight(flashProfile, "replacement_engine"), 0);
   assert.ok(getRoleWeight(flashProfile, "tempo_support") > 0);
 });
 
@@ -1265,7 +1270,7 @@ test("inferAdvancedRoleProfile recognizes exchange theft, attack forcing, and fl
   assert.ok(getRoleWeight(exchangeProfile, "tempo_removal") > 0);
   assert.ok(getRoleWeight(sirenProfile, "combat_support") > 0);
   assert.ok(getRoleWeight(flashProfile, "tempo_support") > 0);
-  assert.ok(getRoleWeight(flashProfile, "replacement_engine") > 0);
+  assert.equal(getRoleWeight(flashProfile, "replacement_engine"), 0);
 });
 
 test("inferAdvancedRoleProfile recognizes wider board buff wording", () => {
@@ -1352,7 +1357,8 @@ test("inferAdvancedRoleProfile recognizes keyword-driven library and dungeon mec
   );
 
   assert.ok(getRoleWeight(discoverProfile, "selection") > 0);
-  assert.ok(getRoleWeight(discoverProfile, "cost_reduction") > 0);
+  assert.equal(getRoleWeight(discoverProfile, "cost_reduction"), 0);
+  assert.ok(getRoleWeight(discoverProfile, "free_cast") > 0);
   assert.ok(getRoleWeight(discoverProfile, "broad_stack") > 0);
   assert.ok(getRoleWeight(initiativeProfile, "dungeon_support") > 0);
   assert.ok(getRoleWeight(mutateProfile, "restricted_tutor") > 0);
@@ -3786,6 +3792,68 @@ test("inferAdvancedRoleProfile covers wheel, shrink removal, flicker, and improv
   assert.ok(flicker.weights.has("flicker"));
   assert.ok(statuary.weights.has("cost_reduction"));
   assert.ok(statuary.weights.has("artifact_support"));
+});
+
+test("Bilbo's Gambit and Quark do not supply usable Treasure mana", () => {
+  const gift = createCard("Bilbo's Gambit", "Instant", 2, "Gift a Treasure (You may promise an opponent a gift as you cast this spell. If you do, they create a Treasure token before its other effects. It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nReturn target spell to its owner's hand. If the gift was promised, players can't cast spells this turn.");
+  const blocked = createCard("Quark, Humble Proprietor", "Legendary Creature — Ferengi Rogue", 3, "You can't sacrifice Treasure tokens.\nAt the beginning of each upkeep, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")");
+  const mana = createCard("Independent mana", "Artifact", 3, "You can't sacrifice Treasure tokens.\n{T}: Add {G}{G}.");
+  const deck = createDeckDocument([{ card: gift }, { card: blocked }, { card: mana }]);
+  assert.deepEqual(analyzeDeckRamp(deck).taggedCards.map(entry => entry.name), [mana.name]);
+  const giver = inferAdvancedRoleProfile(gift)!;
+  const maker = inferAdvancedRoleProfile(blocked)!;
+  assert.ok(giver.roles.has("politics") && !giver.roles.has("tokens"));
+  assert.ok(maker.roles.has("tokens"));
+  for (const profile of [giver, maker]) {
+    for (const role of ["ramp", "mana_fixing", "sacrifice_support"]) assert.ok(!profile.roles.has(role), role);
+  }
+});
+
+test("V'Ger weakens attackers; Battle of Wolf 359 can kill multiple creatures", () => {
+  const weaken = createCard("V'Ger, the Intruder", "Legendary Artifact Creature — Construct", 7, "Flying\nWhenever V'Ger enters or attacks, choose one —\n• Look at target opponent's hand, then draw a card.\n• Creatures your opponents control get -1/-0 until your next turn.");
+  const wipe = createCard("Battle of Wolf 359", "Sorcery", 5, "All nonartifact creatures get -X/-X until end of turn, where X is the number of artifact creatures you control.");
+  const other = createCard("Other wipe", "Sorcery", 3, "All creatures get -2/-2 until end of turn.");
+  const deck = createDeckDocument([weaken, wipe, other].map(card => ({ card })));
+  const hits = analyzeDeckRemoval(deck).taggedCards;
+  assert.equal(hits.length, 2);
+  assert.ok(!inferAdvancedRoleProfile(weaken)!.roles.has("mass_removal"));
+  assert.ok(inferAdvancedRoleProfile(weaken)!.roles.has("debuff"));
+  for (const card of [wipe, other]) {
+    assert.ok(hits.find(entry => entry.name === card.name)?.hits.some(hit => hit.tag === "mass_removal"));
+    assert.ok(inferAdvancedRoleProfile(card)!.roles.has("mass_removal"));
+  }
+});
+
+test("Station does not imply flying and a second face can supply interaction", () => {
+  const ship = createCard("Ship", "Artifact — Spacecraft", 4, "Station\n8+ | Trample", { keywords: ["Station"] });
+  const profile = inferAdvancedRoleProfile(ship)!;
+  assert.ok(profile.roles.has("station") && !profile.roles.has("evasion"));
+  const split = createCard("Spell // Other", "Creature // Instant", 3, "", {
+    layout: "adventure",
+    card_faces: [
+      { name: "Spell", type_line: "Creature", oracle_text: "Vigilance" },
+      { name: "Other", type_line: "Instant", oracle_text: "All nonartifact creatures get -X/-X until end of turn." },
+    ],
+  });
+  assert.ok(inferAdvancedRoleProfile(split)!.roles.has("mass_removal"));
+});
+
+test("same-name singleton exception follows Oracle ID, never a name or cached printing", () => {
+  const search = createCard("Andromedan Automatons", "Artifact Creature — Android", 3, "When this creature enters, you may search your library for any number of cards named Andromedan Automatons, reveal them, put them into your hand, then shuffle.");
+  const singleton = { ...search, oracle_id: "2da322e6-a8e2-4d7a-bd34-54a3dfa85940" };
+  assert.ok(inferAdvancedRoleProfile(search)!.roles.has("tutor"));
+  const profile = inferAdvancedRoleProfile(singleton)!;
+  assert.ok(profile.roles.has("named_search") && !profile.roles.has("tutor"));
+  assert.ok(inferAdvancedRoleProfile({ ...singleton, id: "another-print" })!.roles.has("named_search"));
+});
+
+test("detail tags describe the actual source and do not create deck-wide effects", () => {
+  const self = inferAdvancedRoleProfile(createCard("Return", "Creature", 3, "{2}: Return this card from your graveyard to your hand."))!;
+  assert.ok(self.roles.has("self_recursion") && !self.roles.has("hand_recursion"));
+  const discount = inferAdvancedRoleProfile(createCard("Discount", "Creature", 5, "This spell costs {2} less to cast if a creature died this turn."))!;
+  assert.ok(discount.roles.has("self_cost_reduction") && !discount.roles.has("ramp"));
+  const exchange = inferAdvancedRoleProfile(createCard("Exchange", "Sorcery", 3, "Discard your hand. If you do, draw seven cards."))!;
+  assert.ok(exchange.roles.has("wheel"));
 });
 
 function createCard(

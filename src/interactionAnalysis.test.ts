@@ -239,9 +239,10 @@ test("analyzeDeckRemoval catches edict-style sacrifice removal across common bla
     analysis.taggedCards.map((card) => [card.name, new Set(card.hits.map((hit) => hit.tag))]),
   );
 
-  assert.ok(labels.get("Soul Shatter Style")?.has("targeted_removal"));
-  assert.ok(labels.get("Sheoldred's Edict Style")?.has("targeted_removal"));
-  assert.ok(labels.get("Make an Example Style")?.has("targeted_removal"));
+  assert.ok(labels.get("Soul Shatter Style")?.has("edict_removal"));
+  assert.ok(labels.get("Sheoldred's Edict Style")?.has("edict_removal"));
+  assert.ok(labels.get("Make an Example Style")?.has("edict_removal"));
+  assert.ok(!labels.get("Soul Shatter Style")?.has("targeted_removal"));
 });
 
 test("analyzeDeckRemoval catches aura neutralization and scalable any-target damage", () => {

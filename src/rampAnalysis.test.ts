@@ -621,7 +621,7 @@ test("analyzeDeckRamp catches broader wording-based ramp patterns", () => {
   assert.ok(taggedCards.get("Improvise Forge")?.has("cost_reduction"));
   assert.ok(taggedCards.get("ETB Burst Priest")?.has("burst_ramp"));
   assert.ok(taggedCards.get("Catchup Sponsor")?.has("land_acceleration"));
-  assert.ok(taggedCards.get("Plains Explorer")?.has("land_acceleration"));
+  assert.ok(!taggedCards.get("Plains Explorer")?.has("land_acceleration"));
   assert.ok(taggedCards.get("Plains Explorer")?.has("mana_fixing"));
   assert.ok(taggedCards.get("Hand Terrain Engine")?.has("land_acceleration"));
   assert.ok(taggedCards.get("Attack Scope")?.has("land_acceleration"));

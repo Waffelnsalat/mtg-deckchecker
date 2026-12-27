@@ -6,6 +6,7 @@ import {
 import { CommanderColorProfile } from "../commanderColorProfile";
 import { ScryfallCard } from "../types";
 import { CardRoleProfile } from "./profile";
+import { detailTags } from "./effectDetails";
 import { clamp, roundTo } from "./shared";
 
 export interface AdvancedRoleHit {
@@ -37,8 +38,10 @@ const ADVANCED_DRAWBACK_ROLES = new Set([
 ]);
 
 const LOW_SIGNAL_ADVANCED_ROLES = new Set([
+  ...detailTags,
   "outside_game", "recruit", "storied", "empower_jace", "prepared", "rulebreaker", "beam_me_up",
   "assimilate", "face_a_dilemma", "federation", "strange_new_worlds", "battlefront", "seek_out",
+  "station", "self_replay", "delayed_draw", "named_search", "library_removal",
   "land_base",
   "land_slot",
   "basic_land",

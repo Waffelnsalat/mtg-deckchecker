@@ -1,3 +1,4 @@
+import { reconcileHits } from "./advancedRoles/effectEvidence";
 import {
   getRoleReason,
   getRoleWeight,
@@ -501,6 +502,7 @@ function detectRampHits(
     }
   }
 
+  reconcileHits(card, hits, ["stable_ramp", "burst_ramp", "land_acceleration", "mana_fixing", "cost_reduction"]);
   return [...hits.entries()].map(([tag, value]) => ({
     tag,
     weight: roundTo(value.weight, 2),

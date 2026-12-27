@@ -1,3 +1,4 @@
+import { reconcileHits } from "./advancedRoles/effectEvidence";
 import {
   getRoleReason,
   getRoleWeight,
@@ -274,6 +275,7 @@ function detectTutorHits(
     }
   }
 
+  reconcileHits(card, hits, ["direct_tutor", "restricted_tutor", "repeatable_tutor", "land_tutor"]);
   return [...hits.entries()].map(([tag, value]) => ({
     tag,
     weight: roundTo(applyEffectQualityDiscount(value.weight, qualityText), 2),

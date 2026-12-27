@@ -265,6 +265,7 @@ export interface DeckRampAnalysis {
 }
 
 export type DrawTag =
+  | "delayed_draw"
   | "card_draw"
   | "card_selection"
   | "repeatable_advantage";
@@ -529,6 +530,7 @@ export interface DeckWinConditionAnalysis {
 }
 
 export type RemovalTag =
+  | "edict_removal"
   | "targeted_removal"
   | "mass_removal"
   | "tempo_removal"

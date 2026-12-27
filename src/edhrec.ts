@@ -115,7 +115,7 @@ async function fetchCommanderInsights(
     const response = await fetch(url, {
       headers: {
         Accept: "text/html,application/xhtml+xml",
-        "User-Agent": "mtg-deckchecker/1.6.5",
+        "User-Agent": "mtg-deckchecker/1.7.0",
       },
       signal: AbortSignal.timeout(EDHREC_TIMEOUT_MS),
     });

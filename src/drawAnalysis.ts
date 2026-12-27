@@ -1,3 +1,4 @@
+import { reconcileHits } from "./advancedRoles/effectEvidence";
 import {
   DeckDrawAnalysis,
   DeckResolutionDocument,
@@ -81,7 +82,7 @@ export function analyzeDeckDraw(document: DeckResolutionDocument): DeckDrawAnaly
     for (const hit of card.hits) {
       const amount = roundTo(hit.weight * card.quantity, 2);
 
-      if (hit.tag === "card_draw") {
+      if (hit.tag === "card_draw" || hit.tag === "delayed_draw") {
         counts.draw += amount;
       } else if (hit.tag === "card_selection") {
         counts.selection += amount;
@@ -259,6 +260,7 @@ function detectDrawHits(
     }
   }
 
+  reconcileHits(card, hits, ["card_draw", "delayed_draw", "card_selection", "repeatable_advantage"]);
   return [...hits.entries()].map(([tag, value]) => ({
     tag,
     weight: roundTo(applyEffectQualityDiscount(value.weight, qualityText), 2),

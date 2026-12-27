@@ -294,8 +294,9 @@ test("analyzeDeckDraw counts investigate and clue creation as delayed draw", () 
   const caseNotes = analysis.taggedCards.find((card) => card.name === "Case Notes");
   const evidenceCache = analysis.taggedCards.find((card) => card.name === "Evidence Cache");
 
-  assert.ok(caseNotes?.hits.some((hit) => hit.tag === "card_draw"));
-  assert.ok(evidenceCache?.hits.some((hit) => hit.tag === "card_draw"));
+  assert.ok(caseNotes?.hits.some((hit) => hit.tag === "delayed_draw"));
+  assert.ok(evidenceCache?.hits.some((hit) => hit.tag === "delayed_draw"));
+  assert.ok(!caseNotes?.hits.some((hit) => hit.tag === "card_draw"));
   assert.ok((evidenceCache?.drawValue ?? 0) > (caseNotes?.drawValue ?? 0));
 });
 
@@ -318,7 +319,7 @@ test("analyzeDeckDraw treats repeatable investigate as a long-game engine", () =
   const clueEngine = analysis.taggedCards.find((card) => card.name === "Trail of Evidence Style");
 
   assert.ok(clueEngine);
-  assert.ok(clueEngine?.hits.some((hit) => hit.tag === "card_draw"));
+  assert.ok(clueEngine?.hits.some((hit) => hit.tag === "delayed_draw"));
   assert.ok(clueEngine?.hits.some((hit) => hit.tag === "repeatable_advantage"));
 });
 

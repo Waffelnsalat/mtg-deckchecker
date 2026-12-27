@@ -27,6 +27,7 @@ const RAMP_COMMANDER_MULTIPLIERS: Record<RampTag, number> = {
 };
 
 const DRAW_COMMANDER_MULTIPLIERS: Record<DrawTag, number> = {
+  delayed_draw: 1.35,
   card_draw: 1.75,
   card_selection: 1.4,
   repeatable_advantage: 1.9,
@@ -63,6 +64,7 @@ const WIN_CONDITION_COMMANDER_MULTIPLIERS: Record<WinConditionTag, number> = {
 };
 
 const REMOVAL_COMMANDER_MULTIPLIERS: Record<RemovalTag, number> = {
+  edict_removal: 1.3,
   targeted_removal: 1.45,
   mass_removal: 1.2,
   tempo_removal: 1.35,

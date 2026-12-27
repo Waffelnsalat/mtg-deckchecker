@@ -1,0 +1,38 @@
+// These details explain an effect without scoring the same ability a second time.
+// Match rules text only, not quoted examples in reminder text.
+export const effectDetails: ReadonlyArray<readonly [string, RegExp, string]> = [
+  ["self_recursion", /return this card from your graveyard to/, "Returns itself, not a different graveyard card."],
+  ["self_cost_reduction", /this spell costs [^.]*less to cast/, "The discount applies to this spell itself."],
+  ["planeswalker_support", /empower jace|planeswalkers? you control|control a planeswalker|planeswalker card[^.]*onto the battlefield|loyalty counter[^.]*planeswalker/, "Checks, creates or supports planeswalkers."],
+  ["equipment_support", /equip abilities you activate|equipment you control|control an equipment/, "Rewards Equipment or reduces equip costs."],
+  ["spacecraft_support", /(?:control a|cast a|target) spacecraft(?: card| spell|\b)|spacecraft you control/, "Specifically interacts with Spacecraft."],
+  ["commander_support", /commanders? you control|control a commander|only to cast your commander/, "Benefits from controlling or casting a commander."],
+  ["aura_support", /cast an aura spell|auras you control|each aura attached/, "Cares about casting or controlling Auras."],
+  ["clue_support", /\binvestigate\b|create [^.]*\bclue tokens?\b|sacrifice a clue/, "Creates or uses Clues."],
+  ["food_support", /create [^.]*\bfood tokens?\b|food artifacts|foods you control|sacrifice a food/, "Creates or uses Food."],
+  ["hone", /\bhone counters?\b/, "Uses hone counters."],
+  ["lifegain_payoff", /whenever you gain life|if you gaining life causes/, "Rewards gaining life."],
+  ["drain", /(?:loses? [^.]*life|deals? [^.]*damage to (?:each|target) opponent),? and you gain [^.]*life/, "Opponent life loss or damage is paired with life gain."],
+  ["direct_damage", /\bdeals? (?:x|\d+) damage to (?:any (?:other )?target|target (?:opponent|player)|each opponent)\b/, "Can deal noncombat damage directly to a player."],
+  ["debuff", /\bgets? -(?:x|\d+)\/[+-]?(?:x|\d+)|target creature has base power and toughness (?:0\/0|1\/1)/, "Can reduce creature stats without necessarily killing the creature."],
+  ["fight", /\bfights? (?:up to|another|target|each other|that creature)/, "Creatures fight each other."],
+  ["prevention", /\bprevent (?:all|the next) [^.]*damage that would be dealt/, "Prevents damage."],
+  ["combat_prevention", /you may end the combat phase/, "Can end combat early."],
+  ["goad", /\bgoad(?:ed|s)?\b/, "Forces attacks through goad."],
+  ["redirect", /reselect which player or permanent [^.]* is attacking/, "Reselects the object of an attack."],
+  ["temporary_removal", /exile [^.]*target [^.]*until this [^.]*leaves the battlefield|exile [^.]*target nontoken [^.]*\.[^.]*\. [^.]*return the exiled card to the battlefield under its owner's control/, "The exiled permanent can come back."],
+  ["type_change", /becomes an artifact in addition|enchanted creature [^.]*and is an? [a-z]+\.|and becomes an? [a-z]+\./, "Changes a permanent's types."],
+  ["wheel", /discard (?:your|their) hand[.,] (?:if you do, |then )?draw|shuffles their hand [^.]*then draws/, "Replaces a whole hand."],
+  ["discard_support", /\bdiscard this card:|flashback[^.]*discard a card/, "Uses discard as a cost."],
+  ["graveyard_tutor", /search your library for [^.]*put it into your graveyard/, "Searches directly into the graveyard."],
+  ["exile_support", /you may cast this card from exile|exile a card from your hand: create a copy of this card/, "Enables casting from exile."],
+  ["monarch", /\bthe monarch\b/, "Interacts with the monarchy."],
+  ["loss_risk", /(?:^|[.,—] )you lose the game\b/, "Has a potential game-losing effect."],
+  ["uncounterable", /this spell can't be countered/, "Cannot be countered."],
+  ["x_support", /spell with \{x\} in its mana cost/, "Modifies other spells with variable costs."],
+  ["power_matters", /creature spells you control and creature cards you own [^.]*get \+/, "Modifies creature stats outside the battlefield."],
+  ["toughness_matters", /greatest toughness among creatures you control|combat damage equal to its toughness/, "Scales with toughness."],
+  ["opponent_choice", /its owner may put it on top of their library\. if they do/, "The owner chooses the outcome."],
+];
+
+export const detailTags = new Set(effectDetails.map(([tag]) => tag));

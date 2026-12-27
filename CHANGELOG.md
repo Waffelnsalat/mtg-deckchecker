@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0 - 2026-12-27
+
+### Praezisere Kartentags und Deckanalyse
+
+- Die Rollenpruefung unterscheidet Empfaenger, Verbote, Kosten und Bedingungen. Geschenke an Gegner und nicht opferbare Schaetze zaehlen nicht als eigene Manaquelle.
+- Reine Staerkemali sind keine Massenentfernung. Opferzwang und das Zuruecklegen in die Bibliothek werden getrennt ausgewiesen und nicht doppelt gewertet.
+- Hinweise, das erneute Spielen der Karte selbst und die Rueckkehr aus dem Exil erhalten eigene Tags. Die Kartenansicht und die Teilanalysen nutzen gemeinsame Regeln.
+- Alle 673 beanstandeten Karten des Release-Scans vom 26.12. wurden erneut mit dem Analyzer geprueft, dazu die 343 Vergleichskarten.
+
 ## 1.6.5 - 2026-12-27
 
 ### Sicherheitsupdates

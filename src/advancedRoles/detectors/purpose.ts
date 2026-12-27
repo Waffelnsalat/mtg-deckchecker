@@ -59,7 +59,7 @@ export function detectAdvancedPurposeRoles(
   }
   const diceText = hasDiceText(text);
   const coinText = hasCoinFlipText(text);
-  const replacementText = hasReplacementText(text);
+  const replacementText = hasReplacementText(text.replace(/\(if a (?:permanent with a stun|creature with a finality) counter[^()]*\)/g, ""));
   const faceDownText = hasFaceDownPurposeText(text, card.keywords ?? []);
   const flashEnablerText = hasFlashEnablerText(text);
   const libraryAccessKeyword = hasAnyKeyword(keywords, ["cascade", "discover"]);
@@ -487,16 +487,14 @@ export function detectAdvancedPurposeRoles(
   }
 
   if (hasDoublerOrMultiplierText(text)) {
-    addRole(profile, "replacement_engine", permanent ? 0.72 : 0.56, "Advanced scan recognized a doubler or multiplier effect.");
     addRole(profile, "multiplier_support", permanent ? 0.72 : 0.56, "Advanced scan recognized a doubler or multiplier effect.");
   }
 
   if (flashEnablerText) {
-    addRole(profile, "replacement_engine", permanent ? 0.64 : 0.52, "Advanced scan recognized flash or timing-rule support.");
     addRole(profile, "tempo_support", permanent ? 0.58 : 0.48, "Advanced scan recognized flash or timing-rule support.");
   }
 
-  if (libraryAccessKeyword || /\bdiscover (?:x|\d+)\b|\bcascade\b/.test(text)) {
+  if (libraryAccessKeyword || /\bdiscover (?:x|\d+)\b|(?:^|\. )cascade(?:[., (]|$)/.test(text)) {
     addRole(profile, "draw", permanent ? 0.7 : 0.62, "Advanced scan recognized cascade/discover as library access.");
     addRole(profile, "selection", permanent ? 0.72 : 0.64, "Advanced scan recognized cascade/discover as library access.");
     addRole(profile, "cost_reduction", permanent ? 0.5 : 0.44, "Advanced scan recognized free-cast library access.");

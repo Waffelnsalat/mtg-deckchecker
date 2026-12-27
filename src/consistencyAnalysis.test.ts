@@ -155,7 +155,7 @@ test("analyzeDeckConsistency counts library dig into hand or battlefield as rest
   assert.ok(labels.get("Mill Pick Style")?.has("restricted_tutor"));
   assert.ok(labels.get("Battlefield Pick Style")?.has("restricted_tutor"));
   assert.ok(labels.get("Reveal Until Style")?.has("restricted_tutor"));
-  assert.ok(labels.get("Reveal Until Style")?.has("repeatable_tutor"));
+  assert.ok(!labels.get("Reveal Until Style")?.has("repeatable_tutor"));
   assert.ok(analysis.counts.restricted > 1);
 });
 

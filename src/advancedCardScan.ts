@@ -1,3 +1,4 @@
+import { applyEffectEvidence } from "./advancedRoles/effectEvidence";
 import { getCommanderColorProfile } from "./commanderColorProfile";
 import {
   createEffectiveManaValueContext,
@@ -81,6 +82,7 @@ export function inferAdvancedRoleProfile(card: ScryfallCard) {
   detectAdvancedFinisherRoles(profile, text, permanent, card.keywords ?? []);
   detectAdvancedPurposeRoles(profile, text, card);
   detectAdvancedScalableSpellRoles(profile, text, card);
+  applyEffectEvidence(card, profile);
   applyEffectQualityDiscountToProfile(profile, text);
 
   const result = profile.roles.size > 0 ? profile : null;
