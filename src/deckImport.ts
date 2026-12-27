@@ -271,7 +271,7 @@ async function fetchMoxfieldDeck(parsedUrl: ParsedDeckImportUrl): Promise<Moxfie
     const directResponse = await fetch(apiUrl, {
       headers: {
         Accept: "application/json, text/plain, */*",
-        "User-Agent": "mtg-deckchecker/1.7.0",
+        "User-Agent": "mtg-deckchecker/1.7.1",
       },
       signal: AbortSignal.timeout(DECK_IMPORT_TIMEOUT_MS),
     });

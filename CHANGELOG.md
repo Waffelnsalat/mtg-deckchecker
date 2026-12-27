@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.1 - 2026-12-27
+
+### Schatzstrategie
+
+- Geschenke an Gegner wie Bilbo's Gambit gelten auch im Strategie- und Siegplan nicht mehr als eigene Schatzproduktion. Eigene, unabhaengige Effekte bleiben erhalten.
+- Quarks nicht opferbare Schaetze bleiben relevante Spielsteine, aber kein Mana-Motor fuer X-Zauber.
+
 ## 1.7.0 - 2026-12-27
 
 ### Praezisere Kartentags und Deckanalyse

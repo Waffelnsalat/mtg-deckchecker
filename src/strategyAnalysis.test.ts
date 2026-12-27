@@ -9,6 +9,19 @@ import {
   ScryfallCard,
 } from "./types";
 
+test("Treasure plans count own production but not the opponent's gift", () => {
+  const gift = "Gift a Treasure (If you do, they create a Treasure token before its other effects.)";
+  const analysis = analyzeDeckStrategy(createDocument([
+    createResolvedCard("commander", 1, "Leader", "Legendary Creature", 3, ""),
+    createResolvedCard("mainboard", 5, "Gift only", "Instant", 2, gift),
+    createResolvedCard("mainboard", 5, "Opponent only", "Instant", 2, "Target opponent creates a Treasure token."),
+    createResolvedCard("mainboard", 10, "Both", "Sorcery", 2, gift + " Create a Treasure token."),
+    createResolvedCard("mainboard", 79, "Island", "Basic Land - Island", 0, ""),
+  ]), createEmptyWinConditions());
+  assert.equal(analysis.mainStrategy?.key, "treasure");
+  assert.deepEqual(analysis.mainStrategy.keyCards, ["Both"]);
+});
+
 test("analyzeDeckStrategy identifies spellslinger shells", () => {
   const analysis = analyzeDeckStrategy(
     createDocument([

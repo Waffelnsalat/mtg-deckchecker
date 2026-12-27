@@ -2270,19 +2270,27 @@ function computeConfidence(entry: DeckStrategyEntry, comparison: DeckStrategyEnt
   return roundTo(clamp(0.38 + entry.score / 150 + lead / 120, 0.25, 0.95), 2);
 }
 
+function strategyRules(oracleText = "") {
+  // Remove the opponent's token and its reminder mana ability, not independent modes.
+  return normalizeText(oracleText)
+    .replace(/\bgift a treasure\b(?: \([^()]*\))?/g, "")
+    .replace(/\b(?:target opponent|each opponent|an opponent|its controller|that player) creates? (?:a|two|three|x) (?:tapped )?treasure tokens?\.?(?: \([^()]*\))?/g, "")
+    .trim();
+}
+
 function getStrategySegments(card: ScryfallCard) {
   if (!card.card_faces?.length) {
     return [
       {
         typeLine: card.type_line,
-        text: normalizeText(card.oracle_text ?? ""),
+        text: strategyRules(card.oracle_text),
       },
     ];
   }
 
   return card.card_faces.map((face) => ({
     typeLine: face.type_line ?? "",
-    text: normalizeText(face.oracle_text ?? ""),
+    text: strategyRules(face.oracle_text),
   }));
 }
 
@@ -3591,13 +3599,18 @@ function hasXSpellPayoffCardText(card: ScryfallCard) {
 }
 
 function hasManaEngineCardText(card: ScryfallCard) {
-  return getStrategySegments(card).some((segment) =>
-    hasTreasureText(segment.text) ||
-    hasLandMattersText(segment.text, card.keywords) ||
-    /\badd\b[^.]{0,80}\b(?:mana|{[wubrgc]})\b/.test(segment.text) ||
-    /\buntap\b[^.]{0,80}\b(?:lands?|permanents?|artifacts?)\b/.test(segment.text) ||
-    /\bspells? you cast\b[^.]{0,80}\bcosts?\b[^.]{0,60}\bless\b/.test(segment.text),
-  );
+  return getStrategySegments(card).some((segment) => {
+    const text = /\byou can't sacrifice (?:treasure tokens|artifacts)\b/.test(segment.text)
+      ? segment.text.replace(/\([^()]*\)/g, "").replace(/[^.]*\btreasure tokens?\b[^.]*/g, "")
+      : segment.text;
+    return (
+      hasTreasureText(text) ||
+      hasLandMattersText(text, card.keywords) ||
+      /\badd\b[^.]{0,80}\b(?:mana|{[wubrgc]})\b/.test(text) ||
+      /\buntap\b[^.]{0,80}\b(?:lands?|permanents?|artifacts?)\b/.test(text) ||
+      /\bspells? you cast\b[^.]{0,80}\bcosts?\b[^.]{0,60}\bless\b/.test(text)
+    );
+  });
 }
 
 function hasSelfMillCardText(card: ScryfallCard) {
