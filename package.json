@@ -1,6 +1,6 @@
 {
   "name": "mtg-deckchecker",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "description": "API for parsing EDH decklists and resolving cards via Scryfall.",
   "private": true,
   "main": "dist/server.js",
@@ -28,7 +28,7 @@
   "dependencies": {
     "express": "^5.2.1",
     "playwright-core": "^1.59.1",
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.5 - 2026-12-27
+
+### Sicherheitsupdates
+
+- Die API verwendet Zod 4.6.7 zur Validierung. Die Express-Abhaengigkeiten body-parser (2.4.0), proxy-addr (2.0.8) und qs (6.17.2) sind aktualisiert.
+- Das Entwicklungswerkzeug tsx nutzt jetzt esbuild 0.28.2. Der aktualisierte Lockfile-Stand behebt die fuenf von npm audit gemeldeten Paketbefunde.
+
 ## 1.6.4 - 2026-12-26
 
 ### Geneigte Hintergrundkarten
